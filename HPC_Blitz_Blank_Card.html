@@ -45,10 +45,13 @@
     #printArea{display:block;position:absolute;left:0;top:0}
     #printArea svg{width:8.5in;height:11in;display:block}
   }
+  .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+  .home-btn:hover{border-color:#5b8def;background:#34405a}
 </style>
 </head>
 <body>
 <header>
+  <a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a>
   <h1>HPC Blitz 1200 Blank Card</h1>
   <span class="sp"></span>
   <button id="btnSvg">Download SVG</button>
@@ -254,7 +257,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small at the bottom left of the card, and stored in PDFs.
-const PAGE_NAME="HPC Blank Card", PAGE_VERSION="1.2";
+const PAGE_NAME="HPC Blank Card", PAGE_VERSION="1.3";
 // Change log:
 //   1.0  2026-12-03  First release. Blank code card for hand-marking an unknown key on the machine: the Card Maker's
 //                    outline and HPC-scale arc positions with no ticks, a fill-in table (depths 0-9, spaces and two
@@ -265,6 +268,7 @@ const PAGE_NAME="HPC Blank Card", PAGE_VERSION="1.2";
 //                    together); the 9" vertical ruler is centred on its own; printer correction scales about the page
 //                    centre. Same layout as the Card Maker v1.36. The card itself is unchanged.
 //   1.2  2026-12-11  Bottom corners rounded like HPC's cards (12 pt radius); the bottom-edge text keeps clear of them.
+//   1.3  2026-12-14  "HPC scale arcs" no longer printed bottom right (there is one scale only): it reads "Blank card".
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PAGE_VERSION}</span>`);
@@ -280,7 +284,7 @@ const G = {
   stroke:0.375
 };
 // Arcs sit where the Card Maker's HPC scale puts them for Jaw A (arc-centre offsets from its calibration, in points).
-// Keep in step with SCALES.hpc in HPC_Blitz_Card_Maker.html (dAx, dAy, sx, sy).
+// Keep in step with SCALES.hpc in HPC_Card_Render.js (dAx, dAy, sx, sy).
 const HPC_ARC={dAx:0.24,dAy:-0.86,sx:0.15,sy:-2.69};
 function arcs(){
   const mv=(a,x,y)=>({...a,cx:a.cx+x,cy:a.cy+y});
@@ -380,7 +384,7 @@ function versionSVG(){
   const R=G.cornerR||0, dy=y-(c.y1-R), inset=dy>0?R-Math.sqrt(Math.max(0,R*R-dy*dy)):0;   // the rounded corner's edge at the baseline
   const piece=(s,a,b)=>{ const sz=Math.min(5,(b-a-6)/(textW(s,1,0)||1));
     return `<text x="${f((a+b)/2)}" y="${y}" font-size="${f(sz)}" text-anchor="middle">${esc(s)}</text>`; };
-  return `<g font-family="Arial, Helvetica, sans-serif" fill="#000">`+piece(versionText(),c.x0+inset,lx)+piece("Blank card · HPC scale arcs",rx,c.x1-inset)+`</g>`;
+  return `<g font-family="Arial, Helvetica, sans-serif" fill="#000">`+piece(versionText(),c.x0+inset,lx)+piece("Blank card",rx,c.x1-inset)+`</g>`;
 }
 
 // Scale-check rulers (same as the Card Maker).

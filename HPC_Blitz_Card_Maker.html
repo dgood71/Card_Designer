@@ -78,10 +78,13 @@
     #printArea svg{width:8.5in;height:11in;display:block}
   }
   .gc{color:#6b7280}
+  .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+  .home-btn:hover{border-color:#5b8def;background:#34405a}
 </style>
 </head>
 <body>
 <header>
+  <a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a>
   <h1>HPC Blitz 1200 Card Maker</h1>
   <div class="finder"><input type="search" id="find" autocomplete="off" spellcheck="false" placeholder="Find a card: card #, DSD #, Blitz card, Ilco #, title, maker, key blank…" title="Type any words or numbers; every word must match. ↑ ↓ to move, Enter to load, Esc to close.">
     <div class="findlist" id="findList" hidden></div></div>
@@ -109,10 +112,6 @@
 <div>
   <section class="panel">
     <h2>Card header</h2>
-    <div class="row">
-      <div><label>Scale</label><select id="scale"><option value="instacode">Instacode scale</option><option value="hpc">HPC scale</option></select></div>
-      <div><p class="hint" style="margin-top:22px">Printed on the card's bottom-right corner.</p></div>
-    </div>
     <div class="row">
       <div><label>Card title (top row)</label><input type="text" id="idText"></div>
       <div><label>Card number (above the jaw)</label><input type="text" id="cardNo" placeholder="HPC #: C45"></div>
@@ -184,18 +183,18 @@
 
   <section class="panel">
     <details><summary>Calibration (advanced)</summary>
-      <p class="hint"><b id="calScale"></b>: <span id="calSource"></span> Angles are degrees clockwise from 12 o'clock around each arc's centre. Tick angle = zero − rate × value(mm) for depths and shoulder spaces; zero + rate × value for tip-stop spaces.</p>
+      <p class="hint"><span id="calSource"></span> Angles are degrees clockwise from 12 o'clock around each arc's centre. Tick angle = zero − rate × value(mm) for depths and shoulder spaces; zero + rate × value for tip-stop spaces.</p>
       <div class="row"><div><label>Depth rate, Jaw A (°/mm)</label><input type="number" step="0.0001" id="cDs"></div><div><label>Depth rate, Jaw B (°/mm)</label><input type="number" step="0.0001" id="cDsB"></div></div>
       <div class="row"><div><label>Space rate (°/mm)</label><input type="number" step="0.0001" id="cSs"></div><div></div></div>
       <div class="row"><div><label>Depth zero, Jaw A (°)</label><input type="number" step="0.01" id="cDA"></div><div><label>Depth zero, Jaw B (°)</label><input type="number" step="0.01" id="cDB"></div></div>
       <div class="row"><div><label>Space zero, shoulder (°)</label><input type="number" step="0.01" id="cSS"></div><div><label>Space zero, black tip stop (°)</label><input type="number" step="0.01" id="cST"></div></div>
       <div class="row"><div><label>Space zero, red tip stop (°)</label><input type="number" step="0.01" id="cSR"></div><div></div></div>
-      <p class="hint">Arc centre offsets from the Instacode template, in points (+ right / + down):</p>
+      <p class="hint">Arc centre offsets from the card template, in points (+ right / + down):</p>
       <div class="row3"><div><label>Depth arc A: x</label><input type="number" step="0.01" id="cAx"></div><div><label>Depth arc A: y</label><input type="number" step="0.01" id="cAy"></div><div></div></div>
       <div class="row3"><div><label>Depth arc B: x</label><input type="number" step="0.01" id="cBx"></div><div><label>Depth arc B: y</label><input type="number" step="0.01" id="cBy"></div><div></div></div>
       <div class="row3"><div><label>Spaces arc: x</label><input type="number" step="0.01" id="cSx"></div><div><label>Spaces arc: y</label><input type="number" step="0.01" id="cSy"></div><div></div></div>
       <div class="row"><div><label>Extra depth trim (°)</label><input type="number" step="0.01" id="cDT"></div><div><label>Extra space trim (°)</label><input type="number" step="0.01" id="cST2"></div></div>
-      <button id="btnCalReset" style="margin-top:8px">Reset this scale to measured values</button>
+      <button id="btnCalReset" style="margin-top:8px">Reset to measured values</button>
     </details>
   </section>
 </div>
@@ -253,11 +252,11 @@ document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style
 const $=id=>document.getElementById(id);
 const FIELDS=["idText","cardNo","cardId","dsd","cat","cutter","vice","stop","imgMode","align","colA","colB","series","spaceUnit","depthUnit","tickVice","depthShift","spaceShift","note"];
 const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
-const CAL_SOURCE={instacode:"measured from the 9 Instacode reference cards.",hpc:"measured from true-scale scans of HPC's 2012 CMMI (Jaw A, spaces) and CMBI (Jaw B). Tip-stop zeros from CMHT (horseshoe) and CMRT (red)."};
+const CAL_SOURCE="Measured from true-scale scans of HPC's 2012 CMMI (Jaw A, spaces) and CMBI (Jaw B) micrometer cards; tip-stop zeros from CMHT (horseshoe) and CMRT (red).";
 function loadUI(){
   if(typeof browseUI==="function") browseUI();
   FIELDS.forEach(k=>$(k).value=S[k]);
-  $("scale").value=S.scale; $("calScale").textContent=SCALES[S.scale].label; $("calSource").textContent=CAL_SOURCE[S.scale]||"";
+  $("calSource").textContent=CAL_SOURCE;
   Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
   $("optRuler").checked=S.ruler!==false; $("optBigTitle").checked=bigTitle;
   $("wideLines").checked=!!S.wideLines; $("wideOff").value=S.wideOff; $("wideOff").disabled=!S.wideLines;
@@ -313,7 +312,6 @@ function render(){
 }
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t.id==="scale"){ S.scale=t.value; loadUI(); return; }
   // Changing units converts the entered values, so every cut keeps the same measurement and no tick moves.
   // (Before v1.2 the numbers were simply re-read in the new unit, which moved every tick.)
   if(t.id==="spaceUnit"||t.id==="depthUnit"){
@@ -475,7 +473,7 @@ function customRecord(){
   if(noteLines(S.note).join("\n")!==noteLines(auto.note).join("\n")) x.note=noteLines(S.note);
   if(S.wideLines) x.wide=String(S.wideOff).trim();
   const lost=[S.depthShift&&parseFloat(S.depthShift)?"depth tick shift":"",S.spaceShift&&parseFloat(S.spaceShift)?"space tick shift":"",
-    S.tickVice&&S.tickVice!==S.vice?"depth ticks placed for another jaw":"",S.imgMode!=="auto"?"jaw/stop panel setting":"",S.scale!=="hpc"?"Instacode scale (finder cards use the HPC scale)":""].filter(Boolean);
+    S.tickVice&&S.tickVice!==S.vice?"depth ticks placed for another jaw":"",S.imgMode!=="auto"?"jaw/stop panel setting":""].filter(Boolean);
   return {rec,mine,extras:Object.keys(x).length?x:null,lost};
 }
 $("btnCustom").onclick=async()=>{
@@ -559,7 +557,7 @@ $("findList").addEventListener("mousedown",e=>{ const fi=e.target.closest(".fi")
 document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("findList").hidden=true; });
 function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 const fname=()=>(S.cardId?"Card_"+S.cardId+(S.cardNo&&/HPC #:\s*\S/.test(S.cardNo)?"_"+S.cardNo.replace(/^\s*HPC #:\s*([^,\s]+).*$/,"$1"):""):String(S.cardNo||"").replace(/^\s*HPC #:\s*(\S+).*$/,"$1").replace(/^\s*DSD #:\s*(\S+).*$/,"DSD_$1").replace(/^\s*(?:HPC|DSD) #:\s*$/,"").trim()||(S.source&&S.source.dsd?"DSD_"+S.source.dsd:"")||S.idText||"card").replace(/[^\w.-]+/g,"_");
-const scaleTag=()=>"_"+(S.scale==="hpc"?"HPC":"Instacode");
+const scaleTag=()=>"";   // (file names ended _HPC / _Instacode while there were two scales)
 $("btnSvg").onclick=()=>download(fname()+scaleTag()+".svg",buildSVG("svg"),"image/svg+xml");
 // PDF: true size unless the user chose to apply the printer correction to PDFs as well.
 const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};
@@ -603,7 +601,7 @@ printerUI(); $("pUnit").onchange();
 const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key===cardKey("dsd:60")&&!x.bad); return it?itemState(it):blankState(); };
 try{ const saved=JSON.parse(localStorage.getItem("hpcCardMaker")||"null"); S = saved ? fixState(saved) : firstCard(); }
 catch(e){ S=firstCard(); }
-S.scale="hpc";   // the page always opens on the HPC scale (a saved choice of scale is not restored)
+S.scale="hpc";   // one scale only
 loadUI();
 </script>
 </body>

@@ -85,10 +85,13 @@
   #toast.err{background:var(--err)}
   #empty{color:var(--muted);padding:30px;text-align:center}
   @media (max-width:1200px){main{grid-template-columns:260px 1fr}#pv{grid-column:1/-1}}
+  .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+  .home-btn:hover{border-color:#5b8def;background:#34405a}
 </style>
 </head>
 <body>
 <header>
+  <a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a>
   <h1>HPC Blitz Database Editor</h1>
   <button id="bNew" title="Make a new card with the next card number">+ New card</button>
   <span class="browse"><button id="bPrev" title="Previous card in the list (Alt+Page Up)">◀ Prev</button><span id="navPos"></span><button id="bNext" title="Next card in the list (Alt+Page Down)">Next ▶</button></span>
@@ -96,7 +99,6 @@
   <span id="folderState"></span>
   <button id="bFolder" title="Choose the Card_Designer folder the database is saved in">Folder…</button>
   <button id="bSave" class="primary" title="Save every change to Blitz_Card_Database.json and .js (Ctrl+S)">Save</button>
-  <a href="HPC_Blitz_Launcher.html">Home</a>
   <a href="HPC_Blitz_Help.html#editor" target="_blank">Help</a>
 </header>
 <main>

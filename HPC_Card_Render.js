@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.53";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.54";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -308,6 +308,8 @@ const EXTRAS_EDITING=true;
 //   1.53 2026-12-11  Bottom corners rounded like HPC's own cards (12 pt radius); the bottom-edge text keeps clear of them.
 //                    Depth and space tick numbers moved in to half their old gap from the tick ends (2.6 pt), each number placed
 //                    by its own size and angle so the gap is the same all round the arc; easier to read in the machine.
+//   1.54 2026-12-14  One scale only: the Instacode scale is gone, every card uses the HPC scale, and "HPC scale" is no longer
+//                    printed in the bottom-right corner (it shows the card # and DSD # only). Tick positions unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -319,7 +321,7 @@ function versionSVG(){
   const piece=(s,a,b)=>{ const sz=Math.min(5,(b-a-6)/(textW(s,1,0)||1));   // 5 pt, shrunk only if it won't fit with 3 pt each side
     return `<text x="${f((a+b)/2)}" y="${y}" font-size="${f(sz)}" text-anchor="middle">${esc(s)}</text>`; };
   const dsd1=String(S.dsd||"").split(",")[0].trim(), more=String(S.dsd||"").includes(",")?"+":"";
-  const right=(String(S.cardId||"").trim()?"Card #"+String(S.cardId).trim()+" · ":"")+(dsd1?"DSD# "+dsd1+more+" · ":"")+(SCALES[S.scale]||SCALES.instacode).label;
+  const right=[String(S.cardId||"").trim()?"Card #"+String(S.cardId).trim():"",dsd1?"DSD# "+dsd1+more:""].filter(Boolean).join(" · ");   // (no scale name since v1.54)
   return `<g font-family="Arial, Helvetica, sans-serif" fill="#000">`+piece(versionText(),c.x0+inset,lx)+piece(right,rx,c.x1-inset)+`</g>`;
 }
 // The 12 HPC standard cards scanned in Reference_Cards/ were built-in cards until v1.37. They are DSD records, so they
@@ -347,35 +349,31 @@ const G = {
   depthAlt:{size:6.5, up:3.6, gap:1.2},   // alternative label (depths v1.49, spaces v1.52): font size, centre this far up the tick from the arc, gap from the tick
   arcName:{size:7, dy:10}   // "DEPTHS" / "SPACES": font size and baseline distance below the top of each arc
 };
-// Instacode SR (red tip stop) was measured from 6 Instacode vector cards (C385, CPKS1, Doorking IC1900, StackOn IC1875...).
-// ================= SCALES =================
-// Two test scales, kept side by side until machine tests show which is true (the answer may end up a mix of both).
-//  "Instacode scale": measured from 9 Instacode card PDFs (tick angles fit to about 0.01 deg).
-//  "HPC scale": measured from true-scale scans of HPC's blue 2012 micrometer cards (ScanMicrometer1.pdf):
-//               CMMI for Vice A depths and all spaces, CMBI for Vice B depths. Tip-stop zeros from the 2012 CMHT
-//               (horseshoe, ST) and CMRT (red, SR) scans (Reference_Cards/CMHT_CMRT.pdf), fitted with the CMMI spaces
-//               rate held fixed; those cards' depth scales matched the CMMI, confirming the stop changes spacing only.
-// Rates are degrees per mm; zeros are degrees clockwise from 12 o'clock. dAx/dAy, dBx/dBy (depth arc, Vice A / Vice B)
-// and sx/sy (spaces arc) move that arc's centre away from the Instacode template position, in points (+x right, +y down).
+// ================= SCALE =================
+// The HPC scale: measured from true-scale scans of HPC's blue 2012 micrometer cards (ScanMicrometer1.pdf):
+//   CMMI for Jaw A depths and all spaces, CMBI for Jaw B depths. Tip-stop zeros from the 2012 CMHT (horseshoe, ST) and
+//   CMRT (red, SR) scans (Reference_Cards/CMHT_CMRT.pdf), fitted with the CMMI spaces rate held fixed; those cards' depth
+//   scales matched the CMMI, confirming the stop changes spacing only.
+// (Until v1.54 a second "Instacode scale" could be chosen; it was removed so there is one scale only.)
+// Rates are degrees per mm; zeros are degrees clockwise from 12 o'clock. dAx/dAy, dBx/dBy (depth arc, Jaw A / Jaw B)
+// and sx/sy (spaces arc) move that arc's centre away from the card template's position, in points (+x right, +y down).
 const SCALES={
-  instacode:{label:"Instacode scale", tipEstimated:false,
-    cal:{Ds:11.548,DsB:11.548,DA:69.07,DB:57.30,Ss:6.7435,SS:102.29,ST:-105.98,SR:-58.83,dAx:0,dAy:0,dBx:0,dBy:0,sx:0,sy:0,DT:0,ST2:0}},
   hpc:{label:"HPC scale", tipEstimated:false,
     cal:{Ds:11.5516,DsB:11.6983,DA:68.947,DB:58.241,Ss:6.7723,SS:101.939,ST:-107.19,SR:-59.88,dAx:0.24,dAy:-0.86,dBx:-0.77,dBy:-4.32,sx:0.15,sy:-2.69,DT:0,ST2:0}},
 };
-const CAL_DEFAULT=SCALES.instacode.cal;
+const CAL_DEFAULT=SCALES.hpc.cal;
 function freshCals(){ const o={}; for(const k in SCALES) o[k]={...SCALES[k].cal}; return o; }
 // Earlier built-in values that have since been replaced. A remembered or saved calibration still holding one of these
 // was never edited by hand, so it is brought up to the current value; numbers changed by hand are left alone.
 const OLD_DEFAULTS={hpc:{ST:[-107.22],SR:[-59.87]}};   // HPC tip-stop estimates used before CMHT/CMRT were measured
 function upgradeCals(cals){ for(const sc in OLD_DEFAULTS) for(const k in OLD_DEFAULTS[sc]){ const c=cals[sc];
   if(c && OLD_DEFAULTS[sc][k].some(v=>Math.abs(+c[k]-v)<1e-9)) c[k]=SCALES[sc].cal[k]; } return cals; }
-function cal(){ return S.cals[S.scale]||S.cals.instacode; }
+function cal(){ return S.cals.hpc; }
 // The jaw whose depth scale places the depth ticks: normally the card's Vice, unless a card-specific adjustment overrides it
 // (e.g. HPC C3: clamp in Jaw B, depth ticks at the Jaw A positions).
 function depthVice(){ return S.tickVice==="A"||S.tickVice==="B" ? S.tickVice : S.vice; }
 function shiftMM(kind){ const v=parseFloat(kind==="spaces"?S.spaceShift:S.depthShift); return isFinite(v)?v*25.4:0; }
-// The arcs (and their end dots) moved to where the selected scale puts each centre; the depth arc depends on the vice.
+// The arcs (and their end dots) moved to where the scale puts each centre; the depth arc depends on the vice.
 // The depth arc is always drawn where Jaw A puts it (v1.34): A cards line up best with the machine's windows. Jaw B
 // ticks are placed on it by drawnDepthAngle below.
 function arcs(){
@@ -408,10 +406,9 @@ function fixState(s){
   if(s&&s.dsd==null) s.dsd=String((s.source&&s.source.dsd)||((s.cardNo||"").match(/DSD #:\s*(\S+)/)||[])[1]||"");   // before v1.21
   s=Object.assign(blankState(),s);
   s.extrasKey=cardKey(s.extrasKey||"");   // keys from before the card database (v1.45) are translated
-  const old=s.cal; delete s.cal; if(!SCALES[s.scale]) s.scale="hpc";
+  delete s.cal; s.scale="hpc";   // one scale only (v1.54): designs saved on the old Instacode scale open on the HPC scale
   const base=freshCals(), given=s.cals||{}; s.cals={};
   for(const k in base) s.cals[k]=Object.assign(base[k], given[k]||{});
-  if(old) Object.assign(s.cals.instacode, old);   // designs saved before v1.1 held one (Instacode) calibration
   upgradeCals(s.cals);
   if(/^\s*alba\s*$/i.test(s.colB)) s.colB="Key Blank";
   return s;
@@ -434,7 +431,7 @@ function depthAngle(mm){const c=cal(), b=depthVice()==="B"; return (b?+c.DB:+c.D
 // CMBI (dBx/dBy), whose arc sits a little higher than Jaw A's. The machine's pointer turns about one pivot, the Jaw A arc
 // centre, so a tick reads correctly wherever it sits on the pointer line through that pivot. Each B tick is moved along
 // its pointer line, from the B arc onto the A arc: the angle returned is the one about the A centre. Every reading stays
-// exactly as it was; only the arc's place on the card changes. (Instacode scale: both centres agree, nothing moves.)
+// exactly as it was; only the arc's place on the card changes.
 function drawnDepthAngle(ang){
   if(depthVice()!=="B") return ang;
   const c=cal(), r=G.depthArc.r, ax=G.depthArc.cx+(+c.dAx||0), ay=G.depthArc.cy+(+c.dAy||0), bx=G.depthArc.cx+(+c.dBx||0), by=G.depthArc.cy+(+c.dBy||0);

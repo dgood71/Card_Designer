@@ -46,10 +46,13 @@
   .muted{color:var(--muted)}
   a{color:var(--accent)}
   .top{float:right;font-size:12.5px}
+  .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+  .home-btn:hover{border-color:#5b8def;background:#34405a}
 </style>
 </head>
 <body>
 <header>
+  <div style="margin-bottom:14px"><a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a></div>
   <h1>HPC Blitz <span>Card Creator</span> - User Guide</h1>
   <p>How to make, check and print code cards for the HPC Blitz 1200 with the five pages in this folder, and how to look after the card data.</p>
 </header>
@@ -77,7 +80,7 @@
   <a class="sub" href="#cm-extras">Extras</a>
   <a class="sub" href="#cm-category">Locks &amp; vehicles</a>
   <a class="sub" href="#cm-custom">Adding cards</a>
-  <a class="sub" href="#cm-calib">Scales &amp; calibration</a>
+  <a class="sub" href="#cm-calib">Scale &amp; calibration</a>
   <a class="sub" href="#cm-howto">How-to recipes</a>
   <b>Card data</b>
   <a href="#data">The card database</a>
@@ -195,7 +198,6 @@
   <h3 id="cm-header">Card header fields</h3>
   <table>
     <tr><th>Field</th><th>What it does</th></tr>
-    <tr><td>Scale</td><td><b>HPC scale</b> (default; the page always opens on it) or <b>Instacode scale</b>. Sets the tick formulas. Printed in the card's bottom-right corner. See <a href="#cm-calib">Scales</a>.</td></tr>
     <tr><td>Card title (top row)</td><td>Printed centred across the top row of the chart (shrinks to fit if long).</td></tr>
     <tr><td>Card number (above the jaw)</td><td>Printed in the jaw/stop panel above "JAW A/B", in the same font, e.g. <code>HPC #: C45</code>. Blank for a card with no Blitz card number.</td></tr>
     <tr><td>Cutter</td><td>Printed as "Cutter: CW-…" under the panel.</td></tr>
@@ -259,7 +261,7 @@
     <li><span class="btn blue">Print card</span> prints the card on a portrait letter page, centred top to bottom (with the ruler on, card and rulers are centred together). The printer correction is applied.</li>
     <li><span class="btn">Download PDF</span> saves a vector PDF at true size (or printer-corrected, if you tick <span class="ui">Also apply this correction to downloaded PDFs</span>). Named from the card number, e.g. <code>C45_HPC.pdf</code>.</li>
     <li><span class="btn">Download SVG</span> saves the drawing as an SVG file, always true size - useful for laser cutters or other software.</li>
-    <li>The card's bottom-left corner carries the card version and print date; the bottom-right the card #, the DSD # (if any) and the scale.</li>
+    <li>The card's bottom-left corner carries the card version and print date; the bottom-right the card # and the DSD # (if any).</li>
   </ul>
 
   <h3 id="cm-printer">Printer scale correction</h3>
@@ -323,16 +325,11 @@
   <h3 id="cm-custom">Adding and changing cards</h3>
   <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>. (The old <span class="ui">Copy as custom card</span> / <code>dsd_custom.json</code> route is retired; your own cards from it are in the database, source 8.)</p>
 
-  <h3 id="cm-calib">Scales &amp; calibration</h3>
-  <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces. Two sets of constants are provided:</p>
-  <table>
-    <tr><th>Scale</th><th>Measured from</th></tr>
-    <tr><td>HPC scale (default)</td><td>True-scale scans of HPC's 2012 micrometer cards: CMMI (Jaw A depths, all spaces), CMBI (Jaw B depths), CMHT and CMRT (tip-stop zeros).</td></tr>
-    <tr><td>Instacode scale</td><td>Nine Instacode card PDFs. Kept for comparison.</td></tr>
-  </table>
+  <h3 id="cm-calib">Scale &amp; calibration</h3>
+  <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces. The constants were measured from true-scale scans of HPC's 2012 micrometer cards: CMMI (Jaw A depths, all spaces), CMBI (Jaw B depths), CMHT and CMRT (tip-stop zeros).</p>
   <ul>
     <li><b>Jaw B:</b> HPC's Jaw B scale was measured on an arc that sits slightly higher on the card than Jaw A's. The Card Maker draws Jaw B cards on the Jaw A arc (which matches the machine's windows best): each Jaw B tick is moved along its own pointer line onto the A arc, so every reading is exactly as measured. Tick lengths match Jaw A.</li>
-    <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets for the scale in use. Leave them alone unless you are deliberately re-calibrating against measured cards; <span class="btn">Reset this scale to measured values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
+    <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets. Leave them alone unless you are deliberately re-calibrating against measured cards; <span class="btn">Reset to measured values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
   </ul>
 
   <h3 id="cm-howto">How-to recipes</h3>
@@ -460,7 +457,7 @@
   </table>
   <h3>Settings</h3>
   <ul>
-    <li><b>Machine setup:</b> Scale (HPC, the default on opening; or Instacode), Vice (jaw), Key stop, Units.</li>
+    <li><b>Machine setup:</b> Vice (jaw), Key stop, Units.</li>
     <li><b>Scales:</b> value per division and how often to number, for depths and spaces; the range to print (blank = to the end of the arc); optionally draw the regular card's arc lines and end dots.</li>
     <li><b>Card text:</b> card ID and up to four title lines plus a note (blank lines fill in automatically from the setup).</li>
     <li><b>Calibration (advanced):</b> the same constants as the Card Maker - change only if you changed them there.</li>
@@ -503,7 +500,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.53, Database Editor 1.9, Print List 1.10, Micrometer Card 1.12 and Blank Card 1.2 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.54, Database Editor 1.9, Print List 1.10, Micrometer Card 1.13 and Blank Card 1.3 (December 2026).</p>
 </section>
 
 </main>
