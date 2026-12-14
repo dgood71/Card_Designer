@@ -1,0 +1,2586 @@
+{
+ "type": "hpc-print-list",
+ "name": "Common_Blitz_Cards",
+ "savedWith": "HPC Card Print List v1.1 (cards v1.29)",
+ "saved": "2026-12-04",
+ "cards": [
+  {
+   "copies": 1,
+   "title": "HPC #: C31 · Kwikset Large Pin Std.",
+   "state": {
+    "idText": "Kwikset Large Pin Std.",
+    "cardNo": "HPC #: C31",
+    "dsd": "46",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "All codes | KW1\nDirect digit codes | KW1K\nRead bow to tip | 1-1063\nWiden if orig. pins | 1176\nwith CW-14MC | A1176\n | CR1176",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.247"
+     ],
+     [
+      "2",
+      "0.397"
+     ],
+     [
+      "3",
+      "0.547"
+     ],
+     [
+      "4",
+      "0.697"
+     ],
+     [
+      "5",
+      "0.847"
+     ],
+     [
+      "6",
+      "0.997"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      "0.328"
+     ],
+     [
+      "2",
+      "0.305"
+     ],
+     [
+      "3",
+      "0.282"
+     ],
+     [
+      "4",
+      "0.259"
+     ],
+     [
+      "5",
+      "0.236"
+     ],
+     [
+      "6",
+      "0.213"
+     ],
+     [
+      "7",
+      "0.190"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": false,
+    "wideLines": true,
+    "wideOff": "0.085",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C31",
+    "base": {
+     "series": "All codes | KW1\nDirect digit codes | KW1K\nRead bow to tip | 1-1063\nWiden if orig. pins | 1176\nwith CW-14MC | A1176\n | CR1176",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.247"
+      ],
+      [
+       "2",
+       "0.397"
+      ],
+      [
+       "3",
+       "0.547"
+      ],
+      [
+       "4",
+       "0.697"
+      ],
+      [
+       "5",
+       "0.847"
+      ],
+      [
+       "6",
+       "0.997"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       "0.328"
+      ],
+      [
+       "2",
+       "0.305"
+      ],
+      [
+       "3",
+       "0.282"
+      ],
+      [
+       "4",
+       "0.259"
+      ],
+      [
+       "5",
+       "0.236"
+      ],
+      [
+       "6",
+       "0.213"
+      ],
+      [
+       "7",
+       "0.190"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C45 · Schlage Large Pin",
+   "state": {
+    "idText": "Schlage Large Pin",
+    "cardNo": "HPC #: C45",
+    "dsd": "60",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "All codes | C, CE, E\nDirect digit codes | EF, F, FG\n | G, H, J\n | K, L\n | SC1\n | SC4",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.231"
+     ],
+     [
+      "2",
+      "0.387"
+     ],
+     [
+      "3",
+      "0.543"
+     ],
+     [
+      "4",
+      "0.699"
+     ],
+     [
+      "5",
+      "0.855"
+     ],
+     [
+      "6",
+      "1.011"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      "0.335"
+     ],
+     [
+      "1",
+      "0.320"
+     ],
+     [
+      "2",
+      "0.305"
+     ],
+     [
+      "3",
+      "0.290"
+     ],
+     [
+      "4",
+      "0.275"
+     ],
+     [
+      "5",
+      "0.260"
+     ],
+     [
+      "6",
+      "0.245"
+     ],
+     [
+      "7",
+      "0.230"
+     ],
+     [
+      "8",
+      "0.215"
+     ],
+     [
+      "9",
+      "0.200"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS=7\nREAD BOW TO TIP",
+    "source": null,
+    "extrasKey": "card:C45",
+    "base": {
+     "series": "All codes | C, CE, E\nDirect digit codes | EF, F, FG\nRead bow to tip | G, H, J\n | K, L\n | 1145/SC",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.231"
+      ],
+      [
+       "2",
+       "0.387"
+      ],
+      [
+       "3",
+       "0.543"
+      ],
+      [
+       "4",
+       "0.699"
+      ],
+      [
+       "5",
+       "0.855"
+      ],
+      [
+       "6",
+       "1.011"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       "0.335"
+      ],
+      [
+       "1",
+       "0.320"
+      ],
+      [
+       "2",
+       "0.305"
+      ],
+      [
+       "3",
+       "0.290"
+      ],
+      [
+       "4",
+       "0.275"
+      ],
+      [
+       "5",
+       "0.260"
+      ],
+      [
+       "6",
+       "0.245"
+      ],
+      [
+       "7",
+       "0.230"
+      ],
+      [
+       "8",
+       "0.215"
+      ],
+      [
+       "9",
+       "0.200"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C5 · CHICAGO DISC",
+   "state": {
+    "idText": "CHICAGO DISC",
+    "cardNo": "HPC #: C5",
+    "dsd": "6",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".139"
+     ],
+     [
+      "2",
+      ".232"
+     ],
+     [
+      "3",
+      ".325"
+     ],
+     [
+      "4",
+      ".418"
+     ],
+     [
+      "5",
+      ".511"
+     ],
+     [
+      "6",
+      ".604"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".235"
+     ],
+     [
+      "3",
+      ".220"
+     ],
+     [
+      "4",
+      ".205"
+     ],
+     [
+      "5",
+      ".190"
+     ],
+     [
+      "6",
+      ".175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "DSD #6 · Blitz card C5 · gauge ref 1 · punch card P5L,P5R",
+    "source": {
+     "dsd": "6",
+     "blitz": "C5",
+     "title": "CHICAGO DISC",
+     "gauge": "1",
+     "notes": []
+    },
+    "extrasKey": "dsd:6",
+    "base": {
+     "series": "",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "DSD #6 · Blitz card C5 · gauge ref 1 · punch card P5L,P5R",
+     "spaces": [
+      [
+       "1",
+       ".139"
+      ],
+      [
+       "2",
+       ".232"
+      ],
+      [
+       "3",
+       ".325"
+      ],
+      [
+       "4",
+       ".418"
+      ],
+      [
+       "5",
+       ".511"
+      ],
+      [
+       "6",
+       ".604"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".235"
+      ],
+      [
+       "3",
+       ".220"
+      ],
+      [
+       "4",
+       ".205"
+      ],
+      [
+       "5",
+       ".190"
+      ],
+      [
+       "6",
+       ".175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C55 · Yale Disc",
+   "state": {
+    "idText": "Yale Disc",
+    "cardNo": "HPC #: C55",
+    "dsd": "70",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Most disc series | 01122\nSee HPC HDSB | 01122A\nfor code series | 01122AR\n | Y11\n | Y12\n | Y14",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.125"
+     ],
+     [
+      "2",
+      "0.220"
+     ],
+     [
+      "3",
+      "0.315"
+     ],
+     [
+      "4",
+      "0.410"
+     ],
+     [
+      "5",
+      "0.505"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      "0.250"
+     ],
+     [
+      "2",
+      "0.230"
+     ],
+     [
+      "3",
+      "0.210"
+     ],
+     [
+      "4",
+      "0.190"
+     ],
+     [
+      "5",
+      "0.170"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C55",
+    "base": {
+     "series": "Most disc series | 01122\nSee HPC HDSB | 01122A\nfor code series | 01122AR\n | Y11\n | Y12\n | Y14",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.125"
+      ],
+      [
+       "2",
+       "0.220"
+      ],
+      [
+       "3",
+       "0.315"
+      ],
+      [
+       "4",
+       "0.410"
+      ],
+      [
+       "5",
+       "0.505"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       "0.250"
+      ],
+      [
+       "2",
+       "0.230"
+      ],
+      [
+       "3",
+       "0.210"
+      ],
+      [
+       "4",
+       "0.190"
+      ],
+      [
+       "5",
+       "0.170"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: CX32 · Hudson Disc",
+   "state": {
+    "idText": "Hudson Disc",
+    "cardNo": "HPC #: CX32",
+    "dsd": "40",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "EL, GA, GB, GG | H01\nHC, HL, HU, LL | 01122\nMA, MB, MM, W, X | L1054B\nW = 1.5, X = 2.5 | Y11",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.125"
+     ],
+     [
+      "2",
+      "0.222"
+     ],
+     [
+      "3",
+      "0.319"
+     ],
+     [
+      "4",
+      "0.416"
+     ],
+     [
+      "5",
+      "0.513"
+     ],
+     [
+      "6",
+      "0.610"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      "0.250"
+     ],
+     [
+      "W",
+      "0.240"
+     ],
+     [
+      "2",
+      "0.230"
+     ],
+     [
+      "X",
+      "0.220"
+     ],
+     [
+      "3",
+      "0.210"
+     ],
+     [
+      "4/8",
+      "0.190"
+     ],
+     [
+      "5/9",
+      "0.170"
+     ],
+     [
+      "6",
+      "0.150"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:CX32",
+    "base": {
+     "series": "EL, GA, GB, GG | H01\nHC, HL, HU, LL | 01122\nMA, MB, MM, W, X | L1054B\nW = 1.5, X = 2.5 | Y11",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.125"
+      ],
+      [
+       "2",
+       "0.222"
+      ],
+      [
+       "3",
+       "0.319"
+      ],
+      [
+       "4",
+       "0.416"
+      ],
+      [
+       "5",
+       "0.513"
+      ],
+      [
+       "6",
+       "0.610"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       "0.250"
+      ],
+      [
+       "W",
+       "0.240"
+      ],
+      [
+       "2",
+       "0.230"
+      ],
+      [
+       "X",
+       "0.220"
+      ],
+      [
+       "3",
+       "0.210"
+      ],
+      [
+       "4/8",
+       "0.190"
+      ],
+      [
+       "5/9",
+       "0.170"
+      ],
+      [
+       "6",
+       "0.150"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C37 · National Cabinet Lock Single Sided Disc",
+   "state": {
+    "idText": "National Cabinet Lock Single Sided Disc",
+    "cardNo": "HPC #: C37",
+    "dsd": "52",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Various National | D8785\ncabinet disc lock | D8789\nFactory codes | 1069N\n0=1 2=2 4=3 6=4 | 1069/E\n | R03\n | R01\nC346A=31121\nC390A=31211\nC413A=13324\nC415A=12343\nC420A=13434\nC642A=21222",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.156"
+     ],
+     [
+      "2",
+      "0.249"
+     ],
+     [
+      "3",
+      "0.342"
+     ],
+     [
+      "4",
+      "0.435"
+     ],
+     [
+      "5",
+      "0.528"
+     ],
+     [
+      "6",
+      "0.621"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      "0.250"
+     ],
+     [
+      "2",
+      "0.225"
+     ],
+     [
+      "3",
+      "0.200"
+     ],
+     [
+      "4",
+      "0.175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C37",
+    "base": {
+     "series": "Various National | D8785\ncabinet disc lock | D8789\nFactory codes | 1069N\n0=1 2=2 4=3 6=4 | 1069/E\n | R03\n | R01",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.156"
+      ],
+      [
+       "2",
+       "0.249"
+      ],
+      [
+       "3",
+       "0.342"
+      ],
+      [
+       "4",
+       "0.435"
+      ],
+      [
+       "5",
+       "0.528"
+      ],
+      [
+       "6",
+       "0.621"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       "0.250"
+      ],
+      [
+       "2",
+       "0.225"
+      ],
+      [
+       "3",
+       "0.200"
+      ],
+      [
+       "4",
+       "0.175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C35 · Master Standard Large Pin",
+   "state": {
+    "idText": "Master Standard Large Pin",
+    "cardNo": "HPC #: C35",
+    "dsd": "50",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "1-10000 | 1K\n10/11/13/20/23 | 15K\n26/34/35H | 17K\n10L/N/R/T | 1092\n19N, 21T | 1092N\nA, E, J, J3U, O | 1092H\nU, USN, W, X | M1\n | M10\n | M11",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.185"
+     ],
+     [
+      "2",
+      "0.310"
+     ],
+     [
+      "3",
+      "0.435"
+     ],
+     [
+      "4",
+      "0.560"
+     ],
+     [
+      "5",
+      "0.685"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      "0.275"
+     ],
+     [
+      "1",
+      "0.260"
+     ],
+     [
+      "2",
+      "0.245"
+     ],
+     [
+      "3",
+      "0.230"
+     ],
+     [
+      "4",
+      "0.215"
+     ],
+     [
+      "5",
+      "0.200"
+     ],
+     [
+      "6",
+      "0.185"
+     ],
+     [
+      "7",
+      "0.170"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C35",
+    "base": {
+     "series": "1-10000 | 1K\n10/11/13/20/23 | 15K\n26/34/35H | 17K\n10L/N/R/T | 1092\n19N, 21T | 1092N\nA, E, J, J3U, O | 1092H\nU, USN, W, X | M1\n | M10\n | M11",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.185"
+      ],
+      [
+       "2",
+       "0.310"
+      ],
+      [
+       "3",
+       "0.435"
+      ],
+      [
+       "4",
+       "0.560"
+      ],
+      [
+       "5",
+       "0.685"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       "0.275"
+      ],
+      [
+       "1",
+       "0.260"
+      ],
+      [
+       "2",
+       "0.245"
+      ],
+      [
+       "3",
+       "0.230"
+      ],
+      [
+       "4",
+       "0.215"
+      ],
+      [
+       "5",
+       "0.200"
+      ],
+      [
+       "6",
+       "0.185"
+      ],
+      [
+       "7",
+       "0.170"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C34 · Master Small Pin",
+   "state": {
+    "idText": "Master Small Pin",
+    "cardNo": "HPC #: C34",
+    "dsd": "49",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AC, L, N, P | 7K\nS, T, X | 1525\n | 1092B\n | 1092VA\n | 1092VR\n | 92C/E/F",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.135"
+     ],
+     [
+      "2",
+      "0.260"
+     ],
+     [
+      "3",
+      "0.385"
+     ],
+     [
+      "4",
+      "0.510"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      "0.210"
+     ],
+     [
+      "1",
+      "0.195"
+     ],
+     [
+      "2",
+      "0.180"
+     ],
+     [
+      "3",
+      "0.165"
+     ],
+     [
+      "4",
+      "0.150"
+     ],
+     [
+      "5",
+      "0.135"
+     ],
+     [
+      "6",
+      "0.120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C34",
+    "base": {
+     "series": "AC, L, N, P | 7K\nS, T, X | 1525\n | 1092B\n | 1092VA\n | 1092VR\n | 92C/E/F",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.135"
+      ],
+      [
+       "2",
+       "0.260"
+      ],
+      [
+       "3",
+       "0.385"
+      ],
+      [
+       "4",
+       "0.510"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       "0.210"
+      ],
+      [
+       "1",
+       "0.195"
+      ],
+      [
+       "2",
+       "0.180"
+      ],
+      [
+       "3",
+       "0.165"
+      ],
+      [
+       "4",
+       "0.150"
+      ],
+      [
+       "5",
+       "0.135"
+      ],
+      [
+       "6",
+       "0.120"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "DSD #: 9000 · Master Padlock Models 130 & 140",
+   "state": {
+    "idText": "Master Padlock Models 130 & 140",
+    "cardNo": "DSD #: 9000",
+    "dsd": "9000",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".132"
+     ],
+     [
+      "2",
+      ".252"
+     ],
+     [
+      "3",
+      ".372"
+     ],
+     [
+      "4",
+      ".492"
+     ],
+     [
+      "5",
+      ".612"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".270"
+     ],
+     [
+      "1",
+      ".240"
+     ],
+     [
+      "2",
+      ".210"
+     ],
+     [
+      "3",
+      ".180"
+     ],
+     [
+      "4",
+      ".150"
+     ],
+     [
+      "5",
+      ".120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "DSD #9000 · gauge ref 1",
+    "source": {
+     "dsd": "9000",
+     "blitz": "",
+     "title": "Master Padlock Models 130 & 140",
+     "gauge": "1",
+     "notes": []
+    },
+    "extrasKey": "dsd:9000",
+    "base": {
+     "series": "",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "DSD #9000 · gauge ref 1",
+     "spaces": [
+      [
+       "1",
+       ".132"
+      ],
+      [
+       "2",
+       ".252"
+      ],
+      [
+       "3",
+       ".372"
+      ],
+      [
+       "4",
+       ".492"
+      ],
+      [
+       "5",
+       ".612"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".270"
+      ],
+      [
+       "1",
+       ".240"
+      ],
+      [
+       "2",
+       ".210"
+      ],
+      [
+       "3",
+       ".180"
+      ],
+      [
+       "4",
+       ".150"
+      ],
+      [
+       "5",
+       ".120"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "DSD #: 9001 · Master Padlock Models 150 & 160",
+   "state": {
+    "idText": "Master Padlock Models 150 & 160",
+    "cardNo": "DSD #: 9001",
+    "dsd": "9001",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".150"
+     ],
+     [
+      "2",
+      ".279"
+     ],
+     [
+      "3",
+      ".408"
+     ],
+     [
+      "4",
+      ".537"
+     ],
+     [
+      "5",
+      ".666"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".270"
+     ],
+     [
+      "1",
+      ".240"
+     ],
+     [
+      "2",
+      ".210"
+     ],
+     [
+      "3",
+      ".180"
+     ],
+     [
+      "4",
+      ".150"
+     ],
+     [
+      "5",
+      ".120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "DSD #9001 · gauge ref 1",
+    "source": {
+     "dsd": "9001",
+     "blitz": "",
+     "title": "Master Padlock Models 150 & 160",
+     "gauge": "1",
+     "notes": []
+    },
+    "extrasKey": "dsd:9001",
+    "base": {
+     "series": "",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "DSD #9001 · gauge ref 1",
+     "spaces": [
+      [
+       "1",
+       ".150"
+      ],
+      [
+       "2",
+       ".279"
+      ],
+      [
+       "3",
+       ".408"
+      ],
+      [
+       "4",
+       ".537"
+      ],
+      [
+       "5",
+       ".666"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".270"
+      ],
+      [
+       "1",
+       ".240"
+      ],
+      [
+       "2",
+       ".210"
+      ],
+      [
+       "3",
+       ".180"
+      ],
+      [
+       "4",
+       ".150"
+      ],
+      [
+       "5",
+       ".120"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C30 · American Small Pin",
+   "state": {
+    "idText": "American Small Pin",
+    "cardNo": "HPC #: C30",
+    "dsd": "45",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Junkunc/American | PTKB-1\n4 digit: restricted | PTKB-2\n5 & 6 digit: direct | PT747-1\n | 1045\n | A1045\n | A1041U",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.158"
+     ],
+     [
+      "2",
+      "0.283"
+     ],
+     [
+      "3",
+      "0.408"
+     ],
+     [
+      "4",
+      "0.533"
+     ],
+     [
+      "5",
+      "0.658"
+     ],
+     [
+      "6",
+      "0.783"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      "0.284"
+     ],
+     [
+      "2",
+      "0.268"
+     ],
+     [
+      "3",
+      "0.253"
+     ],
+     [
+      "4",
+      "0.237"
+     ],
+     [
+      "5",
+      "0.222"
+     ],
+     [
+      "6",
+      "0.206"
+     ],
+     [
+      "7",
+      "0.191"
+     ],
+     [
+      "8",
+      "0.175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C30",
+    "base": {
+     "series": "Junkunc/American | PTKB-1\n4 digit: restricted | PTKB-2\n5 & 6 digit: direct | PT747-1\n | 1045\n | A1045\n | A1041U",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.158"
+      ],
+      [
+       "2",
+       "0.283"
+      ],
+      [
+       "3",
+       "0.408"
+      ],
+      [
+       "4",
+       "0.533"
+      ],
+      [
+       "5",
+       "0.658"
+      ],
+      [
+       "6",
+       "0.783"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       "0.284"
+      ],
+      [
+       "2",
+       "0.268"
+      ],
+      [
+       "3",
+       "0.253"
+      ],
+      [
+       "4",
+       "0.237"
+      ],
+      [
+       "5",
+       "0.222"
+      ],
+      [
+       "6",
+       "0.206"
+      ],
+      [
+       "7",
+       "0.191"
+      ],
+      [
+       "8",
+       "0.175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C26 · Hudson Small Pin",
+   "state": {
+    "idText": "Hudson Small Pin",
+    "cardNo": "HPC #: C26",
+    "dsd": "38",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AD, BH, D, DA, F | 22B\nFC, FH, H, HL, HU | R22B\nJB, L, MH, P, PC | R1003M\nPM, XA | 1003M\n | C0106",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      "0.191"
+     ],
+     [
+      "2",
+      "0.316"
+     ],
+     [
+      "3",
+      "0.441"
+     ],
+     [
+      "4",
+      "0.566"
+     ],
+     [
+      "5",
+      "0.691"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      "0.290"
+     ],
+     [
+      "1",
+      "0.272"
+     ],
+     [
+      "2",
+      "0.254"
+     ],
+     [
+      "3",
+      "0.236"
+     ],
+     [
+      "4",
+      "0.218"
+     ],
+     [
+      "5",
+      "0.200"
+     ],
+     [
+      "6",
+      "0.182"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "source": null,
+    "extrasKey": "card:C26",
+    "base": {
+     "series": "AD, BH, D, DA, F | 22B\nFC, FH, H, HL, HU | R22B\nJB, L, MH, P, PC | R1003M\nPM, XA | 1003M\n | C0106",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       "0.191"
+      ],
+      [
+       "2",
+       "0.316"
+      ],
+      [
+       "3",
+       "0.441"
+      ],
+      [
+       "4",
+       "0.566"
+      ],
+      [
+       "5",
+       "0.691"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       "0.290"
+      ],
+      [
+       "1",
+       "0.272"
+      ],
+      [
+       "2",
+       "0.254"
+      ],
+      [
+       "3",
+       "0.236"
+      ],
+      [
+       "4",
+       "0.218"
+      ],
+      [
+       "5",
+       "0.200"
+      ],
+      [
+       "6",
+       "0.182"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C11 · CORBIN DISC",
+   "state": {
+    "idText": "CORBIN DISC",
+    "cardNo": "HPC #: C11",
+    "dsd": "12",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "CAT xxx | CO68",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".156"
+     ],
+     [
+      "2",
+      ".249"
+     ],
+     [
+      "3",
+      ".342"
+     ],
+     [
+      "4",
+      ".435"
+     ],
+     [
+      "5",
+      ".528"
+     ],
+     [
+      "6",
+      ".621"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".235"
+     ],
+     [
+      "3",
+      ".220"
+     ],
+     [
+      "4",
+      ".205"
+     ],
+     [
+      "5",
+      ".190"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "DSD #12 · Blitz card C11 · gauge ref 1",
+    "source": {
+     "dsd": "12",
+     "blitz": "C11",
+     "title": "CORBIN DISC",
+     "gauge": "1",
+     "notes": []
+    },
+    "extrasKey": "dsd:12",
+    "base": {
+     "series": "",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "DSD #12 · Blitz card C11 · gauge ref 1",
+     "spaces": [
+      [
+       "1",
+       ".156"
+      ],
+      [
+       "2",
+       ".249"
+      ],
+      [
+       "3",
+       ".342"
+      ],
+      [
+       "4",
+       ".435"
+      ],
+      [
+       "5",
+       ".528"
+      ],
+      [
+       "6",
+       ".621"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".235"
+      ],
+      [
+       "3",
+       ".220"
+      ],
+      [
+       "4",
+       ".205"
+      ],
+      [
+       "5",
+       ".190"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "copies": 1,
+   "title": "HPC #: C12 · CORBIN SMALL PIN",
+   "state": {
+    "idText": "CORBIN SMALL PIN",
+    "cardNo": "HPC #: C12",
+    "dsd": "14",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".172"
+     ],
+     [
+      "2",
+      ".297"
+     ],
+     [
+      "3",
+      ".422"
+     ],
+     [
+      "4",
+      ".547"
+     ],
+     [
+      "5",
+      ".672"
+     ],
+     [
+      "6",
+      ".797"
+     ],
+     [
+      "7",
+      ".922"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".281"
+     ],
+     [
+      "1",
+      ".269"
+     ],
+     [
+      "2",
+      ".256"
+     ],
+     [
+      "3",
+      ".244"
+     ],
+     [
+      "4",
+      ".231"
+     ],
+     [
+      "5",
+      ".219"
+     ],
+     [
+      "6",
+      ".206"
+     ],
+     [
+      "7",
+      ".194"
+     ],
+     [
+      "8",
+      ".182"
+     ],
+     [
+      "9",
+      ".169"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "instacode": {
+      "Ds": 11.548,
+      "DsB": 11.548,
+      "DA": 69.07,
+      "DB": 57.3,
+      "Ss": 6.7435,
+      "SS": 102.29,
+      "ST": -105.98,
+      "SR": -58.83,
+      "dAx": 0,
+      "dAy": 0,
+      "dBx": 0,
+      "dBy": 0,
+      "sx": 0,
+      "sy": 0,
+      "DT": 0,
+      "ST2": 0
+     },
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "DSD #14 · Blitz card C12 · gauge ref 1",
+    "source": {
+     "dsd": "14",
+     "blitz": "C12",
+     "title": "CORBIN SMALL PIN",
+     "gauge": "1",
+     "notes": []
+    },
+    "extrasKey": "dsd:14",
+    "base": {
+     "series": "",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "DSD #14 · Blitz card C12 · gauge ref 1",
+     "spaces": [
+      [
+       "1",
+       ".172"
+      ],
+      [
+       "2",
+       ".297"
+      ],
+      [
+       "3",
+       ".422"
+      ],
+      [
+       "4",
+       ".547"
+      ],
+      [
+       "5",
+       ".672"
+      ],
+      [
+       "6",
+       ".797"
+      ],
+      [
+       "7",
+       ".922"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".281"
+      ],
+      [
+       "1",
+       ".269"
+      ],
+      [
+       "2",
+       ".256"
+      ],
+      [
+       "3",
+       ".244"
+      ],
+      [
+       "4",
+       ".231"
+      ],
+      [
+       "5",
+       ".219"
+      ],
+      [
+       "6",
+       ".206"
+      ],
+      [
+       "7",
+       ".194"
+      ],
+      [
+       "8",
+       ".182"
+      ],
+      [
+       "9",
+       ".169"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

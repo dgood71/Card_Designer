@@ -1,0 +1,40 @@
+# HPC Blitz Card Creator - what goes into the Git repository (and the GitHub Pages site).
+# Everything is left out unless it is listed below with "!", so private or copyrighted files
+# (Reference_Cards, backups, scans, build tools, notes) can't be uploaded by accident.
+# To publish another file, add a "!" line for it.
+*
+
+# --- this file and the read-me
+!.gitignore
+!README.md
+
+# --- the pages (index.html opens the launcher)
+!index.html
+!HPC_Blitz_Launcher.html
+!HPC_Blitz_Card_Maker.html
+!HPC_Blitz_Card_Print.html
+!HPC_Blitz_Card_Editor.html
+!HPC_Blitz_Micrometer_Card.html
+!HPC_Blitz_Blank_Card.html
+!HPC_Blitz_Help.html
+
+# --- what the pages load
+!HPC_Card_Render.js
+!HPC_Card_Extras.js
+!Blitz_Card_Database.js
+!Blitz_Card_Database.json
+!Blitz_Card_KeyMap.js
+
+# --- the launcher's optional machine photo, if you add one
+!Blitz_Machine.jpg
+!Blitz_Machine.png
+!Blitz_Machine.jpeg
+!Blitz_Machine.webp
+
+# --- saved card designs and print lists (remove these two lines to keep them private)
+!*.hpccard.json
+!*.hpclist.json
+
+# Left out on purpose (not listed above): Reference_Cards\ (scans, source data, private sources file),
+# Database_backups\, Archived\, Generated_Cards\, Claude outputs\, PLANNING_NOTES.md, the Python
+# build/import tools and their data (dsd_*.py, dsd_*.json, gcode_*), and temporary files such as *.crswap.

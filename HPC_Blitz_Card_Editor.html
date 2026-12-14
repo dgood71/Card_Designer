@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blitz Database Editor</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--warn:#b54708;--warnbg:#fff4e5;--err:#b42318;--errbg:#fdecea;--ok:#067647;--okbg:#e6f4ea}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column}
+  header{padding:10px 18px;background:#1d2330;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sp{flex:1}
+  header a{color:#c9d3e6;font-size:13px}
+  #folderState{font-size:12.5px;color:#c9d3e6}
+  .browse{display:inline-flex;align-items:center;gap:6px}
+  #navPos{font-size:12px;color:#c9d3e6;min-width:84px;text-align:center;white-space:nowrap}
+  #folderState.ok{color:#8fe0ae}
+  button,select,input,textarea{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 11px;border-radius:6px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  header button{background:#2c3446;border-color:#3b4560;color:#fff}
+  header button.primary{background:var(--accent);border-color:var(--accent);font-weight:600;padding:6px 16px}
+  header button.primary.dirty{background:#d9480f;border-color:#d9480f}
+  main{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(430px,520px) 1fr;gap:12px;padding:12px}
+  .col{min-height:0;overflow:auto}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .panel h2{font-size:12.5px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .panel h2 .sp{flex:1}
+  label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+  input[type=text],select,textarea{width:100%;padding:4px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}
+  textarea{min-height:58px;font-size:12.5px;resize:vertical}
+  input.bad{border-color:var(--err);background:var(--errbg)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .chk{display:inline-flex;gap:5px;align-items:center;margin:4px 12px 0 0;font-size:13px;color:var(--ink)}
+  /* card list */
+  #list{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  #list .top{padding:10px;border-bottom:1px solid var(--line)}
+  #list .top .row{margin-top:6px}
+  #q{padding:6px 9px}
+  #count{font-size:12px;color:var(--muted);margin-top:6px}
+  #items{flex:1;overflow:auto}
+  .it{padding:6px 10px;border-bottom:1px solid #eef0f3;cursor:pointer}
+  .it:hover{background:#f6f8fb}
+  .it.on{background:#e7efff}
+  .it .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it .m{font-size:11.5px;color:var(--muted)}
+  .badge{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:4px;margin-left:5px;vertical-align:1px}
+  .b-rev{background:#fdecec;color:#b42318}.b-dirty{background:#ffe8d6;color:#c2410c}.b-ret{background:#eceef1;color:#5f6b7a}.b-ver{background:var(--okbg);color:var(--ok)}.b-new{background:#e7efff;color:var(--accent)}
+  .more{padding:8px 10px;font-size:12px;color:var(--muted)}
+  mark{background:#fff1a8;color:inherit;padding:0}
+  /* form */
+  .idline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .idline .no{font-size:22px;font-weight:700}
+  .idline .upd{font-size:12px;color:var(--muted)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  table.cuts{width:100%;border-collapse:collapse}
+  table.cuts th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:2px 3px}
+  table.cuts td{padding:1px 2px}
+  table.cuts input{padding:2px 5px}
+  table.cuts td.lab{width:58px}
+  table.cuts td.alt{width:42px}
+  table.cuts td.st{font-size:11px;color:var(--muted);white-space:nowrap;width:86px}
+  table.cuts td.st.bad{color:var(--err);font-weight:600}
+  table.cuts td.btn{width:76px;white-space:nowrap;text-align:right}
+  .x{border:none;background:none;color:var(--muted);padding:1px 4px;font-size:13px}
+  .x:hover{color:var(--accent)}
+  .x.del:hover{color:var(--err)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+  .srcs{display:flex;flex-wrap:wrap}
+  /* preview */
+  .stage{background:#e6e8ec;border-radius:10px;padding:12px;display:flex;justify-content:center}
+  .stage svg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:100%;max-width:640px;height:auto}
+  .msgs div{padding:5px 9px;border-radius:6px;margin:4px 0;font-size:13px}
+  .msgs .warn{background:var(--warnbg);color:var(--warn)}
+  .msgs .err{background:var(--errbg);color:var(--err)}
+  .msgs .ok{background:var(--okbg);color:var(--ok)}
+  .msgs .info{background:#eef4fd;color:var(--accent)}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:10px 18px;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.3);font-size:14px;display:none;z-index:50;max-width:80vw}
+  #toast.err{background:var(--err)}
+  #empty{color:var(--muted);padding:30px;text-align:center}
+  @media (max-width:1200px){main{grid-template-columns:260px 1fr}#pv{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Blitz Database Editor</h1>
+  <button id="bNew" title="Make a new card with the next card number">+ New card</button>
+  <span class="browse"><button id="bPrev" title="Previous card in the list (Alt+Page Up)">◀ Prev</button><span id="navPos"></span><button id="bNext" title="Next card in the list (Alt+Page Down)">Next ▶</button></span>
+  <span class="sp"></span>
+  <span id="folderState"></span>
+  <button id="bFolder" title="Choose the Card_Designer folder the database is saved in">Folder…</button>
+  <button id="bSave" class="primary" title="Save every change to Blitz_Card_Database.json and .js (Ctrl+S)">Save</button>
+  <a href="HPC_Blitz_Launcher.html">Home</a>
+  <a href="HPC_Blitz_Help.html#editor" target="_blank">Help</a>
+</header>
+<main>
+  <section id="list">
+    <div class="top">
+      <input id="q" type="text" placeholder="Search: card #, DSD, HPC #, Ilco, name, blank…" autocomplete="off">
+      <div class="row">
+        <select id="fStatus" title="Status"></select>
+        <select id="fCat" title="Category"></select>
+      </div>
+      <div class="row">
+        <select id="fFlag" title="Review reason"></select>
+        <select id="fSrc" title="Source"></select>
+      </div>
+      <div id="count"></div>
+    </div>
+    <div id="items"></div>
+  </section>
+  <section class="col" id="form"><div class="panel" id="empty">Pick a card on the left, or make a new one.</div></section>
+  <section class="col" id="pv">
+    <div class="panel"><h2>Checks</h2><div class="msgs" id="msgs"></div></div>
+    <div class="panel">
+      <h2>Card preview <span class="sp"></span><label class="chk" title="Preview the card with the large title (as the Card Maker's Print large title). Preview only: the Card Maker's own setting isn't changed."><input type="checkbox" id="optBig"> large title</label><label class="chk" title="Apply this card's HPC_Card_Extras.js entry (series, labels, title…), as the Card Maker does"><input type="checkbox" id="optExtras" checked> with extras</label></h2>
+      <div class="stage" id="stage"></div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>window.HPC_FILES={};</script>
+<script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
+<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
+<script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
+<script src="HPC_Card_Render.js"></script>
+<script>
+(()=>{
+"use strict";
+// ================= HPC Blitz Database Editor =================
+// Edits Blitz_Card_Database.json (the master) and writes its Blitz_Card_Database.js copy, both in place, with one Save.
+// Chrome / Edge: the Card_Designer folder is picked once (remembered in this browser); after that Save writes straight
+// to it - the browser may ask "Allow" once per session. Other browsers download the two files instead.
+// Each session's first save keeps a copy of the file it replaces in Database_backups\.
+const EDITOR_VERSION="1.9";   // 1.1: "large title" preview toggle; 1.2: widen lines (wide); 1.3: remove / use a card's extras; 1.4: edit / add extras; 1.5: alternative depth labels; 1.6: key blanks split at semicolons only; 1.7: series field; 1.8: no Read tip to bow box, alternative space labels; 1.9: previous / next card
+const $=id=>document.getElementById(id);
+const H=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const todayStr=()=>new Date().toLocaleDateString("en-CA");
+const DB=window.BLITZ_CARD_DATA;
+if(!DB||!Array.isArray(DB.records)){
+  document.querySelector("main").innerHTML=`<div class="panel" style="grid-column:1/-1;color:#b42318">Blitz_Card_Database.js ${window.HPC_FILES.data?"is in the folder but can't be read (an error in the file)":"wasn't found beside this page"}. The editor needs it to run.</div>`;
+  return;
+}
+const R=DB.records;
+const FIELDS=["id","status","flags","source","dsd","blitz","ilco","category","maker","title","aliases","models","blanks","series","jaw","stop","cutter","spacing","increment","spacingBlock","readTipToBow","wide","spaces","depths","notes","info","updated"];
+const STATUSES=DB.statuses||["imported","needs review","verified","retired"];
+const STOPS={shoulder:"Shoulder",tip:"Horseshoe tip stop",red:"Red tip stop","tip?":"Tip stop - which? (unknown)"};
+const CATS=CAT_NAMES;   // from the render module
+// readTipToBow (v1.8) has no tick box: it simply follows the printed notes (true when a note says the key reads tip to bow).
+const tipToBow=notes=>notes.some(n=>/\btip to bow\b/i.test(n));
+
+// ---------- file text, written exactly as the Python build tools write it ----------
+const py=v=>Array.isArray(v)?"["+v.map(py).join(", ")+"]"
+  :(v&&typeof v==="object")?"{"+Object.keys(v).map(k=>JSON.stringify(k)+": "+py(v[k])).join(", ")+"}"
+  :JSON.stringify(v);
+function orderRec(r){ const o={}; FIELDS.forEach(k=>{ if(k in r) o[k]=r[k]; }); Object.keys(r).forEach(k=>{ if(!(k in o)) o[k]=r[k]; }); return o; }
+function dbText(head,recs){
+  const h={}; Object.keys(head).forEach(k=>{ if(k!=="records") h[k]=head[k]; });
+  return py(h).slice(0,-1)+',\n"records": [\n'+recs.map(r=>py(orderRec(r))).join(",\n")+"\n]}\n";
+}
+const jsText=json=>"// Blitz card database for the Card Creator pages - a copy of Blitz_Card_Database.json (the master), written by the\n"+
+  "// card editor / build tools. Edit the master, not this file. One card per line.\n"+"window.BLITZ_CARD_DATA = "+json.replace(/\s+$/,"")+";\n";
+
+// ---------- saved state (what the files hold) and unsaved changes ----------
+let saved=new Map(R.map(r=>[r.id,JSON.stringify(orderRec(r))]));   // id -> record as last loaded / saved
+let savedHead=JSON.stringify({nextId:DB.nextId});
+let baseText=dbText(DB,R);   // the file as this page believes it is; a different file on disk means someone else changed it
+const isNew=r=>!saved.has(r.id);
+const recDirty=r=>saved.get(r.id)!==JSON.stringify(orderRec(r));
+// ---- extras (HPC_Card_Extras.js): EXTRAS is the render module's in-memory copy (file + this browser's Card Maker changes);
+// the editor removes entries or fields from it, and Save writes the file with those cards' entries as they now stand.
+const EX_OK=!EXTRAS_UNREADABLE;
+let exSaved=new Map(Object.keys(EXTRAS).map(k=>[k,JSON.stringify(EXTRAS[k])]));
+const exDirty=k=>JSON.stringify(EXTRAS[k]??null)!==(exSaved.get(k)??"null");
+const exDirtyKeys=()=>[...new Set([...exSaved.keys(),...Object.keys(EXTRAS)])].filter(exDirty);
+const isDirty=r=>recDirty(r)||exDirty("id:"+r.id);
+const dirtyList=()=>R.filter(isDirty);
+const headDirty=()=>JSON.stringify({nextId:DB.nextId})!==savedHead;
+let cur=null;   // record being edited
+
+// ---------- folder (File System Access API), remembered in IndexedDB ----------
+const CAN_WRITE=typeof window.showDirectoryPicker==="function";
+let dir=null, sessionBackupDone=false;
+const idb=()=>new Promise((ok,no)=>{ const q=indexedDB.open("hpcBlitzEditor",1); q.onupgradeneeded=()=>q.result.createObjectStore("kv"); q.onsuccess=()=>ok(q.result); q.onerror=()=>no(q.error); });
+async function kv(key,val){ try{ const d=await idb(); return await new Promise((ok,no)=>{ const t=d.transaction("kv",val===undefined?"readonly":"readwrite"), s=t.objectStore("kv");
+  const q=val===undefined?s.get(key):s.put(val,key); q.onsuccess=()=>ok(q.result); q.onerror=()=>no(q.error); }); }catch(e){ return undefined; } }
+async function folderState(){
+  const el=$("folderState");
+  if(!CAN_WRITE){ el.textContent="This browser can't save into a folder: Save downloads the two files"; el.className=""; $("bFolder").style.display="none"; return; }
+  if(!dir){ el.textContent="No folder yet: the first Save asks for the Card_Designer folder"; el.className=""; return; }
+  let p="prompt"; try{ p=await dir.queryPermission({mode:"readwrite"}); }catch(e){}
+  el.textContent=p==="granted"?`Saving to: ${dir.name}`:`Folder: ${dir.name} (Save will ask to allow editing)`;
+  el.className=p==="granted"?"ok":"";
+}
+async function pickFolder(){
+  const d=await window.showDirectoryPicker({id:"hpcBlitzCards",mode:"readwrite"});
+  try{ await d.getFileHandle("Blitz_Card_Database.json"); }
+  catch(e){ throw new Error(`"${d.name}" doesn't hold Blitz_Card_Database.json. Pick the Card_Designer folder (the one with the card pages in it).`); }
+  dir=d; await kv("folder",d); await folderState(); return d;
+}
+async function readyFolder(){
+  if(!dir) await pickFolder();
+  let p=await dir.queryPermission({mode:"readwrite"});
+  if(p!=="granted") p=await dir.requestPermission({mode:"readwrite"});
+  if(p!=="granted") throw new Error("Editing the folder wasn't allowed, so nothing was saved.");
+  await folderState();
+}
+async function readFile(name){ try{ const h=await dir.getFileHandle(name); return await (await h.getFile()).text(); }catch(e){ return null; } }
+async function writeFile(d,name,text){ const h=await d.getFileHandle(name,{create:true}); const w=await h.createWritable(); await w.write(text); await w.close(); }
+
+// ---------- Save ----------
+let saving=false;
+async function save(force){
+  if(saving) return;
+  const changed=R.filter(recDirty), exKeys=exDirtyKeys(), dbToo=changed.length>0||headDirty();
+  if(!dbToo&&!exKeys.length){ toast("Nothing to save: no changes since the last save."); return; }
+  const problems=preSaveProblems(); if(problems.length){ toast(problems[0],true); return; }
+  saving=true; $("bSave").disabled=true;
+  try{
+    const t=todayStr(), out={...DB};
+    changed.forEach(r=>{ r.updated=t; });
+    out.updated=t;
+    R.sort((a,b)=>a.id-b.id);
+    const json=dbText(out,R), js=jsText(json);
+    const done=[];
+    if(CAN_WRITE){
+      await readyFolder();
+      const disk=dbToo?await readFile("Blitz_Card_Database.json"):null;
+      if(disk!=null&&disk!==baseText&&!force){
+        saving=false; $("bSave").disabled=false;
+        if(confirm("Blitz_Card_Database.json in the folder has changed since this page was opened (another editor window, or a build tool).\n\nOK = save anyway and replace it (its other changes are lost)\nCancel = don't save; reload the page to pick up the newer file (your unsaved edits here would be lost)")) return save(true);
+        return;
+      }
+      let exText=null;
+      if(exKeys.length){ exText=extrasText(await readFile("HPC_Card_Extras.js"),exKeys); }   // checked before anything is written
+      if(dbToo&&!sessionBackupDone&&disk!=null){
+        const b=await dir.getDirectoryHandle("Database_backups",{create:true});
+        const n=new Date(), z=x=>String(x).padStart(2,"0"), stamp=`${todayStr()}_${z(n.getHours())}${z(n.getMinutes())}`;
+        await writeFile(b,`Blitz_Card_Database_${stamp}.json`,disk); sessionBackupDone=true;
+      }
+      if(dbToo){ await writeFile(dir,"Blitz_Card_Database.json",json); await writeFile(dir,"Blitz_Card_Database.js",js);
+        done.push(`${changed.length} card${changed.length===1?"":"s"}`); }
+      if(exText!=null){
+        if(!exBackupDone){ const old=await readFile("HPC_Card_Extras.js"); if(old!=null){ const b=await dir.getDirectoryHandle("Database_backups",{create:true});
+          const n=new Date(), z=x=>String(x).padStart(2,"0"); await writeFile(b,`HPC_Card_Extras_${todayStr()}_${z(n.getHours())}${z(n.getMinutes())}.js`,old); } exBackupDone=true; }
+        await writeFile(dir,"HPC_Card_Extras.js",exText); done.push(`extras for ${exKeys.length} card${exKeys.length===1?"":"s"}`); }
+      toast(`Saved ${done.join(" and ")} to ${dir.name}.`);
+    }else{
+      if(dbToo){ download("Blitz_Card_Database.json",json); download("Blitz_Card_Database.js",js); }
+      if(exKeys.length) download("HPC_Card_Extras.js",extrasText(null,exKeys,window.HPC_CARD_EXTRAS||{}));
+      toast(`Downloaded the changed files: copy them into the Card_Designer folder, replacing the old ones.`);
+    }
+    if(exKeys.length){ exKeys.forEach(k=>{ Object.keys(pending).forEach(pk=>{ if(cardKey(pk)===k) delete pending[pk]; }); }); savePending();   // the file now holds them
+      exSaved=new Map(Object.keys(EXTRAS).map(k=>[k,JSON.stringify(EXTRAS[k])])); }
+    if(dbToo){ DB.updated=t; baseText=json; }
+    saved=new Map(R.map(r=>[r.id,JSON.stringify(orderRec(r))])); savedHead=JSON.stringify({nextId:DB.nextId});
+    renderList(); if(cur) renderForm(); refreshSave();
+  }catch(e){
+    if(e&&e.name==="AbortError") toast("Save cancelled: no folder was picked.",true);
+    else toast("Not saved: "+(e&&e.message||e),true);
+  }finally{ saving=false; $("bSave").disabled=false; }
+}
+// HPC_Card_Extras.js with the given cards' entries replaced by the editor's (removed when empty); every other entry is
+// kept exactly as the file has it. Written in the Card Maker's format.
+let exBackupDone=false;
+function extrasText(diskText,keys,fallback){
+  let file={};
+  if(diskText!=null){ const w={}; try{ new Function("window",diskText)(w); }catch(e){ throw new Error("HPC_Card_Extras.js in the folder can't be read (an error in the file), so it wasn't changed. Fix it and save again."); }
+    file=w.HPC_CARD_EXTRAS||{}; }
+  else if(fallback) file={...fallback};
+  keys.forEach(k=>{ Object.keys(file).forEach(fk=>{ if(cardKey(fk)===k) delete file[fk]; });
+    const x=EXTRAS[k]; if(x&&Object.keys(x).length) file[k]=x; });
+  const ks=Object.keys(file).sort((a,b)=>{ const [ta,ia]=a.split(":"), [tb,ib]=b.split(":"); return ta!==tb?(ta<tb?-1:1):(parseInt(ia,10)||0)-(parseInt(ib,10)||0)||ia.localeCompare(ib); });
+  return `// Card extras for HPC_Blitz_Card_Maker.html - keep this file in the same folder as the page.
+// Written by HPC Database Editor v${EDITOR_VERSION} on ${todayStr()}. Safe to edit by hand; the page works without it.
+// Each entry replaces the card data's own values when the card is loaded (anything left out keeps the data's value):
+//   series:      [[series, key blank], ...]   the series list (column 1, column 2); [] = no series lines
+//   title:       the card title printed in the top row
+//   cat:         finder category: "lock", "auto", "moto", "marine" or "truck" (moves a card between Locks and Vehicles)
+//   colA, colB:  the two column headings
+//   note:        [line, ...]   the card notes printed above the depths arc (up to 3 lines); [] = no notes
+//   spaceLabels, depthLabels: {"data label": "new label", ...}   cut numbers to rename
+//   wide:        "0.085" = widen (wide-cut) lines on, side-line distance from centre in inches; false = off
+// Keys: "id:34" = a card from Blitz_Card_Database.js (card #).
+window.HPC_CARD_EXTRAS = {
+${ks.map(k=>"  "+JSON.stringify(k)+": "+JSON.stringify(file[k])).join(",\n")}
+};
+`;
+}
+function download(name,text){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/octet-stream"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+function preSaveProblems(){
+  const p=[], ids=new Set();
+  R.forEach(r=>{ if(ids.has(r.id)) p.push(`Card #${r.id} is in the database twice.`); ids.add(r.id); });
+  const max=Math.max(0,...R.map(r=>r.id)); if(DB.nextId<=max) DB.nextId=max+1;
+  return p;
+}
+function refreshSave(){
+  const n=dirtyList().length, b=$("bSave");
+  b.textContent=n?`Save (${n} change${n===1?"":"s"})`:"Save";
+  b.classList.toggle("dirty",n>0||headDirty());
+  document.title=(n?"• ":"")+"HPC Blitz Database Editor";
+}
+let toastT=0;
+function toast(msg,err){ const t=$("toast"); t.textContent=msg; t.className=err?"err":""; t.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display="none",err?7000:3500); }
+
+// ---------- card list ----------
+const hayCache=new Map();
+function hay(r){
+  const k=JSON.stringify(r); const c=hayCache.get(r.id); if(c&&c.k===k) return c.h;
+  const h=[`#${r.id}`,`CARD ${r.id}`,...String(r.dsd||"").split(/\s*,\s*/).filter(Boolean).map(d=>`DSD ${d}`),r.blitz,r.ilco?"ILCO "+r.ilco:"",r.title,r.maker,...r.aliases,r.models,r.series,r.blanks,
+    r.cutter,"JAW "+r.jaw,STOPS[r.stop],r.status,...r.flags,...r.notes,...r.info,r.spacingBlock?"BLOCK "+r.spacingBlock:"",...r.spaces.map(x=>x[1]),...r.depths.map(x=>x[1])].filter(Boolean).join(" ").toUpperCase();
+  hayCache.set(r.id,{k,h}); return h;
+}
+const words=()=>$("q").value.toUpperCase().split(/\s+/).filter(Boolean);
+function matches(){
+  const w=words(), st=$("fStatus").value, cat=$("fCat").value, fl=$("fFlag").value, src=+$("fSrc").value;
+  const one=w.length===1?w[0].replace(/^#/,""):null;
+  const list=R.filter(r=>{
+    if(st==="unsaved"?!isDirty(r):(st&&r.status!==st)) return false;
+    if(cat&&(cat==="vehicle"?r.category==="lock":r.category!==cat)) return false;
+    if(fl&&!r.flags.includes(fl)) return false;
+    if(src&&!(r.source&src)) return false;
+    if(!w.length) return true;
+    const h=hay(r); return w.every(x=>h.includes(x));
+  });
+  const score=r=>!one?0:(String(r.id)===one?100:0)+(String(r.dsd).split(/\s*,\s*/).includes(one)?80:0)+(String(r.blitz).toUpperCase()===one?70:0)+(String(r.ilco).toUpperCase()===one?60:0);
+  return list.map(r=>[score(r),r]).sort((a,b)=>b[0]-a[0]||a[1].id-b[1].id).map(x=>x[1]);
+}
+const hlw=(t,w)=>{ let s=H(t); w.forEach(x=>{ if(x.length<2&&!/^\d$/.test(x)) return; s=s.replace(new RegExp("("+x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/&/g,"&amp;")+")","ig"),"<mark>$1</mark>"); }); return s; };
+const LIMIT=300;
+let shown=[];
+function renderList(){
+  const m=matches(), w=words(); shown=m;
+  const ci=cur?m.indexOf(cur):-1, start=ci>=LIMIT?Math.min(Math.max(0,ci-LIMIT/2),Math.max(0,m.length-LIMIT)):0;   // keep the open card in view
+  $("count").textContent=`${m.length} of ${R.length} cards`+(m.length>LIMIT?` (${start+1}-${Math.min(m.length,start+LIMIT)} shown)`:"");
+  $("items").innerHTML=(start?`<div class="more">${start} earlier: type more of the name or number to narrow the list.</div>`:"")+m.slice(start,start+LIMIT).map(r=>{
+    const b=(isNew(r)?`<span class="badge b-new">new</span>`:isDirty(r)?`<span class="badge b-dirty">unsaved</span>`:"")+
+      (r.status==="needs review"?`<span class="badge b-rev">review</span>`:r.status==="retired"?`<span class="badge b-ret">retired</span>`:r.status==="verified"?`<span class="badge b-ver">verified</span>`:"");
+    const no=[`#${r.id}`,r.dsd&&`DSD ${r.dsd.split(",")[0]}${r.dsd.includes(",")?"+":""}`,r.blitz&&`HPC ${r.blitz}`].filter(Boolean).join(" · ");
+    return `<div class="it${cur&&cur.id===r.id?" on":""}" data-id="${r.id}"><div class="t">${hlw(r.title||"(no title)",w)}</div><div class="m">${hlw(no,w)}${b}</div></div>`;
+  }).join("")+(m.length>start+LIMIT?`<div class="more">${m.length-start-LIMIT} more: type more of the name or number to narrow the list.</div>`:"");
+  navUI();
+}
+function fillFilters(){
+  const cnt=(f)=>R.filter(f).length;
+  $("fStatus").innerHTML=`<option value="">Any status</option>`+STATUSES.map(s=>`<option value="${H(s)}">${H(s[0].toUpperCase()+s.slice(1))} (${cnt(r=>r.status===s)})</option>`).join("")+`<option value="unsaved">Unsaved changes</option>`;
+  $("fCat").innerHTML=`<option value="">All categories</option><option value="vehicle">All vehicles</option>`+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${H(v)} (${cnt(r=>r.category===k)})</option>`).join("");
+  const flags=[...new Set(R.flatMap(r=>r.flags))].sort();
+  $("fFlag").innerHTML=`<option value="">Any review reason</option>`+flags.map(f=>`<option value="${H(f)}">${H(f)} (${cnt(r=>r.flags.includes(f))})</option>`).join("");
+  $("fSrc").innerHTML=`<option value="0">Any source</option>`+Object.entries(DB.sources||{}).map(([k,v])=>`<option value="${k}">${H(v)}</option>`).join("");
+}
+$("items").addEventListener("click",e=>{ const it=e.target.closest(".it"); if(it) select(+it.dataset.id); });
+["q","fStatus","fCat","fFlag","fSrc"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",renderList));
+$("q").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&e.key!=="Enter") return; e.preventDefault();
+  const l=shown.slice(0,LIMIT); if(!l.length) return;
+  let i=cur?l.findIndex(r=>r.id===cur.id):-1;
+  i=e.key==="Enter"?Math.max(i,0):e.key==="ArrowDown"?Math.min(l.length-1,i+1):Math.max(0,i-1);
+  select(l[i].id,true);
+});
+// Previous / next card (v1.9): steps through the list as it stands (search and filters applied), in list order.
+function navUI(){ const i=cur?shown.indexOf(cur):-1;
+  $("navPos").textContent=!shown.length?"no cards":i<0?`${shown.length} in list`:`${i+1} of ${shown.length}`;
+  $("bPrev").disabled=!shown.length||i===0; $("bNext").disabled=!shown.length||i===shown.length-1; }
+function step(d){ if(!shown.length) return; const i=cur?shown.indexOf(cur):-1;
+  const j=i<0?(d>0?0:shown.length-1):Math.min(shown.length-1,Math.max(0,i+d)); if(j===i) return;
+  const r=shown[j]; if(shown.indexOf(r)>=0&&!document.querySelector(`.it[data-id="${r.id}"]`)){ cur=r; renderList(); } select(r.id); }
+$("bPrev").onclick=()=>step(-1); $("bNext").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{ if(e.altKey&&(e.key==="PageUp"||e.key==="PageDown")){ e.preventDefault(); step(e.key==="PageUp"?-1:1); } });
+function select(id,keepFocus){
+  const r=R.find(x=>x.id===id); if(!r) return; cur=r;
+  document.querySelectorAll(".it.on").forEach(e=>e.classList.remove("on"));
+  const el=document.querySelector(`.it[data-id="${id}"]`); if(el){ el.classList.add("on"); el.scrollIntoView({block:"nearest"}); }
+  renderForm(); if(!keepFocus) $("form").scrollTop=0;
+  try{ history.replaceState(null,"","#"+id); }catch(e){}
+  navUI();
+}
+
+// ---------- the form ----------
+const lines=t=>String(t||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const cutters=()=>[...new Set(R.map(r=>r.cutter).filter(Boolean))].sort();
+function renderForm(){
+  const r=cur; if(!r){ $("form").innerHTML=`<div class="panel" id="empty">Pick a card on the left, or make a new one.</div>`; return; }
+  const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${H(k)}"${k===v?" selected":""}>${H(t)}</option>`).join("");
+  const txt=(f,lab,ph,tip)=>`<label title="${H(tip||"")}">${lab}</label><input type="text" data-f="${f}" value="${H(r[f])}" placeholder="${H(ph||"")}">`;
+  const area=(f,lab,hint,rows)=>`<label>${lab}</label><textarea data-l="${f}" rows="${rows||3}">${H(r[f].join("\n"))}</textarea>${hint?`<div class="hint">${hint}</div>`:""}`;
+  const srcs=Object.entries(DB.sources||{}).map(([k,v])=>`<label class="chk"><input type="checkbox" data-src="${k}"${r.source&+k?" checked":""}> ${H(v)}</label>`).join("");
+  const state=isNew(r)?`<span class="badge b-new">new, not saved yet</span>`:isDirty(r)?`<span class="badge b-dirty">unsaved changes</span>`:"";
+  $("form").innerHTML=`
+  <div class="panel">
+    <div class="idline"><span class="no">Card #${r.id}</span>${state}<span class="upd">${r.updated?"last saved "+H(r.updated):""}</span></div>
+    <div class="row">
+      <div><label>Status</label><select data-f="status">${opt(Object.fromEntries(STATUSES.map(s=>[s,s[0].toUpperCase()+s.slice(1)])),r.status)}</select></div>
+      <div><label>Category</label><select data-f="category">${opt(CATS,r.category)}</select></div>
+    </div>
+    ${area("flags","Review reasons (one per line)","Why the card needs review. Cleared by Mark verified.",2)}
+    <label>Source</label><div class="srcs">${srcs}</div>
+    <div class="acts">
+      <button id="aVerify" title="Status verified and clear the review reasons">Mark verified</button>
+      <button id="aDup" title="New card (next card #) with a copy of this card's data">Duplicate</button>
+      <button id="aRetire">${r.status==="retired"?"Restore":"Retire"}</button>
+      <button id="aRevert" ${isDirty(r)?"":"disabled"} title="Throw away this card's unsaved changes">${isNew(r)?"Discard new card":"Undo changes"}</button>
+    </div>
+  </div>
+  <div class="panel"><h2>Card</h2>
+    ${txt("title","Title (prints on the card)")}
+    <div class="row3"><div>${txt("dsd","DSD #","","DSD number(s), comma-separated")}</div><div>${txt("blitz","HPC card #","C45","Prints in the jaw panel as HPC #")}</div><div>${txt("ilco","Ilco #")}</div></div>
+    ${txt("maker","Maker")}
+    ${area("aliases","Other names (one per line, searched, not printed)","",3)}
+    ${txt("models","Models (not printed; searched)")}
+    ${txt("series","Series (one Series-column row each, separated by semicolons)","","Printed in the Series column beside the key blanks, row by row. Leave an entry empty (A; ; C) to keep a row's cell empty so the columns line up.")}
+    ${txt("blanks","Key blanks (one Key Blank row each, separated by semicolons; commas stay in the text)")}
+  </div>
+  <div class="panel"><h2>Cutting</h2>
+    <div class="row3">
+      <div><label>Jaw</label><select data-f="jaw">${opt({A:"Jaw A",B:"Jaw B"},r.jaw)}</select></div>
+      <div><label>Key stop</label><select data-f="stop">${opt(STOPS,r.stop)}</select></div>
+      <div><label>Cutter</label><input type="text" data-f="cutter" list="cutterList" value="${H(r.cutter)}"><datalist id="cutterList">${cutters().map(c=>`<option value="${H(c)}">`).join("")}</datalist></div>
+    </div>
+    <div class="row3"><div>${txt("spacing","Cut to cut","",'As the source gave it; "VAR" = variable')}</div><div>${txt("increment","Depth increment")}</div><div>${txt("spacingBlock","Spacing block","","Spacing block number(s) for cutting machines that use spacing blocks")}</div></div>
+    <div class="row"><div>${txt("wide","Widen lines: side-line distance from cut centre (in)","blank = none","Draws a pair of widen (wide-cut) lines beside every space tick, this far either side of it. C31 / C31X use 0.085.")}</div><div></div></div>
+  </div>
+  <div class="panel"><div class="two">
+    <div>${cutTable("spaces","Spaces","bow to tip")}</div>
+    <div>${cutTable("depths","Depths","shallow to deep")}</div>
+  </div><div class="hint">Labels are kept exactly as typed. Alt = an optional alternative label, printed small at the base of the tick. Up to 12 rows print in the card's tables; every row gets a tick.</div></div>
+  <div class="panel"><h2>Notes</h2>
+    ${area("notes","Printed on the card (up to 3 lines)","",3)}
+    ${area("info","Info (not printed): reference numbers, other source values…","",4)}
+  </div>${extrasPanel()}`;
+  bindForm(); bindExtras(); preview();
+}
+// Extras panel (v1.4: every item editable, items can be added). Each item edits EXTRAS["id:N"] in memory; Save writes the file.
+const XITEMS=[["title","Title"],["note","Notes"],["series","Series list"],["cols","Column headings"],["spaceLabels","Space labels"],["depthLabels","Depth labels"],["cat","Category"],["wide","Widen lines"]];
+const xHas=(x,f)=>f==="cols"?(x.colA!=null||x.colB!=null):x[f]!=null&&x[f]!==undefined;
+const labText=m=>Object.entries(m||{}).map(([a,b])=>a+" = "+b).join("\n");
+const labParse=t=>{ const o={}; lines(t).forEach(l=>{ const i=l.search(/=|→/); if(i>0){ const a=l.slice(0,i).trim(), b=l.slice(i+1).trim(); if(a) o[a]=b; } }); return o; };
+function extrasPanel(){
+  const k="id:"+cur.id, x=EXTRAS[k]||{}, had=exSaved.has(k), any=Object.keys(x).length>0;
+  const head=`<h2>Extras <span class="sp"></span><span style="text-transform:none;letter-spacing:0;font-weight:400">HPC_Card_Extras.js</span></h2>`;
+  if(!EX_OK) return (EXTRAS[k]||had)?`<div class="panel">${head}<div class="hint">HPC_Card_Extras.js can't be read, so its entries can't be changed here.</div></div>`:"";
+  const pend=Object.keys(pending).some(pk=>cardKey(pk)===k);
+  const btns=(f,use)=>`<div style="text-align:right;margin-top:2px">${use?`<button class="x" data-xuse="${f}" title="${H(use)}">Use on card</button>`:""}<button class="x del" data-xdel="${f}" title="Remove from the extras: the database's value is used">Remove</button></div>`;
+  const item=(f,lab,body,use,hint)=>`<div style="border-top:1px solid #eef0f3;padding:6px 0 2px"><div style="display:flex;align-items:center;gap:6px"><label style="margin:0;flex:1">${lab}</label>${btns(f,use)}</div>${body}${hint?`<div class="hint">${hint}</div>`:""}</div>`;
+  const r=[];
+  if(xHas(x,"title")) r.push(item("title","Title (replaces the card's title)",`<input type="text" data-x="title" value="${H(x.title)}">`,"Make this the card's title in the database, then remove it from the extras"));
+  if(xHas(x,"note")) r.push(item("note","Notes (replace the card's printed notes; empty = no notes)",`<textarea data-x="note" rows="3">${H((Array.isArray(x.note)?x.note:noteLines(x.note)).join("\n"))}</textarea>`,"Make these the card's printed notes in the database, then remove them from the extras"));
+  if(xHas(x,"series")) r.push(item("series","Series list (one row per line: series | key blank)",`<textarea data-x="series" rows="4">${H(seriesText(x.series||[]))}</textarea>`,"Make these the card's Series and Key blanks fields in the database (row by row), then remove them from the extras","Replaces the card's Series and Key Blank rows. Up to 12 rows print."));
+  if(xHas(x,"cols")) r.push(item("cols","Column headings",`<div class="row"><input type="text" data-x="colA" value="${H(x.colA??"Series")}"><input type="text" data-x="colB" value="${H(x.colB??"Key Blank")}"></div>`));
+  [["spaceLabels","spaces","Space"],["depthLabels","depths","Depth"]].forEach(([f,c,n])=>{ if(xHas(x,f)) r.push(item(f,`${n} labels to rename (one per line: card label = printed label)`,
+    `<textarea data-x="${f}" rows="2">${H(labText(x[f]))}</textarea>`,"",`The card's ${c} labels: ${cur[c].map(q=>H(q[0])).join(", ")||"none"}.`)); });
+  if(xHas(x,"cat")) r.push(item("cat","Category",`<select data-x="cat">${Object.entries(CATS).map(([a,b])=>`<option value="${a}"${a===x.cat?" selected":""}>${H(b)}</option>`).join("")}</select>`,"Make this the card's category in the database, then remove it from the extras"));
+  if(xHas(x,"wide")) r.push(item("wide","Widen lines: side-line distance in inches, or off",`<input type="text" data-x="wide" value="${x.wide===false?"off":H(x.wide)}">`,"Make this the card's widen-line setting in the database, then remove it from the extras"));
+  const add=XITEMS.filter(([f])=>!xHas(x,f));
+  return `<div class="panel">${head}${!any&&had?`<div class="hint">This card's extras entry will be removed from the file when you save.</div>`:""}${r.join("")}
+    <div class="acts" style="align-items:center">${add.length?`<select id="xAdd" style="width:auto"><option value="">Add an extras item…</option>${add.map(([f,l])=>`<option value="${f}">${l}</option>`).join("")}</select>`:""}
+    ${any?`<button id="xAll">Remove all extras for this card</button>`:""}</div>
+    <div class="hint">Extras replace the database's values when the card is drawn. Changes here are written to HPC_Card_Extras.js by Save.${pend?" This card's entry includes Card Maker changes kept only in this browser; Save writes them to the file as shown.":""}</div></div>`;
+}
+function exSet(fn,redraw=true){ const k="id:"+cur.id, x={...(EXTRAS[k]||{})}; fn(x); if(Object.keys(x).length) EXTRAS[k]=x; else delete EXTRAS[k]; hayCache.delete(cur.id); changed(redraw); if(redraw) renderForm(); }
+const XDEL={cols:["colA","colB"]};
+const XNEW={title:()=>({title:cur.title}),note:()=>({note:[...cur.notes]}),
+  series:()=>({series:seriesRows(seriesFromRecord(cur))}),
+  cols:()=>({colA:"Series",colB:"Key Blank"}),spaceLabels:()=>({spaceLabels:{}}),depthLabels:()=>({depthLabels:{}}),
+  cat:()=>({cat:cur.category||"lock"}),wide:()=>({wide:cur.wide||"0.085"})};
+function bindExtras(){
+  const F=$("form");
+  F.querySelectorAll("[data-xdel]").forEach(b=>b.addEventListener("click",()=>exSet(x=>(XDEL[b.dataset.xdel]||[b.dataset.xdel]).forEach(f=>delete x[f]))));
+  F.querySelectorAll("[data-xuse]").forEach(b=>b.addEventListener("click",()=>{ const f=b.dataset.xuse, x=EXTRAS["id:"+cur.id]; if(!x) return;
+    if(f==="title") cur.title=String(x.title);
+    if(f==="note"){ cur.notes=Array.isArray(x.note)?x.note.map(String):noteLines(x.note); cur.readTipToBow=tipToBow(cur.notes); }
+    if(f==="cat"&&CATS[x.cat]) cur.category=x.cat;
+    if(f==="series"){ const rows=(x.series||[]).map(q=>[String(q[0]??"").trim(),String(q[1]??"").trim()]);
+      const col=i=>{ const a=rows.map(q=>q[i]); while(a.length&&!a[a.length-1]) a.pop(); return a.join("; ").replace(/\s+$/,""); };
+      cur.series=col(0); cur.blanks=col(1); }
+    if(f==="wide") cur.wide=x.wide===false?"":String(x.wide);
+    exSet(y=>delete y[f]); }));
+  F.querySelectorAll("[data-x]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ const f=el.dataset.x, v=el.value;
+    exSet(x=>{
+      if(f==="title"||f==="colA"||f==="colB") x[f]=v.trim();
+      else if(f==="note") x.note=lines(v);
+      else if(f==="series") x.series=seriesRows(v);
+      else if(f==="spaceLabels"||f==="depthLabels") x[f]=labParse(v);
+      else if(f==="cat") x.cat=v;
+      else if(f==="wide"){ const t=v.trim(); x.wide=/^off$/i.test(t)?false:t; }
+    },false); }));
+  const add=$("xAdd"); if(add) add.onchange=()=>{ const f=add.value; if(f&&XNEW[f]) exSet(x=>Object.assign(x,XNEW[f]())); };
+  const all=$("xAll"); if(all) all.onclick=()=>exSet(x=>Object.keys(x).forEach(f=>delete x[f]));
+}
+function cutTable(k,name,order){
+  const alt=true;   // spaces and depths may carry an alternative label (printed small at the base of the tick, as on HPC's C55)
+  const rows=cur[k].map((x,i)=>`<tr data-i="${i}"><td class="lab"><input type="text" data-cut="${k}" data-c="0" value="${H(x[0])}"></td><td><input type="text" data-cut="${k}" data-c="1" value="${H(x[1])}"></td>`+
+    (alt?`<td class="alt"><input type="text" data-cut="${k}" data-c="2" value="${H(x[2]??"")}" title="Alternative label, printed small beside the tick (optional)"></td>`:"")+
+    `<td class="btn"><button class="x" data-mv="${k}:${i}:-1" title="Move up">▲</button><button class="x" data-mv="${k}:${i}:1" title="Move down">▼</button><button class="x del" data-del="${k}:${i}" title="Delete row">✕</button></td></tr>`).join("");
+  return `<h2>${name} <span class="sp"></span><button class="x" data-sort="${k}" title="Put the rows in order (${order}); labels stay with their values">Sort</button><button class="x" data-add="${k}" title="Add a row">+ row</button></h2>
+    <table class="cuts"><tr><th>Label</th><th>Inches</th>${alt?'<th title="Alternative label, printed small at the base of the tick (e.g. Yale original depths 0-4 on C55)">Alt</th>':""}<th></th></tr>${rows}</table><div class="hint" id="st_${k}"></div>`;
+}
+function bindForm(){
+  const F=$("form");
+  F.querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ cur[el.dataset.f]=el.tagName==="SELECT"?el.value:el.value.trim(); changed(el.dataset.f==="status"); }));
+  F.querySelectorAll("[data-l]").forEach(el=>el.addEventListener("input",()=>{ cur[el.dataset.l]=lines(el.value);
+    if(el.dataset.l==="notes") cur.readTipToBow=tipToBow(cur.notes);
+    changed(); }));
+  F.querySelectorAll("[data-src]").forEach(el=>el.addEventListener("change",()=>{ const b=+el.dataset.src; cur.source=el.checked?(cur.source|b):(cur.source&~b); changed(); }));
+  F.querySelectorAll("[data-cut]").forEach(el=>{
+    el.addEventListener("input",()=>{ const i=+el.closest("tr").dataset.i, row=cur[el.dataset.cut][i], c=+el.dataset.c, v=el.value.trim();
+      if(c===2){ if(v) row[2]=v; else row.length=2; } else row[c]=v; changed(); });
+    el.addEventListener("blur",()=>{ if(el.dataset.c!=="1") return; const v=normVal(el.value); if(v!==el.value.trim()){ const i=+el.closest("tr").dataset.i; cur[el.dataset.cut][i][1]=v; el.value=v; changed(); } });
+  });
+  F.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.add, L=cur[k], last=L[L.length-1];
+    const n=last&&/^\d+$/.test(last[0])?String(+last[0]+1):""; L.push([n,""]); changed(); renderForm();
+    const ins=$("form").querySelectorAll(`[data-cut="${k}"][data-c="1"]`); if(ins.length) ins[ins.length-1].focus(); }));
+  F.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{ const [k,i]=b.dataset.del.split(":"); cur[k].splice(+i,1); changed(); renderForm(); }));
+  F.querySelectorAll("[data-mv]").forEach(b=>b.addEventListener("click",()=>{ const [k,i,d]=b.dataset.mv.split(":"), L=cur[k], a=+i, z=a+(+d); if(z<0||z>=L.length) return; [L[a],L[z]]=[L[z],L[a]]; changed(); renderForm(); }));
+  F.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.sort, num=v=>{ const x=parseFloat(v); return isFinite(x)?x:Infinity; };
+    cur[k].sort((p,q)=>k==="spaces"?num(p[1])-num(q[1]):num(q[1])-num(p[1])); changed(); renderForm(); }));
+  $("aVerify").onclick=()=>{ cur.status="verified"; cur.flags=[]; changed(true); renderForm(); };
+  $("aRetire").onclick=()=>{ if(cur.status==="retired") cur.status=saved.has(cur.id)&&JSON.parse(saved.get(cur.id)).status!=="retired"?JSON.parse(saved.get(cur.id)).status:"imported";
+    else{ if(!confirm(`Retire card #${cur.id}? It stays in the database with status "retired" and its number is never reused.`)) return; cur.status="retired"; } changed(true); renderForm(); };
+  $("aDup").onclick=()=>{ const from=cur.id, c=JSON.parse(JSON.stringify(cur)); c.id=DB.nextId++; c.status="imported"; c.flags=[]; c.updated="";
+    c.info=[...c.info.filter(x=>!/^Copied from card #/.test(x)),`Copied from card #${from}`]; R.push(c); changed(true); select(c.id); toast(`Card #${c.id} made from a copy of card #${from}.`); };
+  $("aRevert").onclick=()=>{ const id=cur.id;
+    if(isNew(cur)){ if(!confirm(`Discard new card #${id}?`)) return; R.splice(R.indexOf(cur),1); if(id===DB.nextId-1) DB.nextId--; if(!exSaved.has("id:"+id)) delete EXTRAS["id:"+id]; cur=null; changed(true); renderForm(); preview(); return; }
+    const o=JSON.parse(saved.get(id)); Object.keys(cur).forEach(k=>delete cur[k]); Object.assign(cur,o);
+    const xk="id:"+id; if(exSaved.has(xk)) EXTRAS[xk]=JSON.parse(exSaved.get(xk)); else delete EXTRAS[xk];
+    changed(true); renderForm(); };
+}
+// Inch values as the cards print them: ".150" (a typed "150" or "0.150" becomes ".150"); anything else is left as typed.
+function normVal(v){ v=String(v||"").trim(); if(!v||v.toUpperCase()==="VAR") return v;
+  if(/^\d+$/.test(v)&&v.length===3) return "."+v;
+  if(/^0?\.\d+$/.test(v)) return v.replace(/^0/,"");
+  return v; }
+let pvT=0;
+function changed(lists){
+  hayCache.delete(cur&&cur.id);
+  refreshSave(); cancelAnimationFrame(pvT); pvT=requestAnimationFrame(()=>{ preview(); updateItem(); });
+  if(lists){ fillFiltersKeep(); renderList(); }
+}
+function fillFiltersKeep(){ const v=["fStatus","fCat","fFlag","fSrc"].map(id=>$(id).value); fillFilters(); ["fStatus","fCat","fFlag","fSrc"].forEach((id,i)=>{ $(id).value=v[i]; if($(id).value!==v[i]) $(id).selectedIndex=0; }); }
+function updateItem(){
+  if(!cur) return; const el=document.querySelector(`.it[data-id="${cur.id}"]`); if(!el){ return; }
+  const tmp=document.createElement("div"); const w=words();
+  const r=cur, b=(isNew(r)?`<span class="badge b-new">new</span>`:isDirty(r)?`<span class="badge b-dirty">unsaved</span>`:"")+
+      (r.status==="needs review"?`<span class="badge b-rev">review</span>`:r.status==="retired"?`<span class="badge b-ret">retired</span>`:r.status==="verified"?`<span class="badge b-ver">verified</span>`:"");
+  const no=[`#${r.id}`,r.dsd&&`DSD ${r.dsd.split(",")[0]}${r.dsd.includes(",")?"+":""}`,r.blitz&&`HPC ${r.blitz}`].filter(Boolean).join(" · ");
+  el.innerHTML=`<div class="t">${hlw(r.title||"(no title)",w)}</div><div class="m">${hlw(no,w)}${b}</div>`;
+  const st=document.querySelector(".idline .badge"); const want=isNew(r)?"new, not saved yet":isDirty(r)?"unsaved changes":"";
+  const idl=document.querySelector(".idline"); if(idl){ if(st) st.remove(); if(want) idl.children[0].insertAdjacentHTML("afterend",`<span class="badge ${isNew(r)?"b-new":"b-dirty"}">${want}</span>`); }
+  const rv=$("aRevert"); if(rv) rv.disabled=!isDirty(r);
+}
+
+// ---------- preview and checks ----------
+function preview(){
+  const stage=$("stage"), msgs=$("msgs");
+  if(!cur){ stage.innerHTML=""; msgs.innerHTML=""; return; }
+  let st=cardState(cur);
+  const key="id:"+cur.id, ex=EXTRAS[key];
+  if($("optExtras").checked) st=withExtras(st,key);
+  const sp=withCard(st,()=>cuts("spaces")), dp=withCard(st,()=>cuts("depths"));
+  stage.innerHTML=withCard(st,()=>buildSVG("screen"));
+  const m=[], add=(c,t)=>m.push(`<div class="${c}">${t}</div>`);
+  // tick problems, shown beside each row too
+  [["spaces",sp],["depths",dp]].forEach(([k,list])=>{
+    const rows=document.querySelectorAll(`[data-cut="${k}"][data-c="1"]`);
+    list.forEach((c,i)=>{ const why={"empty":"no value","not a number":"not a number","off the arc":"off the arc","near arc end":"tick touches the end dot"}[c.bad]||"";
+      if(rows[i]) rows[i].classList.toggle("bad",c.bad==="not a number"||c.bad==="off the arc");
+      if(why) add(c.bad==="near arc end"?"warn":"err",`${k==="spaces"?"Space":"Depth"} ${H(c.lab||"(no label)")}: ${why}.`); });
+    { const sp=k==="spaces", A=withCard(st,()=>sp?arcs().I:arcs().D), T=sp?G.spaceTick:G.depthTick, N=sp?"Space":"Depth", good=list.filter(c=>c.ang!=null).sort((a,b)=>a.ang-b.ang);
+      const wideAng=sp&&st.wideLines&&parseFloat(st.wideOff)>0?Math.asin(Math.min(1,parseFloat(st.wideOff)*72/((T.r0+T.side)/2)))*180/Math.PI:0;
+      const dir=sp?-1:1;   // spaces' alternative labels sit on the counter-clockwise side, depths' on the clockwise side
+      good.forEach((c,i)=>{ if(!c.alt) return; const p=withCard(st,()=>altLabelPos(A,c,T,dir)), nx=good[i+dir];
+        if(nx&&dir*(p.reach-nx.ang)+0.3>0) add("warn",`${N} ${H(c.lab)}: its alternative label \u201c${H(c.alt)}\u201d runs into the tick for ${N.toLowerCase()} ${H(nx.lab)}.`);
+        else if(wideAng&&Math.abs(p.reach-c.ang)>wideAng-0.3) add("warn",`${N} ${H(c.lab)}: its alternative label \u201c${H(c.alt)}\u201d runs into the widen line.`);
+        if(dir>0?p.reach>A.a1:p.reach<A.a0) add("warn",`${N} ${H(c.lab)}: its alternative label \u201c${H(c.alt)}\u201d runs past the end of the arc.`); }); }
+    const labs=cur[k].map(x=>x[0]), dup=labs.filter((x,i)=>labs.indexOf(x)!==i);
+    if(dup.length) add("err",`${k==="spaces"?"Spaces":"Depths"}: label ${[...new Set(dup)].map(H).join(", ")} is used twice.`);
+    if(labs.some(x=>!x)) add("warn",`${k==="spaces"?"Spaces":"Depths"}: a row has no label.`);
+    if(cur[k].length>12) add("warn",`${cur[k].length} ${k}: only the first 12 print in the card's table (every one gets a tick).`);
+    const v=cur[k].map(x=>parseFloat(x[1])).filter(isFinite), up=k==="spaces";
+    if(v.some((x,i)=>i&&(up?x<v[i-1]:x>v[i-1]))) add("info",`${k==="spaces"?"Spaces aren't in order (bow to tip)":"Depths aren't in order (shallow to deep)"}: Sort puts them in order without changing any label.`);
+  });
+  if(!cur.title) add("warn","The card has no title.");
+  { const n=seriesRows(seriesFromRecord(cur)).length; if(n>12) add("warn",`Series / key blanks make ${n} rows: only the first 12 print.`); }
+  if(!cur.spaces.length||!cur.depths.length) add("err","A card needs at least one space and one depth.");
+  if(cur.notes.length>3) add("warn",`${cur.notes.length} printed notes: only the first 3 fit on the card.`);
+  if(cur.stop==="tip?") add("warn","Key stop not known yet: the card prints \"TIP STOP - WHICH?\".");
+  const wv=String(cur.wide||"").trim();
+  if(wv&&!(parseFloat(wv)>0&&/^\d*\.?\d+$/.test(wv))) add("err",`Widen lines: "${H(wv)}" isn't a distance in inches (e.g. 0.085).`);
+  if(cur.flags.includes("widen lines - check")){ const m=[...cur.notes,...cur.info].filter(x=>/\bwiden|\bwide\b/i.test(x));
+    add("warn",`Widen lines to check${m.length?": the card says "+m.map(x=>"\u201c"+H(x)+"\u201d").join(", "):""}. Set the side-line distance if the card needs widen lines, then remove this review reason (or Mark verified).`); }
+  if(!cur.cutter) add("warn","No cutter: the card prints \"Cutter:\" with nothing after it.");
+  const d=cur.depths.map(x=>parseFloat(x[1])).filter(isFinite);
+  if(d.length){ const rule=d.some(x=>x<=0.140)?"B":"A"; if(rule!==cur.jaw) add("info",`Depth rule says Jaw ${rule} (any depth .140 or less uses Jaw B); the card is set to Jaw ${cur.jaw}.`); }
+  if(cur.status==="needs review") add("warn","Needs review"+(cur.flags.length?": "+cur.flags.map(H).join("; "):"")+".");
+  if(cur.status==="retired") add("info","Retired: kept in the database, its number is never reused.");
+  if(ex){ const wx=ex.wide; if(wx!=null&&wx!==false&&!(parseFloat(wx)>0&&/^\d*\.?\d+$/.test(String(wx).trim()))) add("err",`Extras widen lines: "${H(wx)}" isn't a distance in inches or "off".`);
+    [["spaceLabels","spaces"],["depthLabels","depths"]].forEach(([f,c])=>{ const bad=Object.keys(ex[f]||{}).filter(l=>!cur[c].some(q=>q[0]===l)); if(bad.length) add("warn",`Extras ${c==="spaces"?"space":"depth"} labels: the card has no label ${bad.map(H).join(", ")}, so ${bad.length===1?"it renames":"they rename"} nothing.`); });
+    if(Array.isArray(ex.series)&&ex.series.length>12) add("warn",`Extras series list has ${ex.series.length} rows: only 12 print.`); }
+  if(ex){ const f=extrasFields(ex); add("info",`HPC_Card_Extras.js changes this card's ${f.join(", ")||"data"}${$("optExtras").checked?" (shown in the preview)":" (not shown: tick \"with extras\")"}. Edit or remove them in the Extras panel.`); }
+  if(!m.length) add("ok","No problems found.");
+  msgs.innerHTML=m.join("");
+}
+$("optExtras").addEventListener("change",preview);
+$("optBig").checked=bigTitle;   // starts as the Card Maker's Print large title setting
+$("optBig").addEventListener("change",()=>{ bigTitle=$("optBig").checked; preview(); });
+
+// ---------- new card ----------
+$("bNew").onclick=()=>{
+  const r={id:DB.nextId++,status:"imported",flags:[],source:8,dsd:"",blitz:"",ilco:"",category:"lock",maker:"",title:"",aliases:[],models:"",blanks:"",series:"",
+    jaw:"A",stop:"shoulder",cutter:"CW-1011",spacing:"",increment:"",spacingBlock:"",readTipToBow:false,wide:"",spaces:[["1",""]],depths:[["1",""]],notes:[],info:[],updated:""};
+  R.push(r); changed(true); fillFiltersKeep(); select(r.id); const t=$("form").querySelector('[data-f="title"]'); if(t) t.focus();
+};
+
+// ---------- start ----------
+$("bSave").onclick=()=>save();
+$("bFolder").onclick=async()=>{ try{ await pickFolder(); toast(`Saving to ${dir.name}.`); }catch(e){ if(e.name!=="AbortError") toast(e.message||String(e),true); } };
+document.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){ e.preventDefault(); save(); } });
+window.addEventListener("beforeunload",e=>{ if(dirtyList().length||headDirty()){ e.preventDefault(); e.returnValue=""; } });
+fillFilters(); renderList(); refreshSave();
+(async()=>{ if(CAN_WRITE){ const d=await kv("folder"); if(d&&d.kind==="directory") dir=d; } await folderState(); })();
+const fromHash=()=>{ const h=+location.hash.slice(1); if(h&&R.some(r=>r.id===h)&&(!cur||cur.id!==h)) select(h); };
+window.addEventListener("hashchange",fromHash); fromHash();
+window.BLITZ_EDITOR={save,select,dbText,get dir(){return dir;},set dir(d){dir=d;},R,DB};   // for testing
+})();
+</script>
+</body>
+</html>

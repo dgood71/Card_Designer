@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Micrometer Card Maker</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--warn:#b54708;--warnbg:#fff4e5;--err:#b42318;--errbg:#fdecea;--ok:#067647}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{padding:12px 20px;background:#1d2330;color:#fff;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sp{flex:1}
+  button,select,input{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  header button{background:#2c3446;border-color:#3b4560;color:#fff}
+  header button.primary{background:var(--accent);border-color:var(--accent)}
+  main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:16px;padding:16px;align-items:start}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .panel h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+  label.chk{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin:6px 0}
+  input[type=text],input[type=number],select{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .msgs div{padding:6px 9px;border-radius:6px;margin:4px 0;font-size:13px}
+  .msgs .warn{background:var(--warnbg);color:var(--warn)}
+  .msgs .err{background:var(--errbg);color:var(--err)}
+  .msgs .info{color:var(--muted)}
+  .preview{position:sticky;top:12px}
+  .preview .stage{background:#e6e8ec;border-radius:10px;padding:14px;display:flex;justify-content:center}
+  .preview svg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:100%;max-width:760px;height:auto}
+  .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .tools label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px;color:var(--ink)}
+  details summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
+  #printArea{display:none}
+  @page{size:letter portrait;margin:0}
+  @media print{
+    html,body{margin:0;padding:0;background:#fff;height:11in;overflow:hidden}
+    body>*:not(#printArea){display:none!important}
+    #printArea{display:block;position:absolute;left:0;top:0}
+    #printArea svg{width:8.5in;height:11in;display:block}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Blitz 1200 Micrometer Card</h1>
+  <select id="preset" title="Load a built-in micrometer card"></select>
+  <span class="sp"></span>
+  <button id="btnSvg">Download SVG</button>
+  <button id="btnPdf">Download PDF</button>
+  <button id="btnPrint" class="primary">Print card</button>
+</header>
+<main>
+<div>
+  <section class="panel">
+    <h2>Machine setup</h2>
+    <div class="row">
+      <div><label>Scale</label><select id="scale"><option value="instacode">Instacode scale</option><option value="hpc">HPC scale</option></select></div>
+      <div><p class="hint" style="margin-top:22px">Printed on the card's bottom-right corner.</p></div>
+    </div>
+    <div class="row3">
+      <div><label>Vice</label><select id="vice"><option value="A">A</option><option value="B">B</option></select></div>
+      <div><label>Key stop</label><select id="stop"><option value="shoulder">Shoulder</option><option value="tip">Black (horseshoe) tip stop</option><option value="red">Red tip stop</option></select></div>
+      <div><label>Units</label><select id="unit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div>
+    </div>
+    <p class="hint">Uses the same tick formulas as the Card Maker, so a micrometer card checks exactly what your generated cards will print.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Scales</h2>
+    <div class="row"><div><label>Depth: value per division</label><input type="number" id="dInc" step="any"></div><div><label>Depth: number every</label><input type="number" id="dLab" step="any"></div></div>
+    <div class="row"><div><label>Spaces: value per division</label><input type="number" id="sInc" step="any"></div><div><label>Spaces: number every</label><input type="number" id="sLab" step="any"></div></div>
+    <div class="row"><div><label>Depth range from</label><input type="text" id="dMin" placeholder="whole arc"></div><div><label>Depth range to</label><input type="text" id="dMax" placeholder="whole arc"></div></div>
+    <div class="row"><div><label>Spaces range from</label><input type="text" id="sMin" placeholder="whole arc"></div><div><label>Spaces range to</label><input type="text" id="sMax" placeholder="whole arc"></div></div>
+    <p class="hint">Every numbered value gets a long tick and a dot. Halfway between numbers gets a medium tick. Leave a range box blank to run the scale to that end of the arc.</p>
+    <label class="chk"><input type="checkbox" id="arcs"> Draw the arc lines and end dots (as on a regular card)</label>
+  </section>
+
+  <section class="panel">
+    <h2>Card text</h2>
+    <div class="row"><div><label>Card ID</label><input type="text" id="cardId"></div><div></div></div>
+    <label>Title line 1</label><input type="text" id="t1">
+    <label>Title line 2</label><input type="text" id="t2">
+    <label>Title line 3</label><input type="text" id="t3">
+    <label>Title line 4</label><input type="text" id="t4">
+    <label>Note (small print)</label><input type="text" id="note">
+    <p class="hint">Leave a title line blank to fill it in automatically from the setup.</p>
+  </section>
+
+  <section class="panel">
+    <details><summary>Calibration (advanced)</summary>
+      <p class="hint"><b id="calScale"></b>: <span id="calSource"></span> Same constants as the Card Maker; change them here only if you changed them there.</p>
+      <div class="row"><div><label>Depth rate, Vice A (°/mm)</label><input type="number" step="0.0001" id="cDs"></div><div><label>Depth rate, Vice B (°/mm)</label><input type="number" step="0.0001" id="cDsB"></div></div>
+      <div class="row"><div><label>Space rate (°/mm)</label><input type="number" step="0.0001" id="cSs"></div><div></div></div>
+      <div class="row"><div><label>Depth zero, Vice A (°)</label><input type="number" step="0.01" id="cDA"></div><div><label>Depth zero, Vice B (°)</label><input type="number" step="0.01" id="cDB"></div></div>
+      <div class="row"><div><label>Space zero, shoulder (°)</label><input type="number" step="0.01" id="cSS"></div><div><label>Space zero, black tip stop (°)</label><input type="number" step="0.01" id="cST"></div></div>
+      <div class="row"><div><label>Space zero, red tip stop (°)</label><input type="number" step="0.01" id="cSR"></div><div></div></div>
+      <p class="hint">Arc centre offsets from the Instacode template, in points (+ right / + down):</p>
+      <div class="row3"><div><label>Depth arc A: x</label><input type="number" step="0.01" id="cAx"></div><div><label>Depth arc A: y</label><input type="number" step="0.01" id="cAy"></div><div></div></div>
+      <div class="row3"><div><label>Depth arc B: x</label><input type="number" step="0.01" id="cBx"></div><div><label>Depth arc B: y</label><input type="number" step="0.01" id="cBy"></div><div></div></div>
+      <div class="row3"><div><label>Spaces arc: x</label><input type="number" step="0.01" id="cSx"></div><div><label>Spaces arc: y</label><input type="number" step="0.01" id="cSy"></div><div></div></div>
+      <div class="row"><div><label>Extra depth trim (°)</label><input type="number" step="0.01" id="cDT"></div><div><label>Extra space trim (°)</label><input type="number" step="0.01" id="cST2"></div></div>
+      <button id="btnCalReset" style="margin-top:8px">Reset this scale to measured values</button>
+    </details>
+  </section>
+</div>
+
+<div class="preview">
+  <div class="panel">
+    <div class="tools">
+      <label><input type="checkbox" id="optRuler"> Print scale-check ruler</label>
+      <label><input type="checkbox" id="optFull"> Show whole page</label>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="panel">
+    <details><summary>Printer scale correction</summary>
+      <p class="hint">Shared with the Card Maker when both pages are opened from the same folder in the same browser. Print with the ruler on, measure the rulers, enter the measurements and click <b>Calculate</b>. The downloaded SVG always stays true size. Downloaded PDFs are true size too, unless you tick the box below.</p>
+      <div class="row3" style="align-items:end">
+        <div><label>Measured in</label><select id="pUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div>
+        <div><label id="pLh">Horizontal ruler measured</label><input type="number" id="pMh" step="0.001" min="0"></div>
+        <div><label id="pLv">Vertical ruler measured</label><input type="number" id="pMv" step="0.001" min="0"></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button id="pApply" class="primary">Calculate</button><button id="pReset">Reset to 100%</button></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Across (horizontal) %</label><input type="number" id="pSx" step="0.01" min="90" max="110"></div>
+        <div><label>Down (vertical) %</label><input type="number" id="pSy" step="0.01" min="90" max="110"></div>
+      </div>
+      <p class="hint" id="pStatus"></p>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="pPdf"> Also apply this correction to downloaded PDFs</label>
+    </details>
+  </div>
+</div>
+</main>
+<div id="printArea"></div>
+
+<script>
+// ---------- PDF export ----------
+// Converts the card SVG this page draws into a true vector PDF, entirely in the browser (works offline).
+// It understands the SVG features these pages use: g/transform, path (M L H V C A Z), line, rect, circle,
+// text (rotate, anchor, bold, letter-spacing), textPath along a path, and embedded images.
+// Fonts are the PDF built-in Helvetica / Helvetica-Bold, which have the same widths as Arial.
+async function svgToPdf(svgText, title){
+  const N=v=>{let s=(+v).toFixed(4).replace(/\.?0+$/,""); return s==="-0"||s===""?"0":s;};
+  const ctx=document.createElement("canvas").getContext("2d");
+  const width=(s,size,bold,ls)=>{ctx.font=`${bold?"bold ":""}1000px Arial, Helvetica, sans-serif`; return ctx.measureText(s).width/1000*size+(ls||0)*s.length;};
+  const WIN={0x2013:0x96,0x2014:0x97,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
+  const pdfStr=s=>"("+[...s].map(ch=>{let c=ch.codePointAt(0); c=c<128||(c>=160&&c<256)?c:(WIN[c]||63);
+    if(c===40||c===41||c===92) return "\\"+String.fromCharCode(c);
+    return c<32||c>126?"\\"+c.toString(8).padStart(3,"0"):String.fromCharCode(c);}).join("")+")";
+  const col=v=>{ if(!v||v==="none") return null; let h=v.trim().replace("#",""); if(h.length===3) h=h.split("").map(c=>c+c).join("");
+    if(!/^[0-9a-f]{6}$/i.test(h)) return "0 0 0"; return [0,2,4].map(i=>N(parseInt(h.substr(i,2),16)/255)).join(" "); };
+  const tfOps=tf=>{ const o=[]; for(const [,fn,args] of tf.matchAll(/(\w+)\(([^)]*)\)/g)){ const a=args.trim().split(/[\s,]+/).map(Number);
+      if(fn==="translate") o.push(`1 0 0 1 ${N(a[0])} ${N(a[1]||0)} cm`);
+      else if(fn==="scale") o.push(`${N(a[0])} 0 0 ${N(a.length>1?a[1]:a[0])} 0 0 cm`);
+      else if(fn==="rotate"){ const r=a[0]*Math.PI/180,c=Math.cos(r),s=Math.sin(r),x=a[1]||0,y=a[2]||0;
+        o.push(`1 0 0 1 ${N(x)} ${N(y)} cm`,`${N(c)} ${N(s)} ${N(-s)} ${N(c)} 0 0 cm`,`1 0 0 1 ${N(-x)} ${N(-y)} cm`); }
+      else if(fn==="matrix") o.push(a.map(N).join(" ")+" cm"); }
+    return o.join("\n"); };
+  // SVG elliptical arc -> cubic Beziers (standard endpoint-to-centre conversion)
+  function arcBez(x1,y1,rx,ry,phi,fa,fs,x2,y2){
+    const ph=phi*Math.PI/180,cs=Math.cos(ph),sn=Math.sin(ph),dx=(x1-x2)/2,dy=(y1-y2)/2;
+    const xp=cs*dx+sn*dy, yp=-sn*dx+cs*dy; rx=Math.abs(rx); ry=Math.abs(ry);
+    const lam=xp*xp/(rx*rx)+yp*yp/(ry*ry); if(lam>1){rx*=Math.sqrt(lam);ry*=Math.sqrt(lam);}
+    const num=Math.max(0,rx*rx*ry*ry-rx*rx*yp*yp-ry*ry*xp*xp), den=rx*rx*yp*yp+ry*ry*xp*xp;
+    let k=den?Math.sqrt(num/den):0; if(fa===fs) k=-k;
+    const cxp=k*rx*yp/ry, cyp=-k*ry*xp/rx, cx=cs*cxp-sn*cyp+(x1+x2)/2, cy=sn*cxp+cs*cyp+(y1+y2)/2;
+    const ang=(ux,uy,vx,vy)=>Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy);
+    const t1=ang(1,0,(xp-cxp)/rx,(yp-cyp)/ry); let dt=ang((xp-cxp)/rx,(yp-cyp)/ry,(-xp-cxp)/rx,(-yp-cyp)/ry);
+    if(!fs&&dt>0) dt-=2*Math.PI; else if(fs&&dt<0) dt+=2*Math.PI;
+    const n=Math.max(1,Math.ceil(Math.abs(dt)/(Math.PI/4)-1e-9)), seg=dt/n, kk=4/3*Math.tan(seg/4), out=[];
+    const P=a=>[cx+rx*Math.cos(a)*cs-ry*Math.sin(a)*sn, cy+rx*Math.cos(a)*sn+ry*Math.sin(a)*cs];
+    const D=a=>[-rx*Math.sin(a)*cs-ry*Math.cos(a)*sn, -rx*Math.sin(a)*sn+ry*Math.cos(a)*cs];
+    for(let i=0;i<n;i++){const a1=t1+i*seg,a2=a1+seg,p1=P(a1),p2=P(a2),d1=D(a1),d2=D(a2);
+      out.push([p1[0]+kk*d1[0],p1[1]+kk*d1[1],p2[0]-kk*d2[0],p2[1]-kk*d2[1],p2[0],p2[1]]);}
+    return out;
+  }
+  // Path data -> list of segments in absolute coordinates: ["M",x,y] ["L",x,y] ["C",x1,y1,x2,y2,x,y] ["Z"]
+  function parsePath(d){
+    const tok=d.match(/[MLHVCAZmlhvcaz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g)||[]; const segs=[]; let i=0,cmd="",x=0,y=0,sx=0,sy=0;
+    const num=()=>+tok[i++];
+    while(i<tok.length){
+      if(/[a-z]/i.test(tok[i])) cmd=tok[i++];
+      const rel=cmd===cmd.toLowerCase()&&cmd!=="z", C=cmd.toUpperCase(), ox=rel?x:0, oy=rel?y:0;
+      if(C==="M"){x=ox+num();y=oy+num();sx=x;sy=y;segs.push(["M",x,y]);cmd=rel?"l":"L";}
+      else if(C==="L"){x=ox+num();y=oy+num();segs.push(["L",x,y]);}
+      else if(C==="H"){x=ox+num();segs.push(["L",x,y]);}
+      else if(C==="V"){y=oy+num();segs.push(["L",x,y]);}
+      else if(C==="C"){const a=[ox+num(),oy+num(),ox+num(),oy+num(),ox+num(),oy+num()];segs.push(["C",...a]);x=a[4];y=a[5];}
+      else if(C==="A"){const rx=num(),ry=num(),ph=num(),fa=num(),fs=num(),x2=ox+num(),y2=oy+num();
+        arcBez(x,y,rx,ry,ph,fa,fs,x2,y2).forEach(b=>segs.push(["C",...b]));x=x2;y=y2;}
+      else if(C==="Z"){segs.push(["Z"]);x=sx;y=sy;}
+      else throw new Error("Unsupported path command "+cmd);
+    }
+    return segs;
+  }
+  const segOps=segs=>segs.map(s=>s[0]==="M"?`${N(s[1])} ${N(s[2])} m`:s[0]==="L"?`${N(s[1])} ${N(s[2])} l`:s[0]==="C"?s.slice(1).map(N).join(" ")+" c":"h").join("\n");
+  // Flatten a path to a polyline with running length, for laying text along it.
+  function flatten(segs){ const pts=[]; let cur=[0,0];
+    for(const s of segs){ if(s[0]==="M"||s[0]==="L"){cur=[s[1],s[2]];pts.push(cur);}
+      else if(s[0]==="C"){const p0=cur;for(let t=1;t<=40;t++){const u=t/40,a=(1-u)**3,b=3*(1-u)**2*u,c=3*(1-u)*u*u,d=u**3;
+        pts.push([a*p0[0]+b*s[1]+c*s[3]+d*s[5],a*p0[1]+b*s[2]+c*s[4]+d*s[6]]);}cur=[s[5],s[6]];}}
+    const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    const at=dist=>{let i=1;while(i<pts.length-1&&L[i]<dist)i++;const a=pts[i-1],b=pts[i],t=(dist-L[i-1])/((L[i]-L[i-1])||1);
+      return {x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,ang:Math.atan2(b[1]-a[1],b[0]-a[0])};};
+    return {len:L[L.length-1],at};
+  }
+
+  const doc=new DOMParser().parseFromString(svgText,"image/svg+xml"), root=doc.documentElement;
+  if(root.querySelector("parsererror")) throw new Error("could not read the card drawing");
+  const defs={}; root.querySelectorAll("[id]").forEach(e=>{ if(e.tagName==="path") defs[e.id]=e.getAttribute("d"); });
+  const ops=["1 0 0 -1 0 792 cm"], images=[];
+  const INH=["fill","stroke","stroke-width","font-size","font-weight","text-anchor","letter-spacing"];
+  function paint(s,kind){ const f=kind==="line"?null:col(s.fill??"#000"), k=col(s.stroke??"none");
+    let pre=""; if(f) pre+=`${f} rg\n`; if(k) pre+=`${k} RG\n${N(s["stroke-width"]??1)} w\n`;
+    return {pre,op:f&&k?"B":f?"f":k?"S":"n"}; }
+  function textOps(el,s){
+    const size=+(s["font-size"]||16), bold=/bold|[6-9]00/.test(s["font-weight"]||""), font=bold?"/F2":"/F1", ls=+(s["letter-spacing"]||0);
+    const fill=col(s.fill??"#000")||"0 0 0", tp=el.querySelector("textPath");
+    ops.push("q"); const tf=el.getAttribute("transform"); if(tf) ops.push(tfOps(tf));
+    ops.push(`${fill} rg`,"BT",`${font} ${N(size)} Tf`);
+    if(tp){
+      const ref=(tp.getAttribute("href")||tp.getAttribute("xlink:href")||"").replace("#",""), d=defs[ref]; if(!d){ops.push("ET","Q");return;}
+      const path=flatten(parsePath(d)), str=tp.textContent, total=width(str,size,bold,ls);
+      const so=tp.getAttribute("startOffset")||"0", off=so.endsWith("%")?parseFloat(so)/100*path.len:+so;
+      const anchor=tp.getAttribute("text-anchor")||s["text-anchor"]||"start";
+      let cur=off-(anchor==="middle"?total/2:anchor==="end"?total:0);
+      for(const ch of str){ const w=width(ch,size,bold,0), m=path.at(cur+w/2), c=Math.cos(m.ang), sn=Math.sin(m.ang);
+        ops.push(`${N(c)} ${N(sn)} ${N(sn)} ${N(-c)} ${N(m.x-w/2*c)} ${N(m.y-w/2*sn)} Tm`,`${pdfStr(ch)} Tj`); cur+=w+ls; }
+    } else {
+      const str=el.textContent, anchor=s["text-anchor"]||"start", w=width(str,size,bold,ls);
+      const x=+el.getAttribute("x")-(anchor==="middle"?w/2:anchor==="end"?w:0), y=+el.getAttribute("y");
+      if(ls) ops.push(`${N(ls)} Tc`);
+      ops.push(`1 0 0 -1 ${N(x)} ${N(y)} Tm`,`${pdfStr(str)} Tj`);
+    }
+    ops.push("ET","Q");
+  }
+  async function addImage(el){
+    const href=el.getAttribute("href")||el.getAttribute("xlink:href"); if(!href) return;
+    const img=new Image(); img.src=href; await img.decode();
+    const iw=img.naturalWidth, ih=img.naturalHeight, cv=document.createElement("canvas"); cv.width=iw; cv.height=ih;
+    const c2=cv.getContext("2d"); c2.fillStyle="#fff"; c2.fillRect(0,0,iw,ih); c2.drawImage(img,0,0);
+    const px=c2.getImageData(0,0,iw,ih).data, rgb=new Uint8Array(iw*ih*3);
+    for(let i=0,j=0;i<px.length;i+=4){rgb[j++]=px[i];rgb[j++]=px[i+1];rgb[j++]=px[i+2];}
+    const name="/Im"+(images.length+1); images.push({name,iw,ih,data:await deflate(rgb)});
+    const x=+el.getAttribute("x"),y=+el.getAttribute("y"),W=+el.getAttribute("width"),H=+el.getAttribute("height");
+    const sc=Math.min(W/iw,H/ih), dw=iw*sc, dh=ih*sc, dx=x+(W-dw)/2, dy=y+(H-dh)/2;   // xMidYMid meet
+    ops.push("q",`${N(dw)} 0 0 ${N(-dh)} ${N(dx)} ${N(dy+dh)} cm`,`${name} Do`,"Q");
+  }
+  async function walk(el,st){
+    for(const ch of el.children){
+      const tag=ch.tagName; if(tag==="defs"||tag==="title") continue;
+      const s={...st}; INH.forEach(a=>{ if(ch.hasAttribute(a)) s[a]=ch.getAttribute(a); });
+      if(tag==="text"){ textOps(ch,s); continue; }
+      ops.push("q"); const tf=ch.getAttribute("transform"); if(tf) ops.push(tfOps(tf));
+      const g=a=>+(ch.getAttribute(a)||0);
+      if(tag==="g") await walk(ch,s);
+      else if(tag==="image") await addImage(ch);
+      else { let geo="", kind="";
+        if(tag==="line"){geo=`${N(g("x1"))} ${N(g("y1"))} m\n${N(g("x2"))} ${N(g("y2"))} l`;kind="line";}
+        else if(tag==="rect") geo=`${N(g("x"))} ${N(g("y"))} ${N(g("width"))} ${N(g("height"))} re`;
+        else if(tag==="path") geo=segOps(parsePath(ch.getAttribute("d")||""));
+        else if(tag==="circle"){const cx=g("cx"),cy=g("cy"),r=g("r"); geo=segOps(parsePath(`M${cx-r} ${cy}A${r} ${r} 0 1 1 ${cx+r} ${cy}A${r} ${r} 0 1 1 ${cx-r} ${cy}Z`));}
+        if(geo){ const p=paint(s,kind); if(p.op!=="n") ops.push(p.pre+geo+"\n"+p.op); }
+      }
+      ops.push("Q");
+    }
+  }
+  async function deflate(u8){ const cs=new CompressionStream("deflate"); const w=cs.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); }
+
+  await walk(root,{});
+  const enc=new TextEncoder(), content=await deflate(enc.encode(ops.join("\n")));
+  const chunks=[], offs=[]; let len=0;
+  const push=x=>{const b=typeof x==="string"?enc.encode(x):x; chunks.push(b); len+=b.length;};
+  const obj=(n,dict,stream)=>{offs[n]=len; push(`${n} 0 obj\n${dict}\n`); if(stream){push("stream\n");push(stream);push("\nendstream\n");} push("endobj\n");};
+  push("%PDF-1.4\n"); push(new Uint8Array([37,226,227,207,211,10]));
+  const imgFirst=7, xo=images.map((im,i)=>`${im.name} ${imgFirst+i} 0 R`).join(" ");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >>${xo?` /XObject << ${xo} >>`:""} >> /Contents 4 0 R >>`);
+  obj(4,`<< /Length ${content.length} /Filter /FlateDecode >>`,content);
+  obj(5,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  obj(6,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  images.forEach((im,i)=>obj(imgFirst+i,`<< /Type /XObject /Subtype /Image /Width ${im.iw} /Height ${im.ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${im.data.length} >>`,im.data));
+  const infoN=imgFirst+images.length;
+  obj(infoN,`<< /Title ${pdfStr(title||"HPC card")} /Producer ${pdfStr(typeof PAGE_NAME!=="undefined"?PAGE_NAME+" v"+PAGE_VERSION:"HPC Blitz Card Maker")} >>`);
+  const xref=len, count=infoN+1;
+  push(`xref\n0 ${count}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${count} /Root 1 0 R /Info ${infoN} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:"application/pdf"});
+}
+</script>
+<script>
+// ================= VERSION =================
+// Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
+// The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs.
+const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.12";
+// Change log:
+//   1.0  2026-11-20  First versioned release. Same template and formulas ("Instacode scale") as Card Maker 1.0; built-in HPC micrometer cards
+//                    CMMI, CMMM, CMBI, CMRT, CMRM, CMHT, CMHM; shoulder, black (horseshoe) and red tip stops;
+//                    printer scale correction; PDF download.
+//   1.1  2026-11-20  Added the "HPC scale" beside the Instacode scale (same scales as Card Maker 1.1). The scale in use is
+//                    printed on the card's bottom-right corner and in the small print. Instacode-scale output unchanged.
+//   1.2  2026-11-20  Scale numbers moved in to sit just outside their dots (gap 1.6 pt, was about 6.5 pt) so they show
+//                    through the machine's card-holder window. Tick positions unchanged.
+//   1.3  2026-11-20  "CARD" and the card ID are centred in their boxes on the right edge (long IDs shrink to fit).
+//                    Cosmetic only; scales unchanged.
+//   1.4  2026-11-23  Spaces ticks drawn like HPC's CMMI: short every division, raised every .010" (new "Raise every"
+//                    setting), longer at the half-way .050", and numbered ticks run up to their dot. Tick positions unchanged.
+//   1.5  2026-11-23  Tick lengths are now a fixed standard copied from HPC's CMMI (the "Raise every" settings are gone).
+//                    Depths now match HPC too: 6.4 pt every division, 8.15 pt half-way, numbered ticks up to their dot.
+//                    Tick positions unchanged.
+//   1.6  2026-11-24  HPC scale: tip-stop zeros now measured from true-scale scans of HPC's 2012 CMHT (horseshoe -107.19)
+//                    and CMRT (red -59.88) instead of estimated (-107.22 / -59.87). Estimate warnings removed.
+//   1.7  2026-12-03  Added CMBM (metric, B jaw, left hand insertion): CMBI's jaw B depth geometry with CMMM's metric
+//                    divisions. Ranges are CMBI's converted to mm and rounded down to the half-millimetre, as CMMM's are
+//                    from CMMI's (no CMBM scan yet).
+//   1.8  2026-12-03  The page always opens on the HPC scale (as the Card Maker has since its v1.9); a saved choice of scale
+//                    is no longer restored. Switching to the Instacode scale still works for the current visit.
+//   1.9  2026-12-07  The card is centred top to bottom on the page (with the scale-check rulers under it, card and rulers
+//                    together); the 9" vertical ruler is centred on its own; printer correction scales about the page
+//                    centre. Same layout as the Card Maker v1.36. The card itself is unchanged.
+//   1.10 2026-12-09  Vice B depth scale drawn on the Vice A arc (as the Card Maker since its v1.34): arc and end dots in the
+//                    Vice A place, each tick moved along its own pointer line (the ray from the Vice A arc centre, the
+//                    machine's pivot) so every reading is exactly as before. Instacode scale (one arc) unchanged.
+//   1.11 2026-12-09  Depth half-way ticks (e.g. .150, .170) lengthened from 8.15 to 11.2 pt: halfway between a division tick
+//                    (6.4 pt) and a numbered tick (16 pt, up to its dot), so they stand out. Tick positions unchanged.
+//   1.12 2026-12-11  Bottom corners rounded like HPC's cards (12 pt radius); the bottom-edge text moved in to clear them.
+const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
+const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
+function versionSVG(){ return `<g font-size="5" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="50" y="422">${esc(versionText())}</text><text x="333.9" y="422" text-anchor="end">${esc((SCALES[S.scale]||SCALES.instacode).label)}</text></g>`; }
+document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PAGE_VERSION}</span>`);
+// ---------- Template geometry: identical to HPC_Blitz_Card_Maker.html (PDF points, page origin top-left) ----------
+const G = {
+  card:{x0:42.48,y0:41.955,x1:341.4,y1:426.6},
+  outline:"M42.48 41.955H341.4V414.6A12 12 0 0 1 329.4 426.6H240.81L204.81 361.125C201.6 357.307 196.867 355.103 191.872 355.103C186.915 355.103 182.205 357.277 178.995 361.057L143.062 426.6H54.48A12 12 0 0 1 42.48 414.6Z",
+  cornerR:12,   // bottom corners rounded like HPC's cards (radius 12 pt, about 1/6")
+  depthArc:{cx:191.864,cy:414.394,r:183.66, a0:-43.89, a1:41.62, p0:[64.545,282.037], p1:[313.86,277.11]},
+  spaceArc:{cx:191.872,cy:372.468,r:99.12, a0:-105.95, a1:105.35, p0:[96.562,399.705], p1:[287.46,398.7]},
+  dots:[[313.87,276.98],[64.45,281.99],[287.55,398.69],[96.44,399.68]], dotR:2.764,
+  stroke:0.375
+};
+// Same two scales as HPC_Blitz_Card_Maker.html - keep the numbers in step if either page is changed.
+// ================= SCALES =================
+// Two test scales, kept side by side until machine tests show which is true (the answer may end up a mix of both).
+//  "Instacode scale": measured from 9 Instacode card PDFs (tick angles fit to about 0.01 deg).
+//  "HPC scale": measured from true-scale scans of HPC's blue 2012 micrometer cards (ScanMicrometer1.pdf):
+//               CMMI for Vice A depths and all spaces, CMBI for Vice B depths. Tip-stop zeros from the 2012 CMHT
+//               (horseshoe, ST) and CMRT (red, SR) scans (Reference_Cards/CMHT_CMRT.pdf), fitted with the CMMI spaces
+//               rate held fixed; those cards' depth scales matched the CMMI, confirming the stop changes spacing only.
+// Rates are degrees per mm; zeros are degrees clockwise from 12 o'clock. dAx/dAy, dBx/dBy (depth arc, Vice A / Vice B)
+// and sx/sy (spaces arc) move that arc's centre away from the Instacode template position, in points (+x right, +y down).
+const SCALES={
+  instacode:{label:"Instacode scale", tipEstimated:false,
+    cal:{Ds:11.548,DsB:11.548,DA:69.07,DB:57.30,Ss:6.7435,SS:102.29,ST:-105.98,SR:-58.83,dAx:0,dAy:0,dBx:0,dBy:0,sx:0,sy:0,DT:0,ST2:0}},
+  hpc:{label:"HPC scale", tipEstimated:false,
+    cal:{Ds:11.5516,DsB:11.6983,DA:68.947,DB:58.241,Ss:6.7723,SS:101.939,ST:-107.19,SR:-59.88,dAx:0.24,dAy:-0.86,dBx:-0.77,dBy:-4.32,sx:0.15,sy:-2.69,DT:0,ST2:0}},
+};
+const CAL_DEFAULT=SCALES.instacode.cal;
+function freshCals(){ const o={}; for(const k in SCALES) o[k]={...SCALES[k].cal}; return o; }
+// Earlier built-in values that have since been replaced. A remembered or saved calibration still holding one of these
+// was never edited by hand, so it is brought up to the current value; numbers changed by hand are left alone.
+const OLD_DEFAULTS={hpc:{ST:[-107.22],SR:[-59.87]}};   // HPC tip-stop estimates used before CMHT/CMRT were measured
+function upgradeCals(cals){ for(const sc in OLD_DEFAULTS) for(const k in OLD_DEFAULTS[sc]){ const c=cals[sc];
+  if(c && OLD_DEFAULTS[sc][k].some(v=>Math.abs(+c[k]-v)<1e-9)) c[k]=SCALES[sc].cal[k]; } return cals; }
+function cal(){ return S.cals[S.scale]||S.cals.instacode; }
+// The arcs (and their end dots) moved to where the selected scale puts each centre; the depth arc depends on the vice.
+// The depth arc is always drawn where Vice A puts it (v1.10); Vice B ticks are placed on it by drawnDepthAngle.
+function arcs(){
+  const c=cal(), dx=+c.dAx||0, dy=+c.dAy||0, sx=+c.sx||0, sy=+c.sy||0;
+  const mv=(a,x,y)=>({...a,cx:a.cx+x,cy:a.cy+y,p0:[a.p0[0]+x,a.p0[1]+y],p1:[a.p1[0]+x,a.p1[1]+y]});
+  return {D:mv(G.depthArc,dx,dy), I:mv(G.spaceArc,sx,sy),
+    dots:G.dots.map(([x,y],i)=>i<2?[x+dx,y+dy]:[x+sx,y+sy])};
+}
+
+// Ticks may run this far (degrees) past the drawn arc ends, so a scale can include its 0 (tip-stop zero sits right at the arc end).
+const END_SLACK = 0.5;
+// TICK STANDARD (fixed - deliberately not a setting). Lengths in points, measured outward from the arc; every tick
+// starts on the arc. Copied from HPC's 2012 CMMI scan.
+//  minor  = every division                          spaces 4.05 pt (.005")   depths 6.4 pt (.002")
+//  raised = every `raiseEvery` divisions             spaces 9.3 pt  (.010")   depths none
+//  half   = halfway between numbered ticks           spaces 11.2 pt (.050")   depths 11.2 pt (.010"; 8.15 pt before v1.11 -
+//           now halfway between a division tick and a numbered tick, so they stand out)
+//  major  = numbered tick, runs up to its dot ("dot")
+// Raised ticks are only drawn when they divide the half-way step evenly, so the pattern stays regular
+// (inch spaces: half every 10 divisions -> raised every 2; metric spaces: half every 5 -> none).
+const TICK = {space:{minor:4.05, raised:9.3, half:11.2, major:"dot", raiseEvery:2},
+              depth:{minor:6.4,  raised:0,   half:11.2, major:"dot", raiseEvery:0}};
+const SCALE_DEFAULTS = {in:{dInc:0.002,dLab:0.02,sInc:0.005,sLab:0.1}, mm:{dInc:0.05,dLab:0.5,sInc:0.2,sLab:2}};
+
+// ---------- Built-in micrometer cards ----------
+// To add a card, copy an entry and change it. Any setting left out uses the default below.
+// Range values (dMin/dMax/sMin/sMax) are in the card's units; leave them "" to run the scale to the end of the arc.
+// The first entry is loaded when the page opens.
+// stop: "shoulder", "tip" (black / horseshoe tip stop) or "red" (red tip stop).
+// The HPC cards' scale ranges and divisions come from photos of the real cards; tick positions come from the formulas.
+const PRESETS = [
+  { name:"CMMI: Inch, A jaw, left hand insertion",
+    cardId:"CMMI", vice:"A", stop:"shoulder", unit:"in",
+    dInc:0.002, dLab:0.02, sInc:0.005, sLab:0.1,
+    dMin:".140", dMax:".380", sMin:".000", sMax:"1.200",
+    t1:"MICROMETER CARD #CMMI", t2:"INCH for \"A\" JAW", t3:"LEFT HAND INSERTION",
+    note:"For use on HPC 1200CM and Formula X machines" },
+  { name:"CMMM: Metric, A jaw, left hand insertion",
+    cardId:"CMMM", vice:"A", stop:"shoulder", unit:"mm",
+    dInc:0.05, dLab:0.5, sInc:0.2, sLab:2,
+    dMin:"3.5", dMax:"9.5", sMin:"0", sMax:"30",
+    t1:"MICROMETER CARD #CMMM", t2:"METRIC for \"A\" JAW", t3:"LEFT HAND INSERTION",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"CMBI: Inch, B jaw, left hand insertion",
+    cardId:"CMBI", vice:"B", stop:"shoulder", unit:"in",
+    dInc:0.002, dLab:0.02, sInc:0.005, sLab:0.1,
+    dMin:".100", dMax:".340", sMin:".000", sMax:"1.200",
+    t1:"MICROMETER CARD #CMBI", t2:"INCH for \"B\" JAW", t3:"LEFT HAND INSERTION",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  // CMBM: no scan of the real card yet. Depth ticks use the same jaw B geometry as CMBI (measured from HPC's 2012 CMBI);
+  // divisions copied from CMMM; ranges are CMBI's (.100-.340", 0-1.200") in mm, rounded down to the half-millimetre
+  // the way CMMM's are from CMMI's (.140-.380" -> 3.5-9.5 mm).
+  { name:"CMBM: Metric, B jaw, left hand insertion",
+    cardId:"CMBM", vice:"B", stop:"shoulder", unit:"mm",
+    dInc:0.05, dLab:0.5, sInc:0.2, sLab:2,
+    dMin:"2.5", dMax:"8.5", sMin:"0", sMax:"30",
+    t1:"MICROMETER CARD #CMBM", t2:"METRIC for \"B\" JAW", t3:"LEFT HAND INSERTION",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"CMRT: Inch, A jaw, red tip stop",
+    cardId:"CMRT", vice:"A", stop:"red", unit:"in",
+    dInc:0.002, dLab:0.02, sInc:0.005, sLab:0.1,
+    dMin:".140", dMax:".380", sMin:".000", sMax:".900",
+    t1:"MICROMETER CARD #CMRT", t2:"INCH for \"A\" JAW", t3:"LEFT HAND INSERTION", t4:"FOR RED TIP STOP",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"CMRM: Metric, A jaw, red tip stop",
+    cardId:"CMRM", vice:"A", stop:"red", unit:"mm",
+    dInc:0.05, dLab:0.5, sInc:0.2, sLab:2,
+    dMin:"3.5", dMax:"9.5", sMin:"0", sMax:"24",
+    t1:"MICROMETER CARD #CMRM", t2:"METRIC for \"A\" JAW", t3:"LEFT HAND INSERTION", t4:"FOR RED TIP STOP",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"CMHT: Inch, A jaw, horseshoe tip stop",
+    cardId:"CMHT", vice:"A", stop:"tip", unit:"in",
+    dInc:0.002, dLab:0.02, sInc:0.005, sLab:0.1,
+    dMin:".140", dMax:".380", sMin:".100", sMax:"1.200",
+    t1:"MICROMETER CARD #CMHT", t2:"INCH for \"A\" JAW", t3:"LEFT HAND INSERTION", t4:"FOR HORSESHOE TIP STOP",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"CMHM: Metric, A jaw, horseshoe tip stop",
+    cardId:"CMHM", vice:"A", stop:"tip", unit:"mm",
+    dInc:0.05, dLab:0.5, sInc:0.2, sLab:2,
+    dMin:"3.5", dMax:"9.5", sMin:"0", sMax:"30",
+    t1:"MICROMETER CARD #CMHM", t2:"METRIC for \"A\" JAW", t3:"LEFT HAND INSERTION", t4:"FOR HORSESHOE TIP STOP",
+    note:"For use on HPC Blitz and Switch Blitz machines" },
+  { name:"Inch, A jaw, shoulder (whole arc)",
+    cardId:"CMM-A", vice:"A", stop:"shoulder", unit:"in" },
+  { name:"Inch, B jaw, shoulder (whole arc)",
+    cardId:"CMM-B", vice:"B", stop:"shoulder", unit:"in" },
+  { name:"Inch, A jaw, horseshoe tip stop (whole arc)",
+    cardId:"CMM-AH", vice:"A", stop:"tip", unit:"in" },
+  { name:"Inch, A jaw, red tip stop (whole arc)",
+    cardId:"CMM-AR", vice:"A", stop:"red", unit:"in" },
+];
+
+// ---------- State ----------
+function defaults(){ return {vice:"A",stop:"shoulder",unit:"in",...SCALE_DEFAULTS.in,dMin:"",dMax:"",sMin:"",sMax:"",arcs:false,cardId:"CMM-A",t1:"",t2:"",t3:"",t4:"",note:"",ruler:true,scale:"hpc",cals:freshCals()}; }
+function presetState(p){ const s=defaults(); Object.assign(s,SCALE_DEFAULTS[p.unit||"in"]); Object.assign(s,p); delete s.name; return s; }
+let S=presetState(PRESETS[0]);
+// Keep the user's own ruler choice and calibration between visits (but not the scale: always HPC on opening); the card itself always opens on the first preset.
+try{ const s=JSON.parse(localStorage.getItem("hpcMicroCard")||"null");
+  if(s){ S.ruler=s.ruler!==false;   // the scale is not restored: the page always opens on the HPC scale (v1.8)
+    for(const k in S.cals) Object.assign(S.cals[k], (s.cals||{})[k]||{});
+    if(s.cal) Object.assign(S.cals.instacode, s.cal); upgradeCals(S.cals); } }catch(e){}   // before v1.1 there was one (Instacode) calibration
+
+// ---------- Maths (same formulas as the Card Maker) ----------
+const rad=d=>d*Math.PI/180;
+function depthAngle(mm){const c=cal(), b=S.vice==="B"; return (b?+c.DB:+c.DA) - (b?+c.DsB:+c.Ds)*mm + (+c.DT);}
+// Tip stops measure from the key tip, so their scale runs the opposite way round the arc to shoulder stops.
+function spaceAngle(mm){const c=cal();
+  if(S.stop==="tip") return (+c.ST)+(+c.Ss)*mm+(+c.ST2);
+  if(S.stop==="red") return (+c.SR)+(+c.Ss)*mm+(+c.ST2);
+  return (+c.SS)-(+c.Ss)*mm+(+c.ST2);}
+// Vice B depth ticks on the Vice A arc (same as HPC_Card_Render.js drawnDepthAngle, Card Maker v1.34+). depthAngle gives a
+// Vice B tick's angle about the Vice B arc centre measured from HPC's CMBI (dBx/dBy), whose arc sits a little higher. The
+// pointer turns about one pivot, the Vice A arc centre, so the tick is moved along the ray from that pivot onto the A arc:
+// the angle returned is about the A centre and the reading is unchanged.
+function drawnDepthAngle(ang){
+  if(S.vice!=="B") return ang;
+  const c=cal(), r=G.depthArc.r, ax=G.depthArc.cx+(+c.dAx||0), ay=G.depthArc.cy+(+c.dAy||0), bx=G.depthArc.cx+(+c.dBx||0), by=G.depthArc.cy+(+c.dBy||0);
+  if(ax===bx&&ay===by) return ang;
+  const qx=bx+r*Math.sin(rad(ang)), qy=by-r*Math.cos(rad(ang));
+  return Math.atan2(qx-ax, ay-qy)*180/Math.PI; }
+const STOP_NAME={shoulder:"shoulder stop",tip:"black (horseshoe) tip stop",red:"red tip stop"};
+function polar(arc,r,deg){return [arc.cx+r*Math.sin(rad(deg)), arc.cy-r*Math.cos(rad(deg))];}
+const toMM=v=>S.unit==="in"?v*25.4:v;
+
+// All scale values whose tick lands on the arc, as integer multiples of the increment (avoids float drift).
+function scale(kind){
+  const arc = kind==="depth"?arcs().D:arcs().I, angle = kind==="depth"?depthAngle:spaceAngle;
+  const inc=+S[kind==="depth"?"dInc":"sInc"], lab=+S[kind==="depth"?"dLab":"sLab"];
+  if(!(inc>0)||!(lab>0)) return {err:"Increment and numbering step must be positive numbers."};
+  const per=Math.round(lab/inc);
+  if(per<1||Math.abs(per*inc-lab)>1e-9*Math.max(1,lab)) return {err:`"Number every" (${lab}) must be a whole multiple of the division (${inc}).`};
+  // Raised ticks per the fixed TICK standard, only when they fit evenly between the half-way marks.
+  const re=TICK[kind].raiseEvery, rs=(re>0 && per%2===0 && (per/2)%re===0) ? re : 0;
+  // Angle is linear in value, so solve for the value range at both arc ends.
+  const lo=arc.a0-END_SLACK, hi=arc.a1+END_SLACK, f0=angle(0), k=angle(toMM(1))-f0;  // k = degrees per unit
+  let v1=(lo-f0)/k, v2=(hi-f0)/k; if(v1>v2) [v1,v2]=[v2,v1];
+  v1=Math.max(v1,0);   // no negative measurements
+  // Optional user range, clipped to what fits on the arc.
+  const rMin=String(S[kind==="depth"?"dMin":"sMin"]??"").trim(), rMax=String(S[kind==="depth"?"dMax":"sMax"]??"").trim();
+  if(rMin!==""){ const m=Number(rMin); if(!isFinite(m)) return {err:`Range "from" (${rMin}) is not a number.`}; v1=Math.max(v1,m); }
+  if(rMax!==""){ const m=Number(rMax); if(!isFinite(m)) return {err:`Range "to" (${rMax}) is not a number.`}; v2=Math.min(v2,m); }
+  if(v1>v2) return {err:"The range doesn't overlap the part of the arc that can be printed."};
+  const n0=Math.ceil(v1/inc-1e-9), n1=Math.floor(v2/inc+1e-9);
+  if(n1-n0>2000) return {err:"That division is too fine: over 2000 ticks would be drawn."};
+  const ticks=[];
+  for(let n=n0;n<=n1;n++){
+    const v=n*inc, ang=f0+k*v, major=n%per===0, mid=!major && per%2===0 && n%(per/2)===0, raised=!major && !mid && rs>0 && n%rs===0;
+    ticks.push({v,ang,major,mid,raised});
+  }
+  // Vice B depths: move each tick from the Vice B arc onto the Vice A arc along its pointer line, then keep those on the arc.
+  if(kind==="depth"&&S.vice==="B"){ ticks.forEach(t=>t.ang=drawnDepthAngle(t.ang)); const a=arcs().D;
+    for(let i=ticks.length-1;i>=0;i--) if(ticks[i].ang<a.a0-END_SLACK||ticks[i].ang>a.a1+END_SLACK) ticks.splice(i,1);
+    if(!ticks.length) return {err:"No ticks fall on the arc."}; }
+  return {ticks,inc,lab,per,deg:k};
+}
+function decimals(x){ const s=String(+x); return s.includes(".")?s.split(".")[1].length:0; }
+// Format a value with as many decimals as `step` needs (default: the numbering step), like HPC's cards:
+// inches always 3 places with no leading zero (.380); millimetres as plain as possible (9.5, 24).
+function fmt(v,kind,step){
+  if(step==null) step=S[kind==="depth"?"dLab":"sLab"];
+  const d=Math.max(decimals(step), S.unit==="in"?3:0);
+  let s=(+v).toFixed(d); if(S.unit==="in"&&s.startsWith("0.")) s=s.slice(1);
+  return s;
+}
+
+// ---------- SVG ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const f=n=>(+n).toFixed(3);
+const FONT='font-family="Arial, Helvetica, sans-serif"';
+function line(x1,y1,x2,y2){return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;}
+function txt(x,y,s,size,o={}){return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.bold?' font-weight="bold"':''}${o.anchor?` text-anchor="${o.anchor}"`:''}${o.rot!=null?` transform="rotate(${f(o.rot)} ${f(x)} ${f(y)})"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(s)}</text>`;}
+
+function titles(){
+  const unitWord=S.unit==="in"?"INCH":"METRIC";
+  const t4auto={tip:"FOR HORSESHOE TIP STOP",red:"FOR RED TIP STOP"}[S.stop]||"";
+  return [S.t1||`MICROMETER CARD #${S.cardId}`, S.t2||`${unitWord} for "${S.vice}" JAW`, S.t3||"LEFT HAND INSERTION", S.t4||t4auto];
+}
+const _measure=document.createElement("canvas").getContext("2d");
+function textWidth(s,size,bold){ _measure.font=`${bold?"bold ":""}${size}px Arial, Helvetica, sans-serif`; return _measure.measureText(String(s)).width; }
+function headerSVG(sc){
+  const o=[], [t1,t2,t3,t4]=titles(), X0=48.24,Y0=47.64,X1=335.64,Y1=166.8, SX=303.64;  // SX: left edge of the side strip
+  o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/>${line(SX,Y0,SX,Y1)}`);
+  o.push(`<rect x="${SX}" y="${Y1}" width="${X1-SX}" height="38"/>${line((SX+X1)/2,Y1,(SX+X1)/2,Y1+38)}</g>`);
+  o.push(`<g ${FONT} fill="#000">`);
+  const cx=(X0+SX)/2;
+  // Four title lines are packed a little tighter so the small print still fits below.
+  const ty = t4 ? [68,83,97,111] : [70,86,101];
+  o.push(txt(cx,ty[0],t1,13,{bold:1,anchor:"middle"}),txt(cx,ty[1],t2,11,{bold:1,anchor:"middle"}),txt(cx,ty[2],t3,11,{bold:1,anchor:"middle"}));
+  if(t4) o.push(txt(cx,ty[3],t4,10.5,{bold:1,anchor:"middle"}));
+  const infoY = t4 ? 125 : 120;
+  const u=S.unit==="in"?'"':" mm";
+  const info=[`DEPTH ${fmt(sc.d.inc,"depth",sc.d.inc)}${u}/div, numbered every ${fmt(sc.d.lab,"depth")}${u}`,
+              `SPACES ${fmt(sc.s.inc,"space",sc.s.inc)}${u}/div, numbered every ${fmt(sc.s.lab,"space")}${u}`,
+              `Vice ${S.vice} · ${STOP_NAME[S.stop]||S.stop} · ${SCALES[S.scale].label} · made ${today()}`];
+  info.forEach((s,i)=>o.push(txt(cx,infoY+i*9,s,6.5,{anchor:"middle"})));
+  if(S.note) o.push(txt(cx,infoY+info.length*9+5,S.note,6.5,{anchor:"middle"}));
+  // side strip: vertical titles, reading top to bottom
+  [t1,t2,t3].forEach((s,i)=>o.push(txt(X1-8-i*10.5,Y0+6,s,7,{bold:1,rot:90})));
+  // CARD | ID box under the strip: two columns, each half the strip wide and BOX_H tall. The words are turned 90° clockwise,
+  // so their letters stand to the right of the baseline: centre each word by putting the baseline half a capital-height
+  // left of its column's centre. A long card ID shrinks to fit the box height with a little margin at each end.
+  const BOX_H=38, colW=(X1-SX)/2, CAP=0.716;   // Arial/Helvetica capital height as a fraction of the font size
+  const boxText=(s,col,size)=>{ const fit=Math.min(size, size*(BOX_H-6)/Math.max(1,textWidth(s,size,true)));
+    return txt(SX+colW*(col+0.5)-fit*CAP/2, Y1+BOX_H/2, s, +fit.toFixed(2), {bold:1,anchor:"middle",rot:90}); };
+  o.push(boxText(S.cardId,0,9), boxText("CARD",1,8));
+  o.push(`</g>`);
+  return o.join("");
+}
+function scaleSVG(kind,sc){
+  const arc=kind==="depth"?arcs().D:arcs().I, o=[], r0=arc.r;
+  if(sc.err) return "";
+  // Numbers sit just outside their dot (baseline LABEL_GAP pt beyond the dot's edge) so they stay visible in the
+  // machine's card-holder window. Before v1.2 the gap was about 6.5 pt.
+  const DOT_SIZE=2.1, LABEL_GAP=1.6;
+  const dotR=kind==="depth"?16:15, labR=dotR+DOT_SIZE+LABEL_GAP, T=TICK[kind];
+  o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`);
+  sc.ticks.forEach(t=>{const L=t.major?(T.major==="dot"?dotR:T.major):t.mid?T.half:t.raised?T.raised:T.minor, a=polar(arc,r0,t.ang), b=polar(arc,r0+L,t.ang);
+    o.push(`<line class="${kind[0]}tick${t.major?" major":t.mid?" half":t.raised?" raised":""}" data-v="${t.v}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`);});
+  o.push(`</g><g fill="#000">`);
+  sc.ticks.filter(t=>t.major).forEach(t=>{const p=polar(arc,r0+dotR,t.ang); o.push(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.1"/>`);});
+  o.push(`</g><g ${FONT} fill="#000">`);
+  // numbers sit tangent to the arc (rotated with their tick), like the HPC CMMI card
+  sc.ticks.filter(t=>t.major).forEach(t=>{const p=polar(arc,r0+labR,t.ang); o.push(txt(p[0],p[1],fmt(t.v,kind),7.5,{bold:1,anchor:"middle",rot:t.ang}));});
+  // curved caption just inside the arc, centred on the scale
+  const mid=(sc.ticks[0].ang+sc.ticks[sc.ticks.length-1].ang)/2, cr=r0-7, s=polar(arc,cr,mid-60), e=polar(arc,cr,mid+60);
+  const id=kind+"Cap", u=S.unit==="in"?"":" mm";
+  o.push(`<defs><path id="${id}" d="M${f(s[0])} ${f(s[1])}A${cr} ${cr} 0 0 1 ${f(e[0])} ${f(e[1])}"/></defs>`);
+  o.push(`<text font-size="8" letter-spacing="1.2"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${kind==="depth"?"DEPTH":"SPACES"} ${esc(fmt(sc.inc,kind,sc.inc))}${u}/DIV</textPath></text>`);
+  o.push(`</g>`);
+  return o.join("");
+}
+function arcsSVG(){
+  const {D,I,dots}=arcs();
+  return `<g stroke="#000" stroke-width="${G.stroke}" fill="none"><path d="M${D.p0[0]} ${D.p0[1]}A${D.r} ${D.r} 0 0 1 ${D.p1[0]} ${D.p1[1]}"/><path d="M${I.p0[0]} ${I.p0[1]}A${I.r} ${I.r} 0 1 1 ${I.p1[0]} ${I.p1[1]}"/></g>`+
+    `<g fill="#000">${dots.map(([x,y])=>`<circle cx="${f(x)}" cy="${f(y)}" r="${G.dotR}"/>`).join("")}</g>`;
+}
+
+// Scale-check rulers (same as the Card Maker).
+const RULER={h:7, v:9, mm:170, vx:570};
+// part "h": the horizontal rulers and caption under the card (drawn with the card, so they move with it);
+// part "v": the 9" vertical ruler, centred on the page by itself (same layout as the Card Maker since its v1.36).
+const RULER_BOTTOM=544;   // lowest point of the horizontal rulers' numbers, in the card's own coordinates
+function rulerSVG(part){
+  const H=part!=="v", V=part!=="h";
+  const o=[`<g stroke="#000" stroke-width="0.5" fill="none">`], x0=G.card.x0, y0=part==="v"?(792-RULER.v*72)/2:G.card.y0, y=470;
+  const tick=i=>i%16===0?12:i%8===0?9:i%4===0?7:i%2===0?5:3;
+  const y2=520, mm=72/25.4, vx=RULER.vx;
+  if(H){ o.push(line(x0,y,x0+RULER.h*72,y));
+    for(let i=0;i<=RULER.h*16;i++){const x=x0+i*4.5; o.push(line(x,y,x,y+tick(i)));}
+    o.push(line(x0,y2,x0+RULER.mm*mm,y2));
+    for(let i=0;i<=RULER.mm;i++){const x=x0+i*mm,h=i%10===0?12:i%5===0?8:4; o.push(line(x,y2,x,y2+h));} }
+  if(V){ o.push(line(vx,y0,vx,y0+RULER.v*72));
+    for(let i=0;i<=RULER.v*16;i++){const yy=y0+i*4.5; o.push(line(vx,yy,vx-tick(i),yy));} }
+  o.push(`</g><g ${FONT} fill="#000">`);
+  if(H){ for(let i=0;i<=RULER.h;i++) o.push(txt(x0+i*72,y+22,i+(i===RULER.h?" in":""),7,{anchor:"middle"}));
+    for(let i=0;i<=RULER.mm;i+=10) o.push(txt(x0+i*mm,y2+22,i+(i===RULER.mm?" mm":""),7,{anchor:"middle"})); }
+  if(V) for(let i=0;i<=RULER.v;i++) o.push(txt(vx-16,y0+i*72+2.5,i+(i===RULER.v?" in":""),7,{anchor:"end"}));
+  if(H){ o.push(txt(x0,y-16,`Scale check: the horizontal rulers should measure exactly ${RULER.h} in and ${RULER.mm} mm, and the vertical ruler exactly ${RULER.v} in.`,7));
+    o.push(txt(x0,y-7,"If they don't, enter what you measured under Printer scale correction and print again. Cut along the card outline.",7)); }
+  o.push(`</g>`);
+  return o.join("");
+}
+// Portrait sheet: how far the card (and the horizontal rulers under it, when printed) move down so they are centred top
+// to bottom on the page. The card itself is not changed by this.
+const pageShift=withRuler=>(792-((withRuler?RULER_BOTTOM:G.card.y1)-G.card.y0))/2-G.card.y0;
+
+// ---------- Printer scale correction (shared localStorage key with the Card Maker) ----------
+let P={sx:100,sy:100};
+try{ const p=JSON.parse(localStorage.getItem("hpcCardMakerPrinter")||"null"); if(p) P={sx:+p.sx||100,sy:+p.sy||100}; }catch(e){}
+const clampPct=v=>Math.min(110,Math.max(90,+v||100));
+function savePrinter(){ try{localStorage.setItem("hpcCardMakerPrinter",JSON.stringify(P));}catch(e){} }
+
+function buildSVG(mode="screen"){
+  const sc={d:scale("depth"),s:scale("space")}, page=mode!=="screen";
+  const full = page || $("optFull").checked;
+  const withRuler=full&&S.ruler, sh=pageShift(withRuler);
+  const vb = full ? "0 0 612 792" : `30 ${f(30+sh)} 324 410`;
+  const size = page ? 'width="8.5in" height="11in"' : '';
+  const sx=P.sx/100, sy=P.sy/100, x0=306, y0=396;   // printer correction scales about the page centre
+  const tf = mode==="print" && (sx!==1||sy!==1) ? ` transform="translate(${x0} ${y0}) scale(${sx} ${sy}) translate(${-x0} ${-y0})"` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${size}><rect x="0" y="0" width="612" height="792" fill="#fff"/><g${tf}><g transform="translate(0 ${f(sh)})">`+
+    `<path d="${G.outline}" fill="none" stroke="#000" stroke-width="${G.stroke}"/>`+versionSVG()+
+    (sc.d.err||sc.s.err?"":headerSVG(sc))+(S.arcs?arcsSVG():"")+scaleSVG("depth",sc.d)+scaleSVG("space",sc.s)+
+    (withRuler?rulerSVG("h"):"")+`</g>`+(withRuler?rulerSVG("v"):"")+`</g></svg>`;
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+const FIELDS=["vice","stop","unit","dInc","dLab","sInc","sLab","dMin","dMax","sMin","sMax","cardId","t1","t2","t3","t4","note"];
+const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
+const CAL_SOURCE={instacode:"measured from the 9 Instacode reference cards.",hpc:"measured from true-scale scans of HPC's 2012 CMMI (Vice A, spaces) and CMBI (Vice B). Tip-stop zeros from CMHT (horseshoe) and CMRT (red)."};
+function loadUI(){
+  FIELDS.forEach(k=>$(k).value=S[k]); Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
+  $("scale").value=S.scale; $("calScale").textContent=SCALES[S.scale].label; $("calSource").textContent=CAL_SOURCE[S.scale]||"";
+  $("arcs").checked=!!S.arcs; $("optRuler").checked=S.ruler!==false; render();
+}
+function render(){
+  $("stage").innerHTML=buildSVG("screen");
+  const msgs=[], u=S.unit==="in"?'"':" mm";
+  [["depth","Depth"],["space","Spaces"]].forEach(([k,name])=>{
+    const sc=scale(k);
+    if(sc.err) return msgs.push(["err",`${name}: ${sc.err}`]);
+    const t=sc.ticks; if(!t.length) return msgs.push(["err",`${name}: no ticks fall on the arc.`]);
+    msgs.push(["info",`${name}: ${fmt(Math.min(t[0].v,t[t.length-1].v),k,sc.inc)}${u} to ${fmt(Math.max(t[0].v,t[t.length-1].v),k,sc.inc)}${u}, ${t.length} ticks, ${Math.abs(sc.deg*sc.inc).toFixed(3)}° per division.`]);
+    const arc=k==="depth"?arcs().D:arcs().I, gap=rad(Math.abs(sc.deg*sc.inc))*arc.r;
+    if(gap<1.2) msgs.push(["warn",`${name}: divisions are only ${(gap/72*25.4).toFixed(2)} mm apart on the card; ticks may print as a solid band.`]);
+    const labGap=rad(Math.abs(sc.deg*sc.lab))*(arc.r+24);
+    if(labGap<20) msgs.push(["warn",`${name}: numbers are close enough to overlap; number less often.`]);
+  });
+  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate until a true-scale HPC tip-stop card is measured.`]);
+  if(P.sx!==100||P.sy!==100) msgs.push(["warn",`Printer correction on: prints scaled ${P.sx.toFixed(2)}% across, ${P.sy.toFixed(2)}% down.`]);
+  $("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
+  try{localStorage.setItem("hpcMicroCard",JSON.stringify(S));}catch(e){}
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="scale"){ S.scale=t.value; loadUI(); return; }
+  if(t.id==="unit"){ S.unit=t.value; Object.assign(S,SCALE_DEFAULTS[t.value],{dMin:"",dMax:"",sMin:"",sMax:""}); loadUI(); return; }
+  if(FIELDS.includes(t.id)) S[t.id]=t.value;
+  else if(CALF[t.id]) cal()[CALF[t.id]]=t.value;
+  else if(t.id==="arcs") S.arcs=t.checked;
+  else if(t.id==="optRuler") S.ruler=t.checked;
+  else if(t.id!=="optFull") return;
+  render();
+});
+$("btnCalReset").onclick=()=>{S.cals[S.scale]={...SCALES[S.scale].cal}; loadUI();};
+PRESETS.forEach((p,i)=>{const o=document.createElement("option"); o.value=i; o.textContent=p.name; $("preset").appendChild(o);});
+$("preset").onchange=e=>{ const keep={ruler:S.ruler,scale:S.scale,cals:S.cals}; S=Object.assign(presetState(PRESETS[+e.target.value]),keep); loadUI(); };
+function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const microName=()=>("Micrometer_"+S.cardId+"_"+(S.scale==="hpc"?"HPC":"Instacode")).replace(/[^\w.-]+/g,"_");
+$("btnSvg").onclick=()=>download(microName()+".svg",buildSVG("svg"),"image/svg+xml");
+// PDF: true size unless the user chose to apply the printer correction to PDFs as well (setting shared with the Card Maker).
+const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};
+$("pPdf").checked=pdfScaled();
+$("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};
+$("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent="Making PDF…";
+  try{ const scaled=pdfScaled()&&(P.sx!==100||P.sy!==100);
+    download(microName()+(scaled?"_printer-corrected":"")+".pdf", await svgToPdf(buildSVG(scaled?"print":"svg"),titles()[0]),"application/pdf"); }
+  catch(err){ alert("Could not make the PDF: "+err.message); }
+  finally{ b.disabled=false; b.textContent="Download PDF"; } };
+$("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
+window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });
+
+function printerUI(){
+  $("pSx").value=P.sx; $("pSy").value=P.sy; const on=P.sx!==100||P.sy!==100;
+  $("pStatus").textContent = on ? `Correction on: prints are scaled ${P.sx.toFixed(2)}% across and ${P.sy.toFixed(2)}% down.` : "No correction: prints at exactly 100%.";
+  $("pStatus").style.color = on ? "var(--warn)" : "var(--muted)";
+}
+function setPrinter(sx,sy){ P={sx:+clampPct(sx).toFixed(3),sy:+clampPct(sy).toFixed(3)}; savePrinter(); printerUI(); render(); }
+$("pSx").onchange=()=>setPrinter($("pSx").value,P.sy);
+$("pSy").onchange=()=>setPrinter(P.sx,$("pSy").value);
+$("pReset").onclick=()=>{ setPrinter(100,100); $("pMh").value=""; $("pMv").value=""; };
+$("pApply").onclick=()=>{
+  const k=$("pUnit").value==="mm"?25.4:1, mh=Number($("pMh").value), mv=Number($("pMv").value);
+  if(!(mh>0)&&!(mv>0)) return alert("Enter at least one measured ruler length.");
+  const sx=mh>0?P.sx*RULER.h*k/mh:P.sx, sy=mv>0?P.sy*RULER.v*k/mv:P.sy;
+  if(Math.abs(sx-100)>10||Math.abs(sy-100)>10) return alert("That works out to more than 10% off. Check the measurement and its units, and that the page was printed at Actual size / 100%.");
+  setPrinter(sx,sy); $("pMh").value=""; $("pMv").value="";
+};
+$("pUnit").onchange=()=>{ const mm=$("pUnit").value==="mm"; $("pLh").textContent=`Horizontal ${RULER.h} in ruler measured (${mm?"mm":"in"})`; $("pLv").textContent=`Vertical ${RULER.v} in ruler measured (${mm?"mm":"in"})`; };
+// Pick up a correction changed in the Card Maker while this page is open.
+window.addEventListener("storage",e=>{ if(e.key==="hpcCardMakerPrinter"){ try{const p=JSON.parse(e.newValue); P={sx:+p.sx||100,sy:+p.sy||100};}catch(_){} printerUI(); render(); } });
+printerUI(); $("pUnit").onchange();
+loadUI();
+</script>
+</body>
+</html>

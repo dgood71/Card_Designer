@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blitz Card Maker</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--warn:#b54708;--warnbg:#fff4e5;--err:#b42318;--errbg:#fdecea;--ok:#067647}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{padding:12px 20px;background:#1d2330;color:#fff;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sp{flex:1}
+  button,select,input,textarea{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  header button{background:#2c3446;border-color:#3b4560;color:#fff}
+  header button.primary{background:var(--accent);border-color:var(--accent)}
+  main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:16px;padding:16px;align-items:start}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .panel h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}
+  textarea{min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end}
+  table.cuts{width:100%;border-collapse:collapse;margin-top:6px}
+  table.cuts th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:2px 4px}
+  table.cuts td{padding:2px 3px}
+  table.cuts input{padding:3px 5px}
+  table.cuts td.ang{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;width:62px;text-align:right}
+  table.cuts td.ang.bad{color:var(--err);font-weight:600}
+  .x{border:none;background:none;color:var(--muted);padding:2px 6px}
+  .x:hover{color:var(--err)}
+  .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .msgs div{padding:6px 9px;border-radius:6px;margin:4px 0;font-size:13px}
+  .msgs .warn{background:var(--warnbg);color:var(--warn)}
+  .msgs .err{background:var(--errbg);color:var(--err)}
+  .msgs .ok{color:var(--ok)}
+  .msgs .info{background:#eef4fd;color:var(--accent)}
+  header button:disabled{opacity:.45;cursor:not-allowed}
+  .preview{position:sticky;top:12px}
+  .preview .stage{background:#e6e8ec;border-radius:10px;padding:14px;display:flex;justify-content:center}
+  .preview svg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:100%;max-width:760px;height:auto}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .tools label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px;color:var(--ink)}
+  details summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
+  table.coords{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;width:100%}
+  table.coords th,table.coords td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}
+  table.coords th:first-child,table.coords td:first-child{text-align:left}
+  .finder{position:relative;flex:0 1 480px;min-width:240px}
+  .finder input{width:100%;padding:6px 10px;border-radius:6px;border:1px solid #3b4560;background:#fff;color:var(--ink)}
+  .findlist{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.28);max-height:72vh;overflow:auto}
+  .findlist .fh{padding:5px 10px;font-size:11px;color:var(--muted);background:#f7f8fa;border-bottom:1px solid var(--line)}
+  .findlist .fi{padding:6px 10px;border-bottom:1px solid #eef0f3;cursor:pointer}
+  .findlist .fi.on{background:#eef4ff}
+  .findlist .fi .t{font-size:13px}
+  .findlist .fi .m{font-size:11.5px;color:var(--muted)}
+  .findlist .fi.na{cursor:not-allowed}
+  .findlist .fi.na .t{color:var(--muted)}
+  .findlist .bad{color:var(--err)}
+  .browse{display:inline-flex;align-items:center;gap:4px}
+  .browse button{padding:5px 10px}
+  #browsePos{font-size:12px;color:#c9d3e6;min-width:92px;text-align:center;white-space:nowrap}
+  .findlist .badge.veh{background:#fdf0e1;color:#9a4b07}
+  .findlist .badge.rev{background:#fdecec;color:#b42318}
+  .findlist .badge{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:4px;background:#e6f4ea;color:var(--ok);margin-left:6px;vertical-align:1px}
+  .findlist mark{background:#fff1a8;color:inherit;padding:0}
+  #printArea{display:none}
+  @page{size:letter portrait;margin:0}
+  @media print{
+    html,body{margin:0;padding:0;background:#fff;height:11in;overflow:hidden}
+    body>*:not(#printArea){display:none!important}
+    #printArea{display:block;position:absolute;left:0;top:0}
+    #printArea svg{width:8.5in;height:11in;display:block}
+  }
+  .gc{color:#6b7280}
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Blitz 1200 Card Maker</h1>
+  <div class="finder"><input type="search" id="find" autocomplete="off" spellcheck="false" placeholder="Find a card: card #, DSD #, Blitz card, Ilco #, title, maker, key blank…" title="Type any words or numbers; every word must match. ↑ ↓ to move, Enter to load, Esc to close.">
+    <div class="findlist" id="findList" hidden></div></div>
+  <span class="browse"><button id="btnPrev" title="Previous card in the card list (Locks / Vehicles / All, in card # order). Keyboard: Alt+Page Up">◀</button><span id="browsePos" title="This card's place in the list"></span><button id="btnNext" title="Next card in the card list. Keyboard: Alt+Page Down">▶</button></span>
+  <select id="findFilter" title="Which cards the finder searches" style="width:auto;padding:5px 6px;border-radius:6px"></select>
+  <span class="sp"></span>
+  <button id="btnNew">New blank</button>
+  <button id="btnSave">Save design</button>
+  <button id="btnLoad">Open design</button>
+  <button id="btnExtras" hidden title="Save this card's title, series list, column headings, notes and cut labels to HPC_Card_Extras.js, so they load with the card every time.">Save to extras</button>
+  <button id="btnForget" hidden title="Throw away extras changes kept only in this browser, and use HPC_Card_Extras.js as it is.">Forget browser extras</button>
+  <button id="btnCustom" hidden title="Replaced by the Database Editor: cards are added to Blitz_Card_Database.json there.">Copy as custom card</button>
+  <button id="btnExtrasCopy" hidden title="Copy this card's line for HPC_Card_Extras.js to the clipboard (and show it), to paste into the file by hand.">Copy extras line</button>
+  <input type="file" id="fileLoad" accept=".json,application/json" hidden>
+  <button id="btnSvg">Download SVG</button>
+  <button id="btnPdf">Download PDF</button>
+  <button id="btnPrint" class="primary">Print card</button>
+</header>
+<script>window.HPC_FILES={};</script>
+<script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
+<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
+<script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
+<script src="HPC_Card_Render.js"></script>
+<main>
+<div>
+  <section class="panel">
+    <h2>Card header</h2>
+    <div class="row">
+      <div><label>Scale</label><select id="scale"><option value="instacode">Instacode scale</option><option value="hpc">HPC scale</option></select></div>
+      <div><p class="hint" style="margin-top:22px">Printed on the card's bottom-right corner.</p></div>
+    </div>
+    <div class="row">
+      <div><label>Card title (top row)</label><input type="text" id="idText"></div>
+      <div><label>Card number (above the jaw)</label><input type="text" id="cardNo" placeholder="HPC #: C45"></div>
+    </div>
+    <div class="row">
+      <div><label>Cutter</label><input type="text" id="cutter"></div>
+      <div><label>Card # (printed bottom right)</label><input type="text" id="cardId" placeholder="from the card database" title="The card database's permanent card number. Printed bottom right so a printed card can be traced back."></div>
+    </div>
+    <div class="row">
+      <div><label>DSD # (printed after the card #)</label><input type="text" id="dsd" placeholder="e.g. 1204"></div>
+    </div>
+    <div class="row">
+      <div><label>Finder category (not printed)</label><select id="cat" title="Where this card shows in the finder: Locks or Vehicles. Change it and Save to extras to fix a card sorted wrongly."><option value="">(not a finder card)</option><option value="lock">Lock</option><option value="auto">Automotive</option><option value="moto">Motorcycle / powersport</option><option value="marine">Marine</option><option value="truck">Truck / RV</option></select></div>
+      <div><p class="hint" style="margin-top:22px">Change it, then Save to extras (or Copy extras line) to move the card between Locks and Vehicles.</p></div>
+    </div>
+    <div class="row3">
+      <div><label>Jaw</label><select id="vice"><option value="A">A</option><option value="B">B</option></select></div>
+      <div><label>Key stop</label><select id="stop"><option value="shoulder">Shoulder</option><option value="tip">Black (horseshoe) tip stop</option><option value="red">Red tip stop</option><option value="tipq">Tip stop - which one? (check)</option></select></div>
+      <div><label>Jaw / stop panel</label><select id="imgMode"><option value="auto">Jaw and stop</option><option value="none">None</option><option value="custom">Custom image…</option></select></div>
+    </div>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+    <div hidden><label>Alignment note (no longer printed: the jaw/stop panel shows it)</label><input type="text" id="align"></div>
+    <div class="row">
+      <div><label>Column 1 heading</label><input type="text" id="colA"></div>
+      <div><label>Column 2 heading</label><input type="text" id="colB"></div>
+    </div>
+    <details id="adjPanel" style="margin:8px 0"><summary>Card-specific adjustments</summary>
+      <p class="hint">For the odd card whose ticks don't follow the usual rules. Leave blank for normal cards. Saved with the design.</p>
+      <div class="row3">
+        <div><label>Depth ticks placed for</label><select id="tickVice"><option value="">Same as Jaw</option><option value="A">Jaw A positions</option><option value="B">Jaw B positions</option></select></div>
+        <div><label>Depth tick shift (in)</label><input type="text" id="depthShift" placeholder="0"></div>
+        <div><label>Space tick shift (in)</label><input type="text" id="spaceShift" placeholder="0"></div>
+      </div>
+      <p class="hint">Shifts move the ticks as if each value were that much larger (negative = smaller); the table still prints the real values.</p>
+    </details>
+    <label>Series list — one per line, use <b>|</b> to fill column 2 (max 12 lines)</label>
+    <textarea id="series" placeholder="E1-E1600 | Y11"></textarea>
+    <label>Card notes — printed above the depths arc (up to 3 lines)</label>
+    <textarea id="note" style="min-height:48px" placeholder="e.g. Setup: clamp key in Jaw B"></textarea>
+  </section>
+
+  <section class="panel" id="spacePanel">
+    <h2>Spaces (inner arc)</h2>
+    <div class="row"><div><label>Units</label><select id="spaceUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div><div></div></div>
+    <div class="row" style="align-items:end">
+      <div><label style="display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin-bottom:7px"><input type="checkbox" id="wideLines"> Wide-cut side lines</label></div>
+      <div><label>Side line distance from centre (in)</label><input type="number" id="wideOff" step="0.001" min="0.001"></div>
+    </div>
+    <p class="hint" style="margin-top:2px">Adds two short lines either side of each space tick to mark a wider-than-usual cut.</p>
+    <table class="cuts"><thead><tr><th style="width:56px">Cut #</th><th>Value</th><th style="text-align:right">Angle</th><th></th></tr></thead><tbody id="spaceRows"></tbody></table>
+    <button class="add" data-k="spaces">+ Add space</button>
+    <details style="margin-top:8px"><summary>Fill evenly</summary>
+      <div class="row4"><div><label>First #</label><input type="number" id="sfN" value="1"></div><div><label>First value</label><input type="text" id="sfV" value=".200"></div><div><label>Increment</label><input type="text" id="sfI" value=".150"></div><div><label>Count</label><input type="number" id="sfC" value="6"></div></div>
+      <button style="margin-top:6px" data-fill="spaces">Fill spaces</button>
+    </details>
+  </section>
+
+  <section class="panel" id="depthPanel">
+    <h2>Depths (outer arc)</h2>
+    <div class="row"><div><label>Units</label><select id="depthUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div><div></div></div>
+    <table class="cuts"><thead><tr><th style="width:56px">Cut #</th><th>Value</th><th style="text-align:right">Angle</th><th></th></tr></thead><tbody id="depthRows"></tbody></table>
+    <button class="add" data-k="depths">+ Add depth</button>
+    <details style="margin-top:8px"><summary>Fill evenly</summary>
+      <div class="row4"><div><label>First #</label><input type="number" id="dfN" value="0"></div><div><label>First value</label><input type="text" id="dfV" value=".335"></div><div><label>Increment</label><input type="text" id="dfI" value="-.015"></div><div><label>Count</label><input type="number" id="dfC" value="10"></div></div>
+      <button style="margin-top:6px" data-fill="depths">Fill depths</button>
+    </details>
+    <p class="hint">Enter the measurement each cut number stands for, exactly as in the table at the top of a reference card. Inches as decimals (.829) or thousandths (829); mm as decimals (21.05) or hundredths (2105). Changing Units converts the values already entered, so the ticks stay where they are.</p>
+  </section>
+
+  <section class="panel">
+    <details><summary>Calibration (advanced)</summary>
+      <p class="hint"><b id="calScale"></b>: <span id="calSource"></span> Angles are degrees clockwise from 12 o'clock around each arc's centre. Tick angle = zero − rate × value(mm) for depths and shoulder spaces; zero + rate × value for tip-stop spaces.</p>
+      <div class="row"><div><label>Depth rate, Jaw A (°/mm)</label><input type="number" step="0.0001" id="cDs"></div><div><label>Depth rate, Jaw B (°/mm)</label><input type="number" step="0.0001" id="cDsB"></div></div>
+      <div class="row"><div><label>Space rate (°/mm)</label><input type="number" step="0.0001" id="cSs"></div><div></div></div>
+      <div class="row"><div><label>Depth zero, Jaw A (°)</label><input type="number" step="0.01" id="cDA"></div><div><label>Depth zero, Jaw B (°)</label><input type="number" step="0.01" id="cDB"></div></div>
+      <div class="row"><div><label>Space zero, shoulder (°)</label><input type="number" step="0.01" id="cSS"></div><div><label>Space zero, black tip stop (°)</label><input type="number" step="0.01" id="cST"></div></div>
+      <div class="row"><div><label>Space zero, red tip stop (°)</label><input type="number" step="0.01" id="cSR"></div><div></div></div>
+      <p class="hint">Arc centre offsets from the Instacode template, in points (+ right / + down):</p>
+      <div class="row3"><div><label>Depth arc A: x</label><input type="number" step="0.01" id="cAx"></div><div><label>Depth arc A: y</label><input type="number" step="0.01" id="cAy"></div><div></div></div>
+      <div class="row3"><div><label>Depth arc B: x</label><input type="number" step="0.01" id="cBx"></div><div><label>Depth arc B: y</label><input type="number" step="0.01" id="cBy"></div><div></div></div>
+      <div class="row3"><div><label>Spaces arc: x</label><input type="number" step="0.01" id="cSx"></div><div><label>Spaces arc: y</label><input type="number" step="0.01" id="cSy"></div><div></div></div>
+      <div class="row"><div><label>Extra depth trim (°)</label><input type="number" step="0.01" id="cDT"></div><div><label>Extra space trim (°)</label><input type="number" step="0.01" id="cST2"></div></div>
+      <button id="btnCalReset" style="margin-top:8px">Reset this scale to measured values</button>
+    </details>
+  </section>
+</div>
+
+<div class="preview">
+  <div class="panel">
+    <div class="tools">
+      <label><input type="checkbox" id="optRuler" checked> Print scale-check ruler</label>
+      <label><input type="checkbox" id="optFull"> Show whole page</label>
+      <label title="Makes the card 3/8 inch taller at the top, with a taller title row and a larger title printed at the top of that row. Stays on until you turn it off."><input type="checkbox" id="optBigTitle"> Print large title</label>
+    </div>
+    <div id="xLineBox" class="panel" hidden style="margin:0 0 10px;background:#f7f9fc">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="xLineTitle" style="font-size:13px"></b><button id="xLineClose" title="Close">✕</button></div>
+      <p class="hint" id="xLineHow"></p>
+      <textarea id="xLineText" readonly spellcheck="false" style="min-height:60px;white-space:pre-wrap;word-break:break-all"></textarea>
+      <div id="xLine2" hidden>
+        <p class="hint" id="xLineHow2"></p>
+        <textarea id="xLineText2" readonly spellcheck="false" style="min-height:48px;white-space:pre-wrap;word-break:break-all"></textarea>
+        <button type="button" id="xLineCopy2" style="margin-top:4px">Copy this line</button>
+      </div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="panel">
+    <details id="printerPanel"><summary>Printer scale correction</summary>
+      <p class="hint">Some printers shrink or stretch a page slightly, sometimes by a different amount across and down. Print a card with the ruler turned on, then measure the rulers. Enter what you measured and click <b>Calculate</b>, then print again to confirm. This is saved in this browser as a printer setting and applies to every card you print. It does not change saved designs or the downloaded SVG, which stays true size. Downloaded PDFs are true size too, unless you tick the box below.</p>
+      <div class="row3" style="align-items:end">
+        <div><label>Measured in</label><select id="pUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div>
+        <div><label id="pLh">Horizontal ruler measured</label><input type="number" id="pMh" step="0.001" min="0"></div>
+        <div><label id="pLv">Vertical ruler measured</label><input type="number" id="pMv" step="0.001" min="0"></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button id="pApply" class="primary">Calculate</button><button id="pReset">Reset to 100%</button></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Across (horizontal) %</label><input type="number" id="pSx" step="0.01" min="90" max="110"></div>
+        <div><label>Down (vertical) %</label><input type="number" id="pSy" step="0.01" min="90" max="110"></div>
+      </div>
+      <p class="hint" id="pStatus"></p>
+      <label style="display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin-top:8px"><input type="checkbox" id="pPdf"> Also apply this correction to downloaded PDFs</label>
+    </details>
+  </div>
+  <div class="panel">
+    <details><summary>Tick mark positions</summary>
+      <p class="hint">Point where each tick meets its arc, measured in inches from the card's top-left corner (x to the right, y down).</p>
+      <div id="coords"></div>
+    </details>
+  </div>
+</div>
+</main>
+<div id="printArea"></div>
+
+<script>
+document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PAGE_VERSION}</span>`);
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+const FIELDS=["idText","cardNo","cardId","dsd","cat","cutter","vice","stop","imgMode","align","colA","colB","series","spaceUnit","depthUnit","tickVice","depthShift","spaceShift","note"];
+const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
+const CAL_SOURCE={instacode:"measured from the 9 Instacode reference cards.",hpc:"measured from true-scale scans of HPC's 2012 CMMI (Jaw A, spaces) and CMBI (Jaw B). Tip-stop zeros from CMHT (horseshoe) and CMRT (red)."};
+function loadUI(){
+  if(typeof browseUI==="function") browseUI();
+  FIELDS.forEach(k=>$(k).value=S[k]);
+  $("scale").value=S.scale; $("calScale").textContent=SCALES[S.scale].label; $("calSource").textContent=CAL_SOURCE[S.scale]||"";
+  Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
+  $("optRuler").checked=S.ruler!==false; $("optBigTitle").checked=bigTitle;
+  $("wideLines").checked=!!S.wideLines; $("wideOff").value=S.wideOff; $("wideOff").disabled=!S.wideLines;
+  $("cat").disabled=!S.extrasKey; if(S.extrasKey&&!S.cat) $("cat").value="lock";
+  $("adjPanel").open=!!(S.tickVice||S.depthShift||S.spaceShift);   // open only for cards that use it
+  rowsUI("spaces"); rowsUI("depths"); render();
+}
+function rowsUI(kind){
+  const tb=$(kind==="spaces"?"spaceRows":"depthRows"); tb.innerHTML="";
+  S[kind].forEach((r,i)=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><input type="text" value="${esc(r[0])}" data-k="${kind}" data-i="${i}" data-c="0"></td><td><input type="text" value="${esc(r[1])}" data-k="${kind}" data-i="${i}" data-c="1"></td><td class="ang"></td><td><button class="x" data-del="${kind}" data-i="${i}" title="Remove">✕</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function render(){
+  $("stage").innerHTML=buildSVG("screen");
+  const msgs=FILE_PROBLEMS.map(m=>["err",m]); const rowsHtml=[];
+  [["spaces","Space","spaceRows",arcs().I],["depths","Depth","depthRows",arcs().D]].forEach(([k,name,tb,arc])=>{
+    const cs=cuts(k), cells=$(tb).querySelectorAll("td.ang");
+    cs.forEach((c,i)=>{ const cell=cells[i]; if(!cell) return;
+      cell.textContent = c.ang!=null ? c.ang.toFixed(2)+"°" : ""; cell.classList.toggle("bad",c.bad==="off the arc"||c.bad==="not a number");
+      if(c.bad==="off the arc") msgs.push(["err",`${name} ${c.lab}: ${c.ang.toFixed(1)}° is off the arc (arc runs ${arc.a0}° to ${arc.a1}°).`]);
+      else if(c.bad==="near arc end") msgs.push(["warn",`${name} ${c.lab}: tick ${c.gap<0?"runs into":"almost touches"} the dot at the end of the arc, so it may be hard to read. Check the value.`]);
+      else if(c.bad==="not a number") msgs.push(["err",`${name} ${c.lab}: value is not a number.`]);
+      if(c.ang!=null){const p=polar(arc,arc.r,c.ang); rowsHtml.push(`<tr><td>${name} ${esc(c.lab)}</td><td>${c.inch.toFixed(4)}</td><td>${c.mm.toFixed(3)}</td><td>${c.ang.toFixed(3)}</td><td>${((p[0]-G.card.x0)/72).toFixed(4)}</td><td>${((p[1]-G.card.y0)/72).toFixed(4)}</td></tr>`);}
+    });
+    const labs=cs.map(c=>c.lab); if(new Set(labs).size!==labs.length) msgs.push(["warn",`Two ${name.toLowerCase()} cuts share the same number.`]);
+    const good=cs.filter(c=>c.ang!=null).sort((a,b)=>a.ang-b.ang), lr=k==="spaces"?G.spaceTick.label:G.depthTick.label;
+    for(let i=1;i<good.length;i++) if(rad(good[i].ang-good[i-1].ang)*lr<7) {msgs.push(["warn",`${name} labels ${good[i-1].lab} and ${good[i].lab} are close enough to overlap.`]);break;}
+    if(S[k].length>12) msgs.push(["warn",`Only the first 12 ${name.toLowerCase()}s fit in the table (all ticks are still drawn).`]);
+  });
+  if(S.source){   // the card database record's status and flags (why it needs review), and its non-printing info
+    const src=S.source, fl=src.flags||[];
+    if(src.status==="needs review") msgs.push(["warn",`Card #${src.id} needs review: ${fl.filter(f=>f!=="jaw from depth rule").join(", ")||"see its info"}.`]);
+    if(fl.includes("jaw from depth rule")) msgs.push(["info",`Jaw ${src.jaw} comes from the depth rule (any depth .140 or less = Jaw B), not from the source data.`]);
+    (src.info||[]).filter(t=>/^Differs:|^Other source values/.test(t)).slice(0,4).forEach(t=>msgs.push(["info",t]));
+  }
+  if(S.stop==="tipq") msgs.push(["warn","This key needs a tip stop, but which one (black horseshoe or red) isn't known yet. Choose it under Key stop."]);
+  if(depthVice()!==S.vice) msgs.push(["warn",`Card-specific: depth ticks are placed at the Jaw ${depthVice()} positions while the card says Jaw ${S.vice}.`]);
+  [["depthShift","Depth"],["spaceShift","Space"]].forEach(([k,n])=>{ const v=parseFloat(S[k]); if(S[k]&&!isFinite(v)) msgs.push(["err",`${n} tick shift is not a number.`]); else if(v) msgs.push(["warn",`Card-specific: ${n.toLowerCase()} ticks shifted ${v>0?"+":""}${v}".`]); });
+  if(String(S.note||"").split(/\r?\n/).filter(s=>s.trim()).length>3) msgs.push(["warn","Only the first 3 note lines are printed."]);
+  if(S.series.split(/\r?\n/).length>12) msgs.push(["warn","Only the first 12 series lines fit on the card."]);
+  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate until a true-scale HPC tip-stop card is measured.`]);
+  extrasMsgs(msgs);
+  $("btnExtras").disabled=$("btnExtrasCopy").disabled=!(S.extrasKey&&S.base);
+  // (No "all clear" message: the messages area only shows information, warnings and problems.)
+  $("msgs").innerHTML = msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
+  const pw=$("msgs").querySelector(".pend");   // same button as in the header, right in the warning
+  if(pw) pw.insertAdjacentHTML("beforeend",` <button type="button" class="forget2" style="margin-left:6px;padding:2px 10px">Forget browser extras</button>`);
+  $("coords").innerHTML = `<table class="coords"><tr><th>Cut</th><th>inch</th><th>mm</th><th>angle °</th><th>x in</th><th>y in</th></tr>${rowsHtml.join("")}</table>`;
+  try{localStorage.setItem("hpcCardMaker",JSON.stringify(S));}catch(e){}
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="scale"){ S.scale=t.value; loadUI(); return; }
+  // Changing units converts the entered values, so every cut keeps the same measurement and no tick moves.
+  // (Before v1.2 the numbers were simply re-read in the new unit, which moved every tick.)
+  if(t.id==="spaceUnit"||t.id==="depthUnit"){
+    const kind=t.id==="spaceUnit"?"spaces":"depths", from=S[t.id], to=t.value;
+    if(from!==to) S[kind]=S[kind].map(([lab,val,...rest])=>{   // rest: an alternative depth label (kept)
+      const mm=parseVal(val,from); if(mm===null||isNaN(mm)) return [lab,val,...rest];
+      // 6 decimals in inches / 4 in mm keep a round trip exact, so even the table's rounded digits never change
+      // (e.g. 19.85 mm = 0.781496 in; at 5 decimals it became 0.78150 and the table flipped from 781 to 782).
+      const v=to==="in"?mm/25.4:mm; return [lab, String(+v.toFixed(to==="in"?6:4)), ...rest];
+    });
+    S[t.id]=to; rowsUI(kind); render(); return;
+  }
+  if(FIELDS.includes(t.id)){S[t.id]=t.value; if(t.id==="stop"&&/^Align (Shoulder|Black tip stop|Red tip stop|tip stop)$/.test(S.align)){S.align={tip:"Align Black tip stop",red:"Align Red tip stop",tipq:"Align tip stop"}[t.value]||"Align Shoulder";$("align").value=S.align;}}
+  else if(CALF[t.id]) cal()[CALF[t.id]]=t.value;
+  else if(t.dataset.k) S[t.dataset.k][+t.dataset.i][+t.dataset.c]=t.value;
+  else if(t.id==="optRuler") S.ruler=t.checked;
+  else if(t.id==="wideLines"){S.wideLines=t.checked; $("wideOff").disabled=!t.checked;}
+  else if(t.id==="wideOff") S.wideOff=t.value;
+  else if(t.id==="optBigTitle"){ bigTitle=t.checked; try{localStorage.setItem("hpcBigTitle",bigTitle?"1":"0");}catch(_){} }
+  else if(t.id!=="optFull") return;
+  render();
+});
+document.addEventListener("change",e=>{ if(e.target.id==="imgMode"&&e.target.value==="custom") $("imgFile").click(); });
+$("imgFile").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; const r=new FileReader(); r.onload=()=>{S.customImg=r.result;S.imgMode="custom";render();}; r.readAsDataURL(fl);};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1); rowsUI(t.dataset.del); render();}
+  else if(t.classList.contains("add")){const k=t.dataset.k, L=S[k], last=L[L.length-1]; L.push([last&&/^\d+$/.test(last[0])?String(+last[0]+1):"",""]); rowsUI(k); render();}
+  else if(t.dataset.fill){
+    const k=t.dataset.fill, p=k==="spaces"?"sf":"df", unit=k==="spaces"?S.spaceUnit:S.depthUnit;
+    const n0=+$(p+"N").value, v0=Number($(p+"V").value), inc=Number($(p+"I").value), cnt=Math.max(1,Math.min(20,+$(p+"C").value));
+    if(!isFinite(v0)||!isFinite(inc)) return alert("First value and increment must be numbers.");
+    const dp=unit==="in"?4:3; S[k]=Array.from({length:cnt},(_,i)=>[String(n0+i),(v0+inc*i).toFixed(dp)]); rowsUI(k); render();
+  }
+});
+$("btnCalReset").onclick=()=>{S.cals[S.scale]={...SCALES[S.scale].cal}; loadUI();};
+$("btnNew").onclick=()=>{ if(confirm("Start a new blank card? Unsaved changes will be lost.")){S=Object.assign(blankState(),{scale:S.scale,cals:S.cals}); loadUI();} };
+// What differs from the data, as an extras entry (null = nothing). Labels are matched by position, so they are
+// only saved when no cut was added or removed.
+function extrasEntry(){
+  const b=S.base, e={}, skipped=[];
+  if(seriesText(seriesRows(S.series))!==seriesText(seriesRows(b.series))) e.series=seriesRows(S.series);
+  if(b.idText!==undefined&&String(S.idText||"").trim()!==String(b.idText||"").trim()) e.title=String(S.idText||"").trim();   // b.idText is missing on cards loaded before v1.30
+  if(b.cat!==undefined&&CAT_NAMES[S.cat]&&S.cat!==b.cat) e.cat=S.cat;
+  if(b.wideLines!==undefined){   // widen lines (b.wideLines is missing on cards loaded before v1.38)
+    if(S.wideLines&&(!b.wideLines||parseFloat(S.wideOff)!==parseFloat(b.wideOff))) e.wide=String(S.wideOff).trim();
+    else if(!S.wideLines&&b.wideLines) e.wide=false; }   // b.cat is missing on cards loaded before v1.31
+  if(S.colA!==b.colA) e.colA=S.colA;
+  if(S.colB!==b.colB) e.colB=S.colB;
+  if(b.note!==undefined&&noteLines(S.note).join("\n")!==noteLines(b.note).join("\n")) e.note=noteLines(S.note);   // b.note is missing on cards loaded before v1.23
+  LABEL_FIELDS.forEach(([k,f])=>{
+    if(S[k].length!==b[k].length){ skipped.push(`${k==="spaces"?"Spaces":"Depths"}: cuts were added or removed, so ${k==="spaces"?"space":"depth"} labels can't be matched and are not saved.`); return; }
+    const m={}; b[k].forEach((r,i)=>{ if(S[k][i][0]!==r[0]) m[r[0]]=S[k][i][0]; });
+    if(Object.keys(m).length) e[f]=m;
+    if(b[k].some((r,i)=>String(S[k][i][1]).trim()!==String(r[1]).trim())) skipped.push(`Changed ${k==="spaces"?"space":"depth"} values are not saved to extras (use Save design for those).`);
+  });
+  return {entry:Object.keys(e).length?e:null, skipped};
+}
+function describeEntry(e){
+  const o=[];
+  if(e.series) o.push(`Series list (${e.series.length} line${e.series.length===1?"":"s"})`);
+  if(e.title!=null) o.push(`Card title: ${e.title||"(blank)"}`);
+  if(e.cat) o.push(`Finder category: ${CAT_NAMES[e.cat]}`);
+  if(e.wide!=null) o.push(e.wide===false?"Widen lines: off":`Widen lines: on, ${e.wide}" from centre`);
+  if(e.colA!=null||e.colB!=null) o.push("Column headings");
+  if(e.note) o.push(e.note.length?`Card notes (${e.note.length} line${e.note.length===1?"":"s"})`:"Card notes (none)");
+  LABEL_FIELDS.forEach(([k,f])=>{ if(e[f]) o.push(`${k==="spaces"?"Space":"Depth"} labels: `+Object.entries(e[f]).map(([a,b])=>a+" → "+b).join(", ")); });
+  return o;
+}
+function extrasFileText(){
+  const keys=Object.keys(EXTRAS).sort((a,b)=>{ const [ta,ia]=a.split(":"), [tb,ib]=b.split(":");
+    return ta!==tb ? (ta==="card"?-1:1) : (parseInt(ia,10)||0)-(parseInt(ib,10)||0) || ia.localeCompare(ib); });
+  return `// Card extras for HPC_Blitz_Card_Maker.html - keep this file in the same folder as the page.
+// Written by ${PAGE_NAME} v${PAGE_VERSION} on ${today()}. Safe to edit by hand; the page works without it.
+// Each entry replaces the card data's own values when the card is loaded (anything left out keeps the data's value):
+//   series:      [[series, key blank], ...]   the series list (column 1, column 2); [] = no series lines
+//   title:       the card title printed in the top row
+//   cat:         finder category: "lock", "auto", "moto", "marine" or "truck" (moves a card between Locks and Vehicles)
+//   colA, colB:  the two column headings
+//   note:        [line, ...]   the card notes printed above the depths arc (up to 3 lines); [] = no notes
+//   spaceLabels, depthLabels: {"data label": "new label", ...}   cut numbers to rename
+//   wide:        "0.085" = widen (wide-cut) lines on, side-line distance from centre in inches; false = off
+// Keys: "id:34" = a card from Blitz_Card_Database.js (card #).
+window.HPC_CARD_EXTRAS = {
+${keys.map(k=>"  "+JSON.stringify(k)+": "+JSON.stringify(EXTRAS[k])).join(",\n")}
+};
+`;
+}
+let extrasHandle=null;   // where the file was saved this session, so later saves don't ask again
+async function writeExtrasFile(){
+  const text=extrasFileText();
+  if(window.showSaveFilePicker){
+    try{
+      if(!extrasHandle) extrasHandle=await window.showSaveFilePicker({suggestedName:"HPC_Card_Extras.js",
+        types:[{description:"Card extras (JavaScript)",accept:{"text/javascript":[".js"]}}]});
+      const w=await extrasHandle.createWritable(); await w.write(text); await w.close(); return "file";
+    }catch(e){ if(e.name==="AbortError") return "cancelled"; extrasHandle=null; throw e; }
+  }
+  download("HPC_Card_Extras.js",text,"text/javascript"); return "download";
+}
+function extrasMsgs(msgs){
+  const x=S.extrasKey&&EXTRAS[S.extrasKey];
+  if(x) msgs.push(["info",`${describeEntry(x).map(s=>s.replace(/:.*/,"")).join(", ")} from HPC_Card_Extras.js${pending[S.extrasKey]!==undefined?" (saved in this browser, not yet written to the file)":""}.`]);
+  const n=Object.keys(pending).length;
+  if(EXTRAS_EDITING&&n) msgs.push(["warn pend",`${n} extras change${n===1?" is":"s are"} kept in this browser only (${pendingNames().join(", ")}) and used instead of what HPC_Card_Extras.js has for ${n===1?"that card":"those cards"}. Click Save to extras to write the file, or forget ${n===1?"it":"them"} to go back to the file.`]);
+  $("btnForget").hidden=!(EXTRAS_EDITING&&n);
+}
+if(EXTRAS_EDITING) $("btnExtras").hidden=$("btnExtrasCopy").hidden=false;
+$("msgs").addEventListener("click",e=>{ if(e.target.closest(".forget2")) $("btnForget").onclick(); });
+$("btnForget").onclick=()=>{ if(!confirm(`Forget the extras changes kept only in this browser (${pendingNames().join(", ")})? Those cards go back to what HPC_Card_Extras.js has.`)) return;
+  discardPending(); if(typeof filterUI==="function") filterUI();
+  if(S.extrasKey&&S.base){ const it=FIND_ITEMS.find(x=>x.key===S.extrasKey); if(it&&!it.bad&&confirm("Reload the open card with the file's extras? (Unsaved edits to it are lost.)")){ S=Object.assign(itemState(it),{scale:S.scale,cals:S.cals}); loadUI(); return; } }
+  render(); };
+// Copy extras line: for browsers that can't write HPC_Card_Extras.js. Builds the same line "Save to extras" would write for
+// this card, copies it to the clipboard (Clipboard API, else the older copy command) and always shows it, selected, in a box.
+// Nothing is saved in the browser: the file is the only copy once the line is pasted in.
+$("btnExtrasCopy").onclick=async()=>{
+  if(!S.extrasKey||!S.base) return alert("Load a card with the finder first: extras belong to a card from the list.");
+  const k=S.extrasKey, {entry,skipped}=extrasEntry(), had=!!EXTRAS[k], key=JSON.stringify(k);
+  let text, how;
+  if(entry){ text=`  ${key}: ${JSON.stringify(entry)},`;
+    how=`In HPC_Card_Extras.js, ${had?`replace the line that starts with ${key}`:"paste it as a new line"} between the "window.HPC_CARD_EXTRAS = {" and "};" lines, then save the file and reload this page. `+
+        `Includes: ${describeEntry(entry).join("; ")}.`; }
+  else if(had){ text=`${key}`;
+    how=`Everything for ${extrasName(k)} now matches the data, so there is no line to add: delete the line that starts with ${key} from HPC_Card_Extras.js, then save the file and reload this page.`; }
+  else return alert(`Nothing to copy: the title, series list, headings, notes and cut labels match the data for ${extrasName(k)}.`+(skipped.length?"\n\n"+skipped.join("\n"):""));
+  if(skipped.length) how+=" Not included: "+skipped.join(" ");
+  const ta=$("xLineText"); ta.value=text; $("xLineHow").textContent=how; $("xLineBox").hidden=false; $("xLine2").hidden=true;
+  let copied=false;
+  try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(text); copied=true; } }catch(e){}
+  if(!copied){ try{ ta.focus(); ta.select(); copied=document.execCommand("copy"); }catch(e){} }
+  $("xLineTitle").textContent=(entry?`Extras line for ${extrasName(k)}`:`Remove ${extrasName(k)} from extras`)+(entry?(copied?" — copied to the clipboard":" — select it and copy (Ctrl+C)"):"");
+  ta.focus(); ta.select(); ta.scrollIntoView({block:"nearest"});
+};
+$("xLineClose").onclick=()=>{ $("xLineBox").hidden=true; };
+
+// ---- Copy as custom card: the card as a dsd_custom.json record ----
+// dsd_build.py adds the records in dsd_custom.json to HPC_Card_Data.js, so the card shows up in the finder like any
+// DSD card. The record holds what the card data can: number, Blitz card, title, cutter, jaw, key stop, cuts (inches),
+// category. Series list, headings, notes and widen lines go in a second line, for HPC_Card_Extras.js.
+async function copyText(text,ta){ let ok=false;
+  try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; } }catch(e){}
+  if(!ok){ try{ ta.focus(); ta.select(); ok=document.execCommand("copy"); }catch(e){} }
+  return ok; }
+const STOP_GAUGE={shoulder:"1",red:"8",tip:"9"};
+function customRecord(){
+  const num=d=>parseInt(String(d).replace(/\D/g,""),10)||0;
+  const mine=DSD.find(r=>r.custom&&r.dsd===String(S.dsd||"").trim());   // already one of your own cards: same number
+  const dsd=mine?mine.dsd:String(Math.max(8999,...DSD.map(r=>num(r.dsd)).filter(n=>n>=9000&&n<10000))+1);   // own cards: 9000-9999 (10000+ GeneriCards, 30000+ Framon)
+  const blitz=(String(S.cardNo||"").match(/HPC #:\s*(\S+)/)||[])[1]||"";
+  const cuts=(rows,unit)=>rows.map(([l,v])=>{ const mm=parseVal(v,unit); return mm==null||isNaN(mm)?null:[String(l).trim(),(mm/25.4).toFixed(3).replace(/^0\./,".")]; }).filter(Boolean);
+  const rec={dsd,blitz,title:String(S.idText||"").trim(),cutter:String(S.cutter||"").trim(),jaw:S.vice,gauge:STOP_GAUGE[S.stop]||"1",punchCard:"",page:0,
+    s:cuts(S.spaces,S.spaceUnit),d:cuts(S.depths,S.depthUnit)};
+  if(CAT_NAMES[S.cat]&&S.cat!=="lock") rec.cat=S.cat;
+  // What the card data can't hold goes in an extras line for the new card.
+  const auto=dsdState(rec), x={};
+  const ser=seriesRows(S.series); if(ser.length) x.series=ser;
+  if(S.colA!==auto.colA) x.colA=S.colA; if(S.colB!==auto.colB) x.colB=S.colB;
+  if(noteLines(S.note).join("\n")!==noteLines(auto.note).join("\n")) x.note=noteLines(S.note);
+  if(S.wideLines) x.wide=String(S.wideOff).trim();
+  const lost=[S.depthShift&&parseFloat(S.depthShift)?"depth tick shift":"",S.spaceShift&&parseFloat(S.spaceShift)?"space tick shift":"",
+    S.tickVice&&S.tickVice!==S.vice?"depth ticks placed for another jaw":"",S.imgMode!=="auto"?"jaw/stop panel setting":"",S.scale!=="hpc"?"Instacode scale (finder cards use the HPC scale)":""].filter(Boolean);
+  return {rec,mine,extras:Object.keys(x).length?x:null,lost};
+}
+$("btnCustom").onclick=async()=>{
+  const {rec,mine,extras,lost}=customRecord();
+  if(!rec.s.length||!rec.d.length) return alert("The card needs at least one space and one depth value first.");
+  const text=`  ${JSON.stringify(rec)},`;
+  const how=(mine?`DSD #${rec.dsd} is already one of your own cards: in dsd_custom.json, replace its record (from its { to its }) with this line. `
+      :`New card number DSD #${rec.dsd}. In dsd_custom.json, paste it as a new line inside the "records": [ … ] list (a comma at the end of the line is fine). `)+
+    `Then run python dsd_build.py in this folder and reload the pages; the card is found as DSD ${rec.dsd}${rec.blitz?" / "+rec.blitz:""}.`+
+    (lost.length?` Not kept (the card data has no place for it): ${lost.join(", ")}; use Save design for those.`:"");
+  const ta=$("xLineText"); ta.value=text; $("xLineHow").textContent=how; $("xLineBox").hidden=false;
+  if(extras){ const line=`  ${JSON.stringify("dsd:"+rec.dsd)}: ${JSON.stringify(extras)},`; $("xLineText2").value=line; $("xLine2").hidden=false;
+    $("xLineHow2").textContent=`Also add this line to HPC_Card_Extras.js (between the "window.HPC_CARD_EXTRAS = {" and "};" lines${EXTRAS["dsd:"+rec.dsd]?`, replacing the line that starts with "dsd:${rec.dsd}"`:""}) for the card's ${[extras.series&&"series list",(extras.colA!=null||extras.colB!=null)&&"column headings",extras.note&&"notes",extras.wide&&"widen lines"].filter(Boolean).join(", ")}.`; }
+  else $("xLine2").hidden=true;
+  const ok=await copyText(text,ta);
+  $("xLineTitle").textContent=`Custom card DSD #${rec.dsd} for dsd_custom.json`+(ok?" — copied to the clipboard":" — select it and copy (Ctrl+C)");
+  ta.focus(); ta.select(); ta.scrollIntoView({block:"nearest"});
+};
+$("xLineCopy2").onclick=async()=>{ const ok=await copyText($("xLineText2").value,$("xLineText2")); $("xLineCopy2").textContent=ok?"Copied":"Select it and press Ctrl+C"; setTimeout(()=>$("xLineCopy2").textContent="Copy this line",2000); };
+$("btnExtras").onclick=async()=>{
+  if(EXTRAS_UNREADABLE) return alert("HPC_Card_Extras.js can't be read (an error in the file), so saving now would overwrite it and lose its other cards. Fix the typo in the file and reload this page first, or use Copy extras line.");
+  if(!S.extrasKey||!S.base) return alert("Load a card with the finder first: extras belong to a card from the list.");
+  const k=S.extrasKey, {entry,skipped}=extrasEntry(), had=!!EXTRAS[k];
+  if(!entry&&!had&&!Object.keys(pending).length) return alert(`Nothing to save: the title, series list, headings, notes and cut labels match the data for ${extrasName(k)}.`+(skipped.length?"\n\n"+skipped.join("\n"):""));
+  const msg = entry ? `Save to extras for ${extrasName(k)}:\n• `+describeEntry(entry).join("\n• ") : had ? `Everything now matches the data, so the extras entry for ${extrasName(k)} will be removed.` : "Write the extras changes kept in this browser to HPC_Card_Extras.js?";
+  if(!confirm(msg+(skipped.length?"\n\nNote:\n"+skipped.join("\n"):"")+(extrasHandle?"":"\n\nYou'll be asked where HPC_Card_Extras.js is: pick the one beside this page and replace it."))) return;
+  if(entry||had){ if(entry) EXTRAS[k]=entry; else delete EXTRAS[k]; pending[k]=entry; savePending(); }
+  FIND_ITEMS.filter(it=>it.key===k).forEach(setHay); if(typeof filterUI==="function") filterUI();
+  try{ const how=await writeExtrasFile();
+    if(how==="file"){ pending={}; savePending(); }
+    else if(how==="download") alert("This browser can't write the file directly, so HPC_Card_Extras.js was downloaded. Replace the copy beside this page with it. Until then the change is kept in this browser.");
+    else alert("Not written to the file. The change is kept in this browser; click Save to extras again to write it.");
+  }catch(err){ alert("Could not write HPC_Card_Extras.js: "+err.message+"\nThe change is kept in this browser."); }
+  render();
+};
+let findHits=[], findOn=0;
+function findShow(){
+  const q=$("find").value.trim(), words=q.toUpperCase().split(/\s+/).filter(Boolean).map(w=>w.replace(/^#/,""));
+  findHits=findSearch(q); findOn=Math.min(findOn,Math.max(findHits.length-1,0));
+  const MAX=150, list=findHits.slice(0,MAX);
+  const head=`${findHits.length} card${findHits.length===1?"":"s"}${findScopeText(q)}${findHits.length>MAX?` - showing the first ${MAX}, keep typing to narrow`:""}`+
+    (DSD_DATA?"":` · Blitz_Card_Database.js not found: no cards to search`);
+  $("findList").innerHTML=`<div class="fh">${esc(head)}</div>`+list.map((it,k)=>{
+    const t=`${it.blitz?`<b>${hl(it.blitz,words)}</b> · `:""}${itemNo(it,words)} · ${hl(it.title,words)}${catBadge(it)}`;
+    const m=[it.cutter,it.jaw?"Jaw "+it.jaw:"",it.stop+(it.gauge?` (gauge ${it.gauge})`:""),it.punch?"punch card "+it.punch:"",it.extra,
+      `${it.vals.length} cuts`,it.xser?"series: "+it.xser:""].filter(Boolean).map(x=>hl(x,words)).join(" · ");
+    return `<div class="fi${k===findOn?" on":""}${it.bad?" na":""}" data-k="${k}"><div class="t">${t}</div><div class="m">${m}${it.bad?`<br><span class="bad">Can't load: ${esc(it.bad)}</span>`:""}</div></div>`;
+  }).join("");
+  $("findList").hidden=false;
+  const on=$("findList").querySelector(".fi.on"); if(on) on.scrollIntoView({block:"nearest"});
+}
+function findLoad(k){
+  const it=findHits[k]; if(!it||it.bad) return;
+  S=Object.assign(itemState(it),{scale:S.scale,cals:S.cals});
+  $("findList").hidden=true; $("find").value=""; $("find").blur(); loadUI();
+}
+$("find").addEventListener("input",()=>{findOn=0; findShow();});
+// Locks / Vehicles / All: which cards the finder searches (kept in the browser, shared with the Print List).
+const filterUI=()=>{ $("findFilter").innerHTML=findFilterOptions(); };
+filterUI();
+$("findFilter").addEventListener("change",e=>{ setFindFilter(e.target.value); findOn=0; if($("find").value.trim()) findShow(); browseUI(); });
+// ---- Browse: step through every card in the current Locks / Vehicles / All list, in card # order ----
+// Cards this page can't draw are skipped. Moving to another card replaces the one on screen (unsaved edits are not kept).
+const browseList=()=>FIND_ITEMS.filter(it=>catOK(it)&&!it.bad);
+function browseUI(){ const L=browseList(), i=L.findIndex(it=>it.key===S.extrasKey);
+  $("browsePos").textContent=i<0?`${L.length} cards`:`${i+1} of ${L.length}`; $("btnPrev").disabled=$("btnNext").disabled=!L.length; }
+function browse(step){ const L=browseList(); if(!L.length) return;
+  const i=L.findIndex(it=>it.key===S.extrasKey), j=i<0?(step>0?0:L.length-1):(i+step+L.length)%L.length;   // wraps round at the ends
+  S=Object.assign(itemState(L[j]),{scale:S.scale,cals:S.cals}); loadUI(); }
+$("btnPrev").onclick=()=>browse(-1);
+$("btnNext").onclick=()=>browse(1);
+document.addEventListener("keydown",e=>{ if(e.altKey&&(e.key==="PageUp"||e.key==="PageDown")){ e.preventDefault(); browse(e.key==="PageUp"?-1:1); } });
+$("find").addEventListener("focus",findShow);
+$("find").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if($("findList").hidden) return findShow();
+    findOn=Math.max(0,Math.min(Math.min(findHits.length,150)-1,findOn+(e.key==="ArrowDown"?1:-1))); findShow(); }
+  else if(e.key==="Enter"){ e.preventDefault(); findLoad(findOn); }
+  else if(e.key==="Escape"){ $("findList").hidden=true; $("find").blur(); }
+});
+$("findList").addEventListener("mousedown",e=>{ const fi=e.target.closest(".fi"); if(fi){ e.preventDefault(); findLoad(+fi.dataset.k); } });
+document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("findList").hidden=true; });
+function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const fname=()=>(S.cardId?"Card_"+S.cardId+(S.cardNo&&/HPC #:\s*\S/.test(S.cardNo)?"_"+S.cardNo.replace(/^\s*HPC #:\s*([^,\s]+).*$/,"$1"):""):String(S.cardNo||"").replace(/^\s*HPC #:\s*(\S+).*$/,"$1").replace(/^\s*DSD #:\s*(\S+).*$/,"DSD_$1").replace(/^\s*(?:HPC|DSD) #:\s*$/,"").trim()||(S.source&&S.source.dsd?"DSD_"+S.source.dsd:"")||S.idText||"card").replace(/[^\w.-]+/g,"_");
+const scaleTag=()=>"_"+(S.scale==="hpc"?"HPC":"Instacode");
+$("btnSvg").onclick=()=>download(fname()+scaleTag()+".svg",buildSVG("svg"),"image/svg+xml");
+// PDF: true size unless the user chose to apply the printer correction to PDFs as well.
+const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};
+$("pPdf").checked=pdfScaled();
+$("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};
+$("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent="Making PDF…";
+  try{ const scaled=pdfScaled()&&(P.sx!==100||P.sy!==100);
+    download(fname()+scaleTag()+(scaled?"_printer-corrected":"")+".pdf", await svgToPdf(buildSVG(scaled?"print":"svg"),[S.cardNo,S.idText].map(s=>String(s||"").trim()).filter(Boolean).join(" · ")||"HPC card"),"application/pdf"); }
+  catch(err){ alert("Could not make the PDF: "+err.message); }
+  finally{ b.disabled=false; b.textContent="Download PDF"; } };
+$("btnSave").onclick=()=>download(fname()+".hpccard.json",JSON.stringify({...S,savedWith:PAGE_NAME+" v"+PAGE_VERSION},null,1),"application/json");
+$("btnLoad").onclick=()=>$("fileLoad").click();
+$("fileLoad").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; fl.text().then(t=>{try{S=fixState(JSON.parse(t)); loadUI();}catch(err){alert("Could not read that file: "+err.message);}}); e.target.value="";};
+$("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
+window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });
+
+function printerUI(){
+  $("pSx").value=P.sx; $("pSy").value=P.sy;
+  const on=P.sx!==100||P.sy!==100;
+  $("pStatus").textContent = on ? `Correction on: prints are scaled ${P.sx.toFixed(2)}% across and ${P.sy.toFixed(2)}% down.` : "No correction: prints at exactly 100%.";
+  $("pStatus").style.color = on ? "var(--warn)" : "var(--muted)";
+}
+function setPrinter(sx,sy){ P={sx:+clampPct(sx).toFixed(3),sy:+clampPct(sy).toFixed(3)}; savePrinter(); printerUI(); }
+$("pSx").onchange=()=>setPrinter($("pSx").value,P.sy);
+$("pSy").onchange=()=>setPrinter(P.sx,$("pSy").value);
+$("pReset").onclick=()=>{ setPrinter(100,100); $("pMh").value=""; $("pMv").value=""; };
+$("pApply").onclick=()=>{
+  // The test print was made with the current correction, so the new factor = current × nominal ÷ measured.
+  const u=$("pUnit").value, k=u==="mm"?25.4:1;
+  const mh=Number($("pMh").value), mv=Number($("pMv").value);
+  const nh=RULER.h*k, nv=RULER.v*k;
+  if(!(mh>0)&&!(mv>0)) return alert("Enter at least one measured ruler length.");
+  const sx = mh>0 ? P.sx*nh/mh : P.sx, sy = mv>0 ? P.sy*nv/mv : P.sy;
+  if(Math.abs(sx-100)>10||Math.abs(sy-100)>10) return alert("That works out to more than 10% off. Check the measurement and its units, and that the page was printed at Actual size / 100%.");
+  setPrinter(sx,sy); $("pMh").value=""; $("pMv").value="";
+};
+$("pUnit").onchange=()=>{ const mm=$("pUnit").value==="mm"; $("pLh").textContent=mm?`Horizontal ${RULER.h} in ruler measured (mm)`:`Horizontal ${RULER.h} in ruler measured (in)`; $("pLv").textContent=mm?`Vertical ${RULER.v} in ruler measured (mm)`:`Vertical ${RULER.v} in ruler measured (in)`; };
+printerUI(); $("pUnit").onchange();
+
+// First visit: open on the Schlage C45 card (DSD #60) if the card data is there, otherwise a blank card.
+const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key===cardKey("dsd:60")&&!x.bad); return it?itemState(it):blankState(); };
+try{ const saved=JSON.parse(localStorage.getItem("hpcCardMaker")||"null"); S = saved ? fixState(saved) : firstCard(); }
+catch(e){ S=firstCard(); }
+S.scale="hpc";   // the page always opens on the HPC scale (a saved choice of scale is not restored)
+loadUI();
+</script>
+</body>
+</html>

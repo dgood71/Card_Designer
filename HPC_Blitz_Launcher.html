@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blitz Card Creator</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--navy:#151b29}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,#2b4a8a 0%,rgba(43,74,138,0) 60%),linear-gradient(160deg,#1d2638 0%,var(--navy) 70%)}
+  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9fb6e6;margin:0 0 10px}
+  h1{font-size:44px;line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  h1 span{color:#8fb3ff}
+  .lede{font-size:16px;color:#c9d3e6;max-width:520px;margin:0 0 20px}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stats div{font-size:12px;color:#9fb0cc;text-transform:uppercase;letter-spacing:.08em}
+  .stats b{display:block;font-size:22px;color:#fff;letter-spacing:0;text-transform:none}
+  .art{position:relative;height:330px}
+  .art .photo{position:absolute;inset:0;margin:auto;max-width:100%;max-height:330px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);object-fit:contain}
+  .fan{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
+  .fan svg{position:absolute;width:190px;height:auto;background:#fff;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .35s ease}
+  .fan svg:nth-child(1){transform:translateX(-120px) translateY(18px) rotate(-11deg)}
+  .fan svg:nth-child(2){transform:translateY(-6px);z-index:2}
+  .fan svg:nth-child(3){transform:translateX(120px) translateY(18px) rotate(11deg)}
+  .art:hover .fan svg:nth-child(1){transform:translateX(-150px) translateY(14px) rotate(-15deg)}
+  .art:hover .fan svg:nth-child(3){transform:translateX(150px) translateY(14px) rotate(15deg)}
+  main{max-width:1120px;margin:-22px auto 0;padding:0 28px 40px;position:relative;z-index:2}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:64px 1fr;gap:16px;box-shadow:0 6px 18px rgba(20,30,50,.06)}
+  .tool .ic{width:64px;height:64px;border-radius:12px;background:#eef3fc;display:flex;align-items:center;justify-content:center}
+  .tool h2{font-size:18px;margin:0 0 4px}
+  .tool p{margin:0 0 10px;color:var(--muted);font-size:14px}
+  .tool ul{margin:0 0 14px;padding-left:18px;color:var(--ink);font-size:13.5px}
+  .tool ul li{margin:2px 0}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 16px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--accent)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .file{font:12px ui-monospace,Consolas,monospace;color:var(--muted);margin-top:8px}
+  .info{margin-top:22px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+  @media (max-width:760px){.info{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  .box h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+  .box table{border-collapse:collapse;width:100%;font-size:13.5px}
+  .box td{padding:5px 8px 5px 0;vertical-align:top;border-bottom:1px solid #eef0f3}
+  .box td:last-child{white-space:nowrap;text-align:right;padding-right:0}
+  .box td:first-child{font:12.5px ui-monospace,Consolas,monospace;white-space:nowrap;color:var(--ink)}
+  .box ol{margin:0;padding-left:18px;font-size:13.5px}
+  .box ol li{margin:4px 0}
+  .ok{color:#067647}.miss{color:#b42318}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 0 28px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">HPC Blitz 1200 · Code card workshop</p>
+      <h1>HPC Blitz<br><span>Card Creator</span></h1>
+      <p class="lede">Make, check and print code cards for the HPC Blitz 1200 key machine: cards from HPC's DSD listing or your own, micrometer cards for calibrating, and print lists two cards to a sheet.</p>
+      <div class="stats">
+        <div><b id="stCards">—</b>Lock cards</div>
+        <div><b id="stVeh">—</b>Vehicle cards</div>
+        <div><b id="stRev">—</b>Need review</div>
+        <div><b id="stExtras">—</b>Cards with extras</div>
+        <div><b id="stVer">—</b>Card version</div>
+      </div>
+      <p style="margin:22px 0 0"><a class="btn" target="_blank" rel="noopener" href="HPC_Blitz_Help.html" style="background:#fff;color:#1f5fbf;border-color:#fff">User guide &amp; help</a></p>
+    </div>
+    <div class="art" id="art">
+      <img class="photo" id="photo" alt="HPC Blitz key machine" hidden>
+      <div class="fan" id="fan"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="grid">
+    <section class="tool">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1f5fbf" stroke-width="2"><rect x="7" y="4" width="26" height="32" rx="2"/><path d="M11 10h18M11 14h18M11 18h10"/><path d="M12 31a8 8 0 0 1 16 0"/><path d="M15 31a5 5 0 0 1 10 0"/></svg></div>
+      <div>
+        <h2>Card Maker</h2>
+        <p>Make and edit a depth &amp; space code card.</p>
+        <ul>
+          <li>Find any of HPC's DSD cards (locks, vehicles or both), or start a blank one</li>
+          <li>Edit cuts, series, notes and title; save changes to extras so they load every time</li>
+          <li>Print, PDF or SVG; large-title option; printer scale correction is set here</li>
+        </ul>
+        <div class="btns"><a class="btn" target="_blank" rel="noopener" href="HPC_Blitz_Card_Maker.html">Open Card Maker</a></div>
+        <div class="file">HPC_Blitz_Card_Maker.html</div>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1f5fbf" stroke-width="2"><rect x="3" y="9" width="34" height="24" rx="2"/><rect x="7" y="13" width="11" height="16"/><rect x="22" y="13" width="11" height="16"/><path d="M12 5h16v4"/></svg></div>
+      <div>
+        <h2>Print List</h2>
+        <p>Print any number of cards, two to a landscape sheet.</p>
+        <ul>
+          <li>Add cards from the finder, the Card Maker's current card or saved designs</li>
+          <li>Set copies, reorder, and preview every sheet before printing</li>
+          <li>Save a list and open it later to re-print or change it</li>
+        </ul>
+        <div class="btns"><a class="btn" target="_blank" rel="noopener" href="HPC_Blitz_Card_Print.html">Open Print List</a></div>
+        <div class="file">HPC_Blitz_Card_Print.html</div>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1f5fbf" stroke-width="2"><rect x="4" y="6" width="22" height="28" rx="2"/><path d="M8 12h14M8 17h14M8 22h9"/><path d="M33 13l3 3-12 12-4 1 1-4z"/></svg></div>
+      <div>
+        <h2>Database Editor</h2>
+        <p>Edit the card database: every field of every card, with a live card preview.</p>
+        <ul>
+          <li>Search and filter by status, category, review reason and source</li>
+          <li>Checks as you type: ticks off the arc, duplicate labels, order, jaw rule</li>
+          <li>One click saves the database (Chrome / Edge write it in place)</li>
+        </ul>
+        <div class="btns"><a class="btn" target="_blank" rel="noopener" href="HPC_Blitz_Card_Editor.html">Open Database Editor</a></div>
+        <div class="file">HPC_Blitz_Card_Editor.html</div>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1f5fbf" stroke-width="2"><path d="M6 30a14 14 0 0 1 28 0"/><path d="M8 24l3 1.5M11.5 18.5l2.5 2M16 15l1.5 2.6M20 13.5v3M24 15l-1.5 2.6M28.5 18.5l-2.5 2M32 24l-3 1.5"/><path d="M20 30l6-9"/></svg></div>
+      <div>
+        <h2>Micrometer Card</h2>
+        <p>Print HPC-style micrometer cards for checking and setting up the machine.</p>
+        <ul>
+          <li>CMMI, CMMM, CMBI, CMBM, CMRT, CMRM, CMHT, CMHM and whole-arc scales</li>
+          <li>Inch or metric, Jaw A or B, shoulder, horseshoe or red tip stop</li>
+          <li>Same tick formulas as the Card Maker</li>
+        </ul>
+        <div class="btns"><a class="btn" target="_blank" rel="noopener" href="HPC_Blitz_Micrometer_Card.html">Open Micrometer Card</a></div>
+        <div class="file">HPC_Blitz_Micrometer_Card.html</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <div class="box">
+      <h3>Files in this folder</h3>
+      <table id="files">
+        <tr><td>HPC_Blitz_Help.html</td><td>The user guide: how every page works, extras, your own cards and the Python build</td><td></td></tr>
+        <tr><td>Database_backups\</td><td>Copies of the database kept by the Database Editor before it saves (safe to delete old ones)</td><td></td></tr>
+        <tr><td>HPC_Card_Render.js</td><td>Shared card drawing used by the Card Maker and Print List</td><td id="fRender"></td></tr>
+        <tr><td>Blitz_Card_Database.js</td><td>The card database: every card, one record each, with its permanent card # (a copy of Blitz_Card_Database.json, the master)</td><td id="fData"></td></tr>
+        <tr><td>Blitz_Card_KeyMap.js</td><td>Translates card keys saved before the database (old print lists, designs, extras)</td><td id="fKeys"></td></tr>
+        <tr><td>HPC_Card_Extras.js</td><td>Your saved series lists, notes, titles and labels</td><td id="fExtras"></td></tr>
+        <tr><td>*.hpccard.json</td><td>Saved card designs (Card Maker: Save / Open design)</td><td></td></tr>
+        <tr><td>*.hpclist.json</td><td>Saved print lists (Print List: Save / Open list)</td><td></td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h3>Printing tips</h3>
+      <ol>
+        <li>Print at <b>Actual size / 100%</b> with margins set to None.</li>
+        <li>Once per printer: print a card with the ruler on, measure it, and enter it under <b>Printer scale correction</b> in the Card Maker. Every page uses it.</li>
+        <li>Save to extras needs Edge or Chrome; in other browsers use <b>Copy extras line</b>.</li>
+        <li>To show a photo of your machine at the top of this page, save it beside this page as <b>Blitz_Machine.jpg</b> (or .png).</li>
+      </ol>
+    </div>
+  </div>
+</main>
+<footer>HPC Blitz Card Creator · bookmark this page to reach all the tools · <a target="_blank" rel="noopener" href="HPC_Blitz_Help.html">User guide &amp; help</a></footer>
+
+<script>window.HPC_FILES={};</script>
+<script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
+<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
+<script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
+<script src="HPC_Card_Render.js"></script>
+<script>
+// Launcher: shows what's in the folder and a fan of real cards drawn by HPC_Card_Render.js (works without it, too).
+(function(){
+  const $=id=>document.getElementById(id);
+  const okMiss=(id,ok)=>{ $(id).innerHTML=ok?'<span class="ok">✓ found</span>':'<span class="miss">missing</span>'; };
+  const renderOK=typeof cardBody==="function"&&typeof FIND_ITEMS!=="undefined";
+  okMiss("fRender",renderOK); okMiss("fData",!!window.BLITZ_CARD_DATA); okMiss("fKeys",!!window.BLITZ_CARD_KEYMAP); okMiss("fExtras",!!window.HPC_CARD_EXTRAS);
+  [["fData",HPC_FILES.data&&!window.BLITZ_CARD_DATA],["fKeys",HPC_FILES.keymap&&!window.BLITZ_CARD_KEYMAP],["fExtras",HPC_FILES.extras&&!window.HPC_CARD_EXTRAS]].forEach(([id,bad])=>{ if(bad) $(id).innerHTML='<span class="miss" title="The file is there but has an error in it, such as a stray comma">can\'t be read</span>'; });
+  const recs=window.BLITZ_CARD_DATA&&window.BLITZ_CARD_DATA.records.filter(r=>r.status!=="retired");   // retired cards aren't counted
+  $("stCards").textContent=recs?recs.filter(r=>r.category==="lock").length.toLocaleString():"—"; $("stVeh").textContent=recs?recs.filter(r=>r.category!=="lock").length:"—";
+  $("stRev").textContent=recs?recs.filter(r=>r.status==="needs review").length:"—";
+  $("stExtras").textContent=window.HPC_CARD_EXTRAS?Object.keys(window.HPC_CARD_EXTRAS).length:"—";
+  if(renderOK){
+    $("stVer").textContent="v"+PAGE_VERSION;
+    // Three real cards, cropped to the card outline.
+    const pick=["dsd:38","dsd:60","dsd:40"].map(k=>FIND_ITEMS.find(it=>it.key===cardKey(k)&&!it.bad)).filter(Boolean);   // C26, C45, CX32
+    const vb=`${G.card.x0-2} ${G.card.y0-2} ${G.card.x1-G.card.x0+4} ${G.card.y1-G.card.y0+4}`;
+    $("fan").innerHTML=pick.map(it=>{ const s=itemState(it);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${withCard(s,cardBody)}</svg>`; }).join("");
+  }
+  // Optional photo beside the page: Blitz_Machine.jpg, then .png. If found, it replaces the card fan.
+  const img=$("photo"), tries=["Blitz_Machine.jpg","Blitz_Machine.png","Blitz_Machine.jpeg","Blitz_Machine.webp"]; let t=0;
+  img.onload=()=>{ img.hidden=false; $("fan").style.display="none"; };
+  img.onerror=()=>{ if(++t<tries.length) img.src=tries[t]; };
+  img.src=tries[0];
+})();
+</script>
+</body>
+</html>

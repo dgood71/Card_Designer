@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blank Card</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--warn:#b54708;--warnbg:#fff4e5;--err:#b42318;--errbg:#fdecea;--ok:#067647}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{padding:12px 20px;background:#1d2330;color:#fff;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sp{flex:1}
+  button,select,input{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  header button{background:#2c3446;border-color:#3b4560;color:#fff}
+  header button.primary{background:var(--accent);border-color:var(--accent)}
+  main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:16px;padding:16px;align-items:start}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .panel h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+  label.chk{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin:6px 0}
+  input[type=text],input[type=number],select{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .msgs div{padding:6px 9px;border-radius:6px;margin:4px 0;font-size:13px}
+  .msgs .warn{background:var(--warnbg);color:var(--warn)}
+  .msgs .err{background:var(--errbg);color:var(--err)}
+  .msgs .info{color:var(--muted)}
+  .preview{position:sticky;top:12px}
+  .preview .stage{background:#e6e8ec;border-radius:10px;padding:14px;display:flex;justify-content:center}
+  .preview svg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:100%;max-width:760px;height:auto}
+  .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .tools label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px;color:var(--ink)}
+  details summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
+  #printArea{display:none}
+  @page{size:letter portrait;margin:0}
+  @media print{
+    html,body{margin:0;padding:0;background:#fff;height:11in;overflow:hidden}
+    body>*:not(#printArea){display:none!important}
+    #printArea{display:block;position:absolute;left:0;top:0}
+    #printArea svg{width:8.5in;height:11in;display:block}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Blitz 1200 Blank Card</h1>
+  <span class="sp"></span>
+  <button id="btnSvg">Download SVG</button>
+  <button id="btnPdf">Download PDF</button>
+  <button id="btnPrint" class="primary">Print card</button>
+</header>
+<main>
+<div>
+  <section class="panel">
+    <h2>Blank card</h2>
+    <label>Cut numbering</label>
+    <select id="order"><option value="bow">Bow to tip (standard)</option><option value="tip">Tip to bow</option></select>
+    <p class="hint">Sets how the cut positions are numbered on the key sketch and the caption under it. The card has no tick marks: put it in the machine with the unknown key and mark the depths and spaces by hand along the two arcs, then fill in the table.</p>
+    <p class="hint">The arcs sit where the Card Maker's HPC-scale cards put them, so a hand-marked card lines up the same way.</p>
+  </section>
+  <section class="panel">
+    <details><summary>Printer scale correction</summary>
+      <p class="hint">Shared with the Card Maker and the Micrometer Card when the pages are opened from the same folder in the same browser. Print with the ruler on, measure the rulers, enter the measurements and click <b>Calculate</b>. The downloaded SVG always stays true size.</p>
+      <div class="row3" style="align-items:end">
+        <div><label>Measured in</label><select id="pUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div>
+        <div><label id="pLh">Horizontal ruler measured</label><input type="number" id="pMh" step="0.001" min="0"></div>
+        <div><label id="pLv">Vertical ruler measured</label><input type="number" id="pMv" step="0.001" min="0"></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button id="pApply" class="primary">Calculate</button><button id="pReset">Reset to 100%</button></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Across (horizontal) %</label><input type="number" id="pSx" step="0.01" min="90" max="110"></div>
+        <div><label>Down (vertical) %</label><input type="number" id="pSy" step="0.01" min="90" max="110"></div>
+      </div>
+      <p class="hint" id="pStatus"></p>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="pPdf"> Also apply this correction to downloaded PDFs</label>
+    </details>
+  </section>
+</div>
+<div class="preview">
+  <div class="panel">
+    <div class="tools">
+      <label><input type="checkbox" id="optRuler"> Print scale-check ruler</label>
+      <label><input type="checkbox" id="optFull"> Show whole page</label>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+</div>
+</main>
+<div id="printArea"></div>
+<script>
+// ---------- PDF export ----------
+// Converts the card SVG this page draws into a true vector PDF, entirely in the browser (works offline).
+// It understands the SVG features these pages use: g/transform, path (M L H V C A Z), line, rect, circle,
+// text (rotate, anchor, bold, letter-spacing), textPath along a path, and embedded images.
+// Fonts are the PDF built-in Helvetica / Helvetica-Bold, which have the same widths as Arial.
+async function svgToPdf(svgText, title){
+  const N=v=>{let s=(+v).toFixed(4).replace(/\.?0+$/,""); return s==="-0"||s===""?"0":s;};
+  const ctx=document.createElement("canvas").getContext("2d");
+  const width=(s,size,bold,ls)=>{ctx.font=`${bold?"bold ":""}1000px Arial, Helvetica, sans-serif`; return ctx.measureText(s).width/1000*size+(ls||0)*s.length;};
+  const WIN={0x2013:0x96,0x2014:0x97,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
+  const pdfStr=s=>"("+[...s].map(ch=>{let c=ch.codePointAt(0); c=c<128||(c>=160&&c<256)?c:(WIN[c]||63);
+    if(c===40||c===41||c===92) return "\\"+String.fromCharCode(c);
+    return c<32||c>126?"\\"+c.toString(8).padStart(3,"0"):String.fromCharCode(c);}).join("")+")";
+  const col=v=>{ if(!v||v==="none") return null; let h=v.trim().replace("#",""); if(h.length===3) h=h.split("").map(c=>c+c).join("");
+    if(!/^[0-9a-f]{6}$/i.test(h)) return "0 0 0"; return [0,2,4].map(i=>N(parseInt(h.substr(i,2),16)/255)).join(" "); };
+  const tfOps=tf=>{ const o=[]; for(const [,fn,args] of tf.matchAll(/(\w+)\(([^)]*)\)/g)){ const a=args.trim().split(/[\s,]+/).map(Number);
+      if(fn==="translate") o.push(`1 0 0 1 ${N(a[0])} ${N(a[1]||0)} cm`);
+      else if(fn==="scale") o.push(`${N(a[0])} 0 0 ${N(a.length>1?a[1]:a[0])} 0 0 cm`);
+      else if(fn==="rotate"){ const r=a[0]*Math.PI/180,c=Math.cos(r),s=Math.sin(r),x=a[1]||0,y=a[2]||0;
+        o.push(`1 0 0 1 ${N(x)} ${N(y)} cm`,`${N(c)} ${N(s)} ${N(-s)} ${N(c)} 0 0 cm`,`1 0 0 1 ${N(-x)} ${N(-y)} cm`); }
+      else if(fn==="matrix") o.push(a.map(N).join(" ")+" cm"); }
+    return o.join("\n"); };
+  // SVG elliptical arc -> cubic Beziers (standard endpoint-to-centre conversion)
+  function arcBez(x1,y1,rx,ry,phi,fa,fs,x2,y2){
+    const ph=phi*Math.PI/180,cs=Math.cos(ph),sn=Math.sin(ph),dx=(x1-x2)/2,dy=(y1-y2)/2;
+    const xp=cs*dx+sn*dy, yp=-sn*dx+cs*dy; rx=Math.abs(rx); ry=Math.abs(ry);
+    const lam=xp*xp/(rx*rx)+yp*yp/(ry*ry); if(lam>1){rx*=Math.sqrt(lam);ry*=Math.sqrt(lam);}
+    const num=Math.max(0,rx*rx*ry*ry-rx*rx*yp*yp-ry*ry*xp*xp), den=rx*rx*yp*yp+ry*ry*xp*xp;
+    let k=den?Math.sqrt(num/den):0; if(fa===fs) k=-k;
+    const cxp=k*rx*yp/ry, cyp=-k*ry*xp/rx, cx=cs*cxp-sn*cyp+(x1+x2)/2, cy=sn*cxp+cs*cyp+(y1+y2)/2;
+    const ang=(ux,uy,vx,vy)=>Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy);
+    const t1=ang(1,0,(xp-cxp)/rx,(yp-cyp)/ry); let dt=ang((xp-cxp)/rx,(yp-cyp)/ry,(-xp-cxp)/rx,(-yp-cyp)/ry);
+    if(!fs&&dt>0) dt-=2*Math.PI; else if(fs&&dt<0) dt+=2*Math.PI;
+    const n=Math.max(1,Math.ceil(Math.abs(dt)/(Math.PI/4)-1e-9)), seg=dt/n, kk=4/3*Math.tan(seg/4), out=[];
+    const P=a=>[cx+rx*Math.cos(a)*cs-ry*Math.sin(a)*sn, cy+rx*Math.cos(a)*sn+ry*Math.sin(a)*cs];
+    const D=a=>[-rx*Math.sin(a)*cs-ry*Math.cos(a)*sn, -rx*Math.sin(a)*sn+ry*Math.cos(a)*cs];
+    for(let i=0;i<n;i++){const a1=t1+i*seg,a2=a1+seg,p1=P(a1),p2=P(a2),d1=D(a1),d2=D(a2);
+      out.push([p1[0]+kk*d1[0],p1[1]+kk*d1[1],p2[0]-kk*d2[0],p2[1]-kk*d2[1],p2[0],p2[1]]);}
+    return out;
+  }
+  // Path data -> list of segments in absolute coordinates: ["M",x,y] ["L",x,y] ["C",x1,y1,x2,y2,x,y] ["Z"]
+  function parsePath(d){
+    const tok=d.match(/[MLHVCAZmlhvcaz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g)||[]; const segs=[]; let i=0,cmd="",x=0,y=0,sx=0,sy=0;
+    const num=()=>+tok[i++];
+    while(i<tok.length){
+      if(/[a-z]/i.test(tok[i])) cmd=tok[i++];
+      const rel=cmd===cmd.toLowerCase()&&cmd!=="z", C=cmd.toUpperCase(), ox=rel?x:0, oy=rel?y:0;
+      if(C==="M"){x=ox+num();y=oy+num();sx=x;sy=y;segs.push(["M",x,y]);cmd=rel?"l":"L";}
+      else if(C==="L"){x=ox+num();y=oy+num();segs.push(["L",x,y]);}
+      else if(C==="H"){x=ox+num();segs.push(["L",x,y]);}
+      else if(C==="V"){y=oy+num();segs.push(["L",x,y]);}
+      else if(C==="C"){const a=[ox+num(),oy+num(),ox+num(),oy+num(),ox+num(),oy+num()];segs.push(["C",...a]);x=a[4];y=a[5];}
+      else if(C==="A"){const rx=num(),ry=num(),ph=num(),fa=num(),fs=num(),x2=ox+num(),y2=oy+num();
+        arcBez(x,y,rx,ry,ph,fa,fs,x2,y2).forEach(b=>segs.push(["C",...b]));x=x2;y=y2;}
+      else if(C==="Z"){segs.push(["Z"]);x=sx;y=sy;}
+      else throw new Error("Unsupported path command "+cmd);
+    }
+    return segs;
+  }
+  const segOps=segs=>segs.map(s=>s[0]==="M"?`${N(s[1])} ${N(s[2])} m`:s[0]==="L"?`${N(s[1])} ${N(s[2])} l`:s[0]==="C"?s.slice(1).map(N).join(" ")+" c":"h").join("\n");
+  // Flatten a path to a polyline with running length, for laying text along it.
+  function flatten(segs){ const pts=[]; let cur=[0,0];
+    for(const s of segs){ if(s[0]==="M"||s[0]==="L"){cur=[s[1],s[2]];pts.push(cur);}
+      else if(s[0]==="C"){const p0=cur;for(let t=1;t<=40;t++){const u=t/40,a=(1-u)**3,b=3*(1-u)**2*u,c=3*(1-u)*u*u,d=u**3;
+        pts.push([a*p0[0]+b*s[1]+c*s[3]+d*s[5],a*p0[1]+b*s[2]+c*s[4]+d*s[6]]);}cur=[s[5],s[6]];}}
+    const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    const at=dist=>{let i=1;while(i<pts.length-1&&L[i]<dist)i++;const a=pts[i-1],b=pts[i],t=(dist-L[i-1])/((L[i]-L[i-1])||1);
+      return {x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,ang:Math.atan2(b[1]-a[1],b[0]-a[0])};};
+    return {len:L[L.length-1],at};
+  }
+
+  const doc=new DOMParser().parseFromString(svgText,"image/svg+xml"), root=doc.documentElement;
+  if(root.querySelector("parsererror")) throw new Error("could not read the card drawing");
+  const defs={}; root.querySelectorAll("[id]").forEach(e=>{ if(e.tagName==="path") defs[e.id]=e.getAttribute("d"); });
+  const ops=["1 0 0 -1 0 792 cm"], images=[];
+  const INH=["fill","stroke","stroke-width","font-size","font-weight","text-anchor","letter-spacing"];
+  function paint(s,kind){ const f=kind==="line"?null:col(s.fill??"#000"), k=col(s.stroke??"none");
+    let pre=""; if(f) pre+=`${f} rg\n`; if(k) pre+=`${k} RG\n${N(s["stroke-width"]??1)} w\n`;
+    return {pre,op:f&&k?"B":f?"f":k?"S":"n"}; }
+  function textOps(el,s){
+    const size=+(s["font-size"]||16), bold=/bold|[6-9]00/.test(s["font-weight"]||""), font=bold?"/F2":"/F1", ls=+(s["letter-spacing"]||0);
+    const fill=col(s.fill??"#000")||"0 0 0", tp=el.querySelector("textPath");
+    ops.push("q"); const tf=el.getAttribute("transform"); if(tf) ops.push(tfOps(tf));
+    ops.push(`${fill} rg`,"BT",`${font} ${N(size)} Tf`);
+    if(tp){
+      const ref=(tp.getAttribute("href")||tp.getAttribute("xlink:href")||"").replace("#",""), d=defs[ref]; if(!d){ops.push("ET","Q");return;}
+      const path=flatten(parsePath(d)), str=tp.textContent, total=width(str,size,bold,ls);
+      const so=tp.getAttribute("startOffset")||"0", off=so.endsWith("%")?parseFloat(so)/100*path.len:+so;
+      const anchor=tp.getAttribute("text-anchor")||s["text-anchor"]||"start";
+      let cur=off-(anchor==="middle"?total/2:anchor==="end"?total:0);
+      for(const ch of str){ const w=width(ch,size,bold,0), m=path.at(cur+w/2), c=Math.cos(m.ang), sn=Math.sin(m.ang);
+        ops.push(`${N(c)} ${N(sn)} ${N(sn)} ${N(-c)} ${N(m.x-w/2*c)} ${N(m.y-w/2*sn)} Tm`,`${pdfStr(ch)} Tj`); cur+=w+ls; }
+    } else {
+      const str=el.textContent, anchor=s["text-anchor"]||"start", w=width(str,size,bold,ls);
+      const x=+el.getAttribute("x")-(anchor==="middle"?w/2:anchor==="end"?w:0), y=+el.getAttribute("y");
+      if(ls) ops.push(`${N(ls)} Tc`);
+      ops.push(`1 0 0 -1 ${N(x)} ${N(y)} Tm`,`${pdfStr(str)} Tj`);
+    }
+    ops.push("ET","Q");
+  }
+  async function addImage(el){
+    const href=el.getAttribute("href")||el.getAttribute("xlink:href"); if(!href) return;
+    const img=new Image(); img.src=href; await img.decode();
+    const iw=img.naturalWidth, ih=img.naturalHeight, cv=document.createElement("canvas"); cv.width=iw; cv.height=ih;
+    const c2=cv.getContext("2d"); c2.fillStyle="#fff"; c2.fillRect(0,0,iw,ih); c2.drawImage(img,0,0);
+    const px=c2.getImageData(0,0,iw,ih).data, rgb=new Uint8Array(iw*ih*3);
+    for(let i=0,j=0;i<px.length;i+=4){rgb[j++]=px[i];rgb[j++]=px[i+1];rgb[j++]=px[i+2];}
+    const name="/Im"+(images.length+1); images.push({name,iw,ih,data:await deflate(rgb)});
+    const x=+el.getAttribute("x"),y=+el.getAttribute("y"),W=+el.getAttribute("width"),H=+el.getAttribute("height");
+    const sc=Math.min(W/iw,H/ih), dw=iw*sc, dh=ih*sc, dx=x+(W-dw)/2, dy=y+(H-dh)/2;   // xMidYMid meet
+    ops.push("q",`${N(dw)} 0 0 ${N(-dh)} ${N(dx)} ${N(dy+dh)} cm`,`${name} Do`,"Q");
+  }
+  async function walk(el,st){
+    for(const ch of el.children){
+      const tag=ch.tagName; if(tag==="defs"||tag==="title") continue;
+      const s={...st}; INH.forEach(a=>{ if(ch.hasAttribute(a)) s[a]=ch.getAttribute(a); });
+      if(tag==="text"){ textOps(ch,s); continue; }
+      ops.push("q"); const tf=ch.getAttribute("transform"); if(tf) ops.push(tfOps(tf));
+      const g=a=>+(ch.getAttribute(a)||0);
+      if(tag==="g") await walk(ch,s);
+      else if(tag==="image") await addImage(ch);
+      else { let geo="", kind="";
+        if(tag==="line"){geo=`${N(g("x1"))} ${N(g("y1"))} m\n${N(g("x2"))} ${N(g("y2"))} l`;kind="line";}
+        else if(tag==="rect") geo=`${N(g("x"))} ${N(g("y"))} ${N(g("width"))} ${N(g("height"))} re`;
+        else if(tag==="path") geo=segOps(parsePath(ch.getAttribute("d")||""));
+        else if(tag==="circle"){const cx=g("cx"),cy=g("cy"),r=g("r"); geo=segOps(parsePath(`M${cx-r} ${cy}A${r} ${r} 0 1 1 ${cx+r} ${cy}A${r} ${r} 0 1 1 ${cx-r} ${cy}Z`));}
+        if(geo){ const p=paint(s,kind); if(p.op!=="n") ops.push(p.pre+geo+"\n"+p.op); }
+      }
+      ops.push("Q");
+    }
+  }
+  async function deflate(u8){ const cs=new CompressionStream("deflate"); const w=cs.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); }
+
+  await walk(root,{});
+  const enc=new TextEncoder(), content=await deflate(enc.encode(ops.join("\n")));
+  const chunks=[], offs=[]; let len=0;
+  const push=x=>{const b=typeof x==="string"?enc.encode(x):x; chunks.push(b); len+=b.length;};
+  const obj=(n,dict,stream)=>{offs[n]=len; push(`${n} 0 obj\n${dict}\n`); if(stream){push("stream\n");push(stream);push("\nendstream\n");} push("endobj\n");};
+  push("%PDF-1.4\n"); push(new Uint8Array([37,226,227,207,211,10]));
+  const imgFirst=7, xo=images.map((im,i)=>`${im.name} ${imgFirst+i} 0 R`).join(" ");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >>${xo?` /XObject << ${xo} >>`:""} >> /Contents 4 0 R >>`);
+  obj(4,`<< /Length ${content.length} /Filter /FlateDecode >>`,content);
+  obj(5,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  obj(6,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  images.forEach((im,i)=>obj(imgFirst+i,`<< /Type /XObject /Subtype /Image /Width ${im.iw} /Height ${im.ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${im.data.length} >>`,im.data));
+  const infoN=imgFirst+images.length;
+  obj(infoN,`<< /Title ${pdfStr(title||"HPC card")} /Producer ${pdfStr(typeof PAGE_NAME!=="undefined"?PAGE_NAME+" v"+PAGE_VERSION:"HPC Blitz Card Maker")} >>`);
+  const xref=len, count=infoN+1;
+  push(`xref\n0 ${count}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${count} /Root 1 0 R /Info ${infoN} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:"application/pdf"});
+}
+</script>
+<script>
+// ================= VERSION =================
+// Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
+// The version and the print date are printed small at the bottom left of the card, and stored in PDFs.
+const PAGE_NAME="HPC Blank Card", PAGE_VERSION="1.2";
+// Change log:
+//   1.0  2026-12-03  First release. Blank code card for hand-marking an unknown key on the machine: the Card Maker's
+//                    outline and HPC-scale arc positions with no ticks, a fill-in table (depths 0-9, spaces and two
+//                    cuts columns 1-7), cutter / jaw / stop / keyway lines, a key sketch numbered bow to tip or tip to
+//                    bow, a CARD # strip and a LOCATION box. Same PDF writer, scale-check ruler and printer correction
+//                    as the Card Maker.
+//   1.1  2026-12-07  The card is centred top to bottom on the page (with the scale-check rulers under it, card and rulers
+//                    together); the 9" vertical ruler is centred on its own; printer correction scales about the page
+//                    centre. Same layout as the Card Maker v1.36. The card itself is unchanged.
+//   1.2  2026-12-11  Bottom corners rounded like HPC's cards (12 pt radius); the bottom-edge text keeps clear of them.
+const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
+const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
+document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PAGE_VERSION}</span>`);
+
+// ---------- Template geometry: identical to HPC_Blitz_Card_Maker.html (PDF points, page origin top-left) ----------
+const G = {
+  card:{x0:42.48,y0:41.955,x1:341.4,y1:426.6},
+  outline:"M42.48 41.955H341.4V414.6A12 12 0 0 1 329.4 426.6H240.81L204.81 361.125C201.6 357.307 196.867 355.103 191.872 355.103C186.915 355.103 182.205 357.277 178.995 361.057L143.062 426.6H54.48A12 12 0 0 1 42.48 414.6Z",
+  cornerR:12,   // bottom corners rounded like HPC's cards (radius 12 pt, about 1/6"; measured from a photo of the C55)
+  notch:{l:[143.062,426.6,178.995,361.057], r:[240.81,426.6,204.81,361.125]},   // notch edges: [bottom x, bottom y, top x, top y]
+  depthArc:{cx:191.864,cy:414.394,r:183.66, a0:-43.89, a1:41.62},
+  spaceArc:{cx:191.872,cy:372.468,r:99.12, a0:-105.95, a1:105.35},
+  stroke:0.375
+};
+// Arcs sit where the Card Maker's HPC scale puts them for Jaw A (arc-centre offsets from its calibration, in points).
+// Keep in step with SCALES.hpc in HPC_Blitz_Card_Maker.html (dAx, dAy, sx, sy).
+const HPC_ARC={dAx:0.24,dAy:-0.86,sx:0.15,sy:-2.69};
+function arcs(){
+  const mv=(a,x,y)=>({...a,cx:a.cx+x,cy:a.cy+y});
+  return {D:mv(G.depthArc,HPC_ARC.dAx,HPC_ARC.dAy), I:mv(G.spaceArc,HPC_ARC.sx,HPC_ARC.sy)};
+}
+
+// ---------- State ----------
+let S={order:"bow",ruler:true};
+try{ const s=JSON.parse(localStorage.getItem("hpcBlankCard")||"null"); if(s){ S.ruler=s.ruler!==false; if(s.order==="tip") S.order="tip"; } }catch(e){}
+
+// ---------- SVG helpers ----------
+const rad=d=>d*Math.PI/180;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const f=n=>(+n).toFixed(3);
+const FONT='font-family="Arial, Helvetica, sans-serif"';
+function line(x1,y1,x2,y2){return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;}
+function txt(x,y,s,size,o={}){return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.bold?' font-weight="bold"':''}${o.anchor?` text-anchor="${o.anchor}"`:''}${o.rot!=null?` transform="rotate(${f(o.rot)} ${f(x)} ${f(y)})"`:''}>${esc(s)}</text>`;}
+function polar(arc,r,deg){return [arc.cx+r*Math.sin(rad(deg)), arc.cy-r*Math.cos(rad(deg))];}
+const _tw=document.createElement("canvas").getContext("2d");
+function textW(s,size,bold){ _tw.font=`${bold?"bold ":""}1000px Arial, Helvetica, sans-serif`; return _tw.measureText(String(s)).width/1000*size; }
+
+// ---------- Card ----------
+// Fill-in header. Columns: DEPTHS 0-9 | SPACES 1-7 | SECTION: CUTS 1-7, CUTS 1-7 | cutter/jaw/stop/keyway + key sketch | CARD # strip.
+const T={x0:48.24,y0:47.64,x1:335.64,y1:184, strip:313.64, cols:[48.24,93.24,138.24,183.24,228.24], h1:57.64, h2:66.64};
+function headerSVG(){
+  const o=[], {x0,y0,x1,y1,strip,cols,h1,h2}=T, right=cols[4], rows=11, rh=(y1-h2)/rows, lab=13;   // lab: width of the printed-number column
+  o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`);
+  o.push(`<rect x="${x0}" y="${y0}" width="${f(x1-x0)}" height="${f(y1-y0)}"/>`);
+  o.push(`<rect x="${x0}" y="${y0}" width="${f(right-x0)}" height="${f(y1-y0)}" stroke-width="1.1"/>`);   // table, heavier outline
+  cols.slice(1,4).forEach((x,i)=>o.push(`<line x1="${x}" y1="${i===2?h1:y0}" x2="${x}" y2="${y1}"${i===1?' stroke-width="1.1"':''}/>`));   // the CUTS divider starts under SECTION
+  o.push(line(strip,y0,strip,y1));
+  o.push(line(x0,h2,right,h2), line(cols[2],h1,right,h1));                                  // under headings; SECTION / CUTS
+  for(let i=1;i<rows;i++){ const y=h2+i*rh; o.push(line(x0,y,right,y)); }
+  cols.slice(0,4).forEach(x=>o.push(line(x+lab,h2,x+lab,y1)));                              // number | write-in
+  o.push(`</g><g ${FONT} fill="#000">`);
+  const hc=(a,b,y,s,sz)=>txt((a+b)/2,y,s,sz,{bold:1,anchor:"middle"});
+  o.push(hc(cols[0],cols[1],(y0+h2)/2+2.6,"DEPTHS",7.5), hc(cols[1],cols[2],(y0+h2)/2+2.6,"SPACES",7.5));
+  o.push(hc(cols[2],cols[4],h1-2.6,"SECTION",7), hc(cols[2],cols[3],h2-2.4,"CUTS",6.5), hc(cols[3],cols[4],h2-2.4,"CUTS",6.5));
+  const num=(x,n,i)=>txt(x+lab/2,h2+i*rh+rh/2+2.3,n,6.5,{bold:1,anchor:"middle"});
+  for(let i=0;i<10;i++) o.push(num(cols[0],String(i),i));
+  for(let i=0;i<7;i++) [1,2,3].forEach(c=>o.push(num(cols[c],String(i+1),i)));
+  // Right panel: write-in lines.
+  const lx=right+4, lx1=strip-4, L=[["CUTTER","CW-"],["JAW",""],["STOP",""],["KEYWAY",""],["KEY BLANK",""]];
+  L.forEach(([a,b],i)=>{ const y=y0+11+i*11.5; o.push(txt(lx,y,a,6.5,{bold:1}));
+    if(b) o.push(txt(lx+textW(a+" ",6.5,1),y,b,6.5,{bold:1})); });
+  o.push(`</g><g stroke="#000" stroke-width="0.5" fill="none">`);
+  L.forEach(([a,b],i)=>{ const y=y0+12.2+i*11.5, sx=lx+textW(a+" "+b,6.5,1)+1.5; o.push(line(sx,y,lx1,y)); });
+  o.push(`</g>`);
+  o.push(keySVG(right,strip,y0+64,y1));
+  // CARD # strip: a tall write-in space with "CARD #" turned to read top to bottom in a box at its foot.
+  const bh=30, sy=y1-bh, cw=x1-strip;
+  o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none">${line(strip,sy,x1,sy)}</g>`);
+  o.push(`<g ${FONT} fill="#000">${txt(strip+cw/2-7*0.716/2,sy+bh/2,"CARD #",7,{bold:1,anchor:"middle",rot:90})}</g>`);
+  return o.join("");
+}
+// Generic key sketch with cut positions 1-6 marked under the blade, numbered from the bow or from the tip.
+function keySVG(xa,xb,ya,yb){
+  const o=[], bowR=11.5, cy=ya+17, bx=xa+3+bowR, sh=bx+bowR+2, tip=xb-4, bt=cy-7, bb=cy+6;   // blade top/bottom
+  const pos=[0,1,2,3,4,5].map(i=>sh+6.5+i*(tip-sh-15)/5);
+  // blade top edge with a cut under each position
+  let d=`M${f(sh)} ${f(bt-3)}L${f(sh)} ${f(bt)}`;
+  pos.forEach((x,i)=>{ const dep=[3,1.6,3.6,1.1,2.8,1.9][i]; d+=`L${f(x-3)} ${f(bt)}L${f(x-1)} ${f(bt+dep)}L${f(x+1)} ${f(bt+dep)}L${f(x+3)} ${f(bt)}`; });
+  d+=`L${f(tip-3)} ${f(bt)}L${f(tip)} ${f(cy-0.5)}L${f(tip-3)} ${f(bb)}L${f(sh)} ${f(bb)}L${f(sh)} ${f(bb+3)}`;
+  o.push(`<g stroke="#000" stroke-width="0.7" fill="none" stroke-linejoin="round">`);
+  o.push(`<path d="M${f(sh)} ${f(bt-3)}L${f(sh-3)} ${f(bt-3)}A${bowR} ${bowR} 0 1 0 ${f(sh-3)} ${f(bb+3)}L${f(sh)} ${f(bb+3)}"/>`);   // bow
+  o.push(`<circle cx="${f(bx-3.5)}" cy="${f(cy-0.5)}" r="3"/>`, `<path d="${d}"/>`);
+  o.push(`<line x1="${f(sh+2)}" y1="${f(cy+1.5)}" x2="${f(tip-6)}" y2="${f(cy+1.5)}" stroke-width="0.4"/>`);   // groove
+  o.push(`</g><g ${FONT} fill="#000">`);
+  pos.forEach((x,i)=>{ const n=S.order==="tip"?6-i:i+1;
+    o.push(`<path d="M${f(x-2)} ${f(bb+4)}L${f(x+2)} ${f(bb+4)}L${f(x)} ${f(bb+7.5)}Z"/>`, txt(x,bb+15,String(n),7,{bold:1,anchor:"middle"})); });
+  const cap=S.order==="tip"?"CUTS READ TIP TO BOW":"CUTS READ BOW TO TIP";
+  o.push(txt((xa+xb)/2,bb+27,cap,6,{bold:1,anchor:"middle"}));
+  o.push(`</g>`);
+  return o.join("");
+}
+// The two arcs, no ticks: a short stub at each end (depths turned in, spaces turned out) and the scale name inside.
+function arcsSVG(){
+  const {D,I}=arcs(), o=[`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`];
+  const arc=(A,big)=>{ const p0=polar(A,A.r,A.a0), p1=polar(A,A.r,A.a1); return `<path d="M${f(p0[0])} ${f(p0[1])}A${A.r} ${A.r} 0 ${big} 1 ${f(p1[0])} ${f(p1[1])}"/>`; };
+  const stub=(A,ang,dr)=>{ const a=polar(A,A.r,ang), b=polar(A,A.r+dr,ang); return line(a[0],a[1],b[0],b[1]); };
+  o.push(arc(D,0), arc(I,1), stub(D,D.a0,-6), stub(D,D.a1,-6), stub(I,I.a0,6), stub(I,I.a1,6), `</g><g ${FONT} fill="#000">`);
+  o.push(txt(D.cx,D.cy-D.r+10,"DEPTHS",7,{bold:1,anchor:"middle"}), txt(I.cx,I.cy-I.r+10,"SPACES",7,{bold:1,anchor:"middle"}), `</g>`);
+  return o.join("");
+}
+// LOCATION box on the right edge, beside the end of the spaces arc, turned to read top to bottom.
+function locationSVG(){
+  const x0=318.5, x1=336, y0=292, y1=404, cx=(x0+x1)/2;
+  return `<g stroke="#000" stroke-width="${G.stroke}" fill="none"><rect x="${x0}" y="${y0}" width="${f(x1-x0)}" height="${f(y1-y0)}"/>`+
+    `<line x1="${f(cx-3)}" y1="${y0+4}" x2="${f(cx-3)}" y2="${y0+22}" stroke-width="0.5"/><line x1="${f(cx-3)}" y1="${y1-22}" x2="${f(cx-3)}" y2="${y1-4}" stroke-width="0.5"/></g>`+
+    `<g ${FONT} fill="#000">${txt(cx-7*0.716/2+2,(y0+y1)/2,"LOCATION",7,{bold:1,anchor:"middle",rot:90})}</g>`;
+}
+// Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (as in the
+// Card Maker v1.24), so trimming the bottom corners never reaches it.
+function versionSVG(){
+  const y=422, c=G.card, [lbx,,ltx,lty]=G.notch.l, [rbx,,rtx,rty]=G.notch.r;
+  const lx=lbx+(ltx-lbx)*(c.y1-y)/(c.y1-lty), rx=rbx-(rbx-rtx)*(c.y1-y)/(c.y1-rty);   // notch edges at the baseline
+  const R=G.cornerR||0, dy=y-(c.y1-R), inset=dy>0?R-Math.sqrt(Math.max(0,R*R-dy*dy)):0;   // the rounded corner's edge at the baseline
+  const piece=(s,a,b)=>{ const sz=Math.min(5,(b-a-6)/(textW(s,1,0)||1));
+    return `<text x="${f((a+b)/2)}" y="${y}" font-size="${f(sz)}" text-anchor="middle">${esc(s)}</text>`; };
+  return `<g font-family="Arial, Helvetica, sans-serif" fill="#000">`+piece(versionText(),c.x0+inset,lx)+piece("Blank card · HPC scale arcs",rx,c.x1-inset)+`</g>`;
+}
+
+// Scale-check rulers (same as the Card Maker).
+const RULER={h:7, v:9, mm:170, vx:570};
+// part "h": the horizontal rulers and caption under the card (drawn with the card, so they move with it);
+// part "v": the 9" vertical ruler, centred on the page by itself (same layout as the Card Maker since its v1.36).
+const RULER_BOTTOM=544;   // lowest point of the horizontal rulers' numbers, in the card's own coordinates
+function rulerSVG(part){
+  const H=part!=="v", V=part!=="h";
+  const o=[`<g stroke="#000" stroke-width="0.5" fill="none">`], x0=G.card.x0, y0=part==="v"?(792-RULER.v*72)/2:G.card.y0, y=470;
+  const tick=i=>i%16===0?12:i%8===0?9:i%4===0?7:i%2===0?5:3;
+  const y2=520, mm=72/25.4, vx=RULER.vx;
+  if(H){ o.push(line(x0,y,x0+RULER.h*72,y));
+    for(let i=0;i<=RULER.h*16;i++){const x=x0+i*4.5; o.push(line(x,y,x,y+tick(i)));}
+    o.push(line(x0,y2,x0+RULER.mm*mm,y2));
+    for(let i=0;i<=RULER.mm;i++){const x=x0+i*mm,h=i%10===0?12:i%5===0?8:4; o.push(line(x,y2,x,y2+h));} }
+  if(V){ o.push(line(vx,y0,vx,y0+RULER.v*72));
+    for(let i=0;i<=RULER.v*16;i++){const yy=y0+i*4.5; o.push(line(vx,yy,vx-tick(i),yy));} }
+  o.push(`</g><g ${FONT} fill="#000">`);
+  if(H){ for(let i=0;i<=RULER.h;i++) o.push(txt(x0+i*72,y+22,i+(i===RULER.h?" in":""),7,{anchor:"middle"}));
+    for(let i=0;i<=RULER.mm;i+=10) o.push(txt(x0+i*mm,y2+22,i+(i===RULER.mm?" mm":""),7,{anchor:"middle"})); }
+  if(V) for(let i=0;i<=RULER.v;i++) o.push(txt(vx-16,y0+i*72+2.5,i+(i===RULER.v?" in":""),7,{anchor:"end"}));
+  if(H){ o.push(txt(x0,y-16,`Scale check: the horizontal rulers should measure exactly ${RULER.h} in and ${RULER.mm} mm, and the vertical ruler exactly ${RULER.v} in.`,7));
+    o.push(txt(x0,y-7,"If they don't, enter what you measured under Printer scale correction and print again. Cut along the card outline.",7)); }
+  o.push(`</g>`);
+  return o.join("");
+}
+// Portrait sheet: how far the card (and the horizontal rulers under it, when printed) move down so they are centred top
+// to bottom on the page. The card itself is not changed by this.
+const pageShift=withRuler=>(792-((withRuler?RULER_BOTTOM:G.card.y1)-G.card.y0))/2-G.card.y0;
+
+
+// ---------- Printer scale correction (shared localStorage key with the Card Maker) ----------
+let P={sx:100,sy:100};
+try{ const p=JSON.parse(localStorage.getItem("hpcCardMakerPrinter")||"null"); if(p) P={sx:+p.sx||100,sy:+p.sy||100}; }catch(e){}
+const clampPct=v=>Math.min(110,Math.max(90,+v||100));
+function savePrinter(){ try{localStorage.setItem("hpcCardMakerPrinter",JSON.stringify(P));}catch(e){} }
+
+function buildSVG(mode="screen"){
+  const page=mode!=="screen", full=page||$("optFull").checked;
+  const withRuler=full&&S.ruler, sh=pageShift(withRuler);
+  const vb=full?"0 0 612 792":`30 ${f(30+sh)} 324 410`, size=page?'width="8.5in" height="11in"':'';
+  const sx=P.sx/100, sy=P.sy/100, x0=306, y0=396;   // printer correction scales about the page centre
+  const tf=mode==="print"&&(sx!==1||sy!==1)?` transform="translate(${x0} ${y0}) scale(${sx} ${sy}) translate(${-x0} ${-y0})"`:"";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${size}><rect x="0" y="0" width="612" height="792" fill="#fff"/><g${tf}><g transform="translate(0 ${f(sh)})">`+
+    `<path d="${G.outline}" fill="none" stroke="#000" stroke-width="${G.stroke}"/>`+versionSVG()+
+    headerSVG()+arcsSVG()+locationSVG()+(withRuler?rulerSVG("h"):"")+`</g>`+(withRuler?rulerSVG("v"):"")+`</g></svg>`;
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+function loadUI(){ $("order").value=S.order; $("optRuler").checked=S.ruler!==false; render(); }
+function render(){
+  $("stage").innerHTML=buildSVG("screen");
+  const msgs=[];
+  if(P.sx!==100||P.sy!==100) msgs.push(["warn",`Printer correction on: prints scaled ${P.sx.toFixed(2)}% across, ${P.sy.toFixed(2)}% down.`]);
+  $("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
+  try{localStorage.setItem("hpcBlankCard",JSON.stringify(S));}catch(e){}
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="order") S.order=t.value==="tip"?"tip":"bow";
+  else if(t.id==="optRuler") S.ruler=t.checked;
+  else if(t.id!=="optFull") return;
+  render();
+});
+function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const blankName=()=>"Blank_Card_"+(S.order==="tip"?"Tip_to_Bow":"Bow_to_Tip");
+$("btnSvg").onclick=()=>download(blankName()+".svg",buildSVG("svg"),"image/svg+xml");
+// PDF: true size unless the user chose to apply the printer correction to PDFs as well (setting shared with the Card Maker).
+const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};
+$("pPdf").checked=pdfScaled();
+$("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};
+$("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent="Making PDF…";
+  try{ const scaled=pdfScaled()&&(P.sx!==100||P.sy!==100);
+    download(blankName()+(scaled?"_printer-corrected":"")+".pdf", await svgToPdf(buildSVG(scaled?"print":"svg"),"Blank code card ("+(S.order==="tip"?"tip to bow":"bow to tip")+")"),"application/pdf"); }
+  catch(err){ alert("Could not make the PDF: "+err.message); }
+  finally{ b.disabled=false; b.textContent="Download PDF"; } };
+$("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
+window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });
+
+function printerUI(){
+  $("pSx").value=P.sx; $("pSy").value=P.sy; const on=P.sx!==100||P.sy!==100;
+  $("pStatus").textContent = on ? `Correction on: prints are scaled ${P.sx.toFixed(2)}% across and ${P.sy.toFixed(2)}% down.` : "No correction: prints at exactly 100%.";
+  $("pStatus").style.color = on ? "var(--warn)" : "var(--muted)";
+}
+function setPrinter(sx,sy){ P={sx:+clampPct(sx).toFixed(3),sy:+clampPct(sy).toFixed(3)}; savePrinter(); printerUI(); render(); }
+$("pSx").onchange=()=>setPrinter($("pSx").value,P.sy);
+$("pSy").onchange=()=>setPrinter(P.sx,$("pSy").value);
+$("pReset").onclick=()=>{ setPrinter(100,100); $("pMh").value=""; $("pMv").value=""; };
+$("pApply").onclick=()=>{
+  const k=$("pUnit").value==="mm"?25.4:1, mh=Number($("pMh").value), mv=Number($("pMv").value);
+  if(!(mh>0)&&!(mv>0)) return alert("Enter at least one measured ruler length.");
+  const sx=mh>0?P.sx*RULER.h*k/mh:P.sx, sy=mv>0?P.sy*RULER.v*k/mv:P.sy;
+  if(Math.abs(sx-100)>10||Math.abs(sy-100)>10) return alert("That works out to more than 10% off. Check the measurement and its units, and that the page was printed at Actual size / 100%.");
+  setPrinter(sx,sy); $("pMh").value=""; $("pMv").value="";
+};
+$("pUnit").onchange=()=>{ const mm=$("pUnit").value==="mm"; $("pLh").textContent=`Horizontal ${RULER.h} in ruler measured (${mm?"mm":"in"})`; $("pLv").textContent=`Vertical ${RULER.v} in ruler measured (${mm?"mm":"in"})`; };
+// Pick up a correction changed in the Card Maker while this page is open.
+window.addEventListener("storage",e=>{ if(e.key==="hpcCardMakerPrinter"){ try{const p=JSON.parse(e.newValue); P={sx:+p.sx||100,sy:+p.sy||100};}catch(_){} printerUI(); render(); } });
+printerUI(); $("pUnit").onchange();
+loadUI();
+</script>
+</body>
+</html>

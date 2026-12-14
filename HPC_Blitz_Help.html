@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blitz Card Creator - User Guide</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--navy:#151b29;--tip:#eef4fd;--warn:#fff4e5;--warnink:#8a3a00}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:linear-gradient(160deg,#1d2638 0%,var(--navy) 70%);color:#fff;padding:26px 32px}
+  header h1{margin:0;font-size:30px;font-weight:800}
+  header h1 span{color:#8fb3ff}
+  header p{margin:6px 0 0;color:#c9d3e6}
+  .layout{display:grid;grid-template-columns:270px 1fr;max-width:1240px;margin:0 auto}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}nav{position:static!important;max-height:none!important}}
+  nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:18px 10px 30px 20px;font-size:13.5px}
+  nav b{display:block;margin:14px 0 4px;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:6px}
+  nav a:hover{background:#e6ebf3}
+  nav a.sub{padding-left:20px;color:var(--muted)}
+  main{padding:18px 32px 60px;min-width:0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin:0 0 18px}
+  h2{font-size:23px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e3e8f0}
+  h3{font-size:17.5px;margin:22px 0 6px}
+  h4{font-size:15px;margin:16px 0 4px}
+  p{margin:6px 0 10px}
+  ul,ol{margin:6px 0 12px;padding-left:22px}
+  li{margin:3px 0}
+  code,kbd{font:13px ui-monospace,Consolas,monospace;background:#f0f2f6;border:1px solid #e1e5ec;border-radius:4px;padding:0 4px}
+  pre{font:12.5px/1.45 ui-monospace,Consolas,monospace;background:#1d2330;color:#e8edf6;border-radius:8px;padding:12px 14px;overflow:auto;margin:8px 0 12px}
+  table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#f3f5f9}
+  td:first-child{white-space:nowrap}
+  .tip,.warn{border-radius:8px;padding:9px 13px;margin:10px 0}
+  .tip{background:var(--tip);border-left:4px solid var(--accent)}
+  .warn{background:var(--warn);border-left:4px solid #d97706;color:var(--warnink)}
+  .btn{display:inline-block;font:600 12.5px system-ui,sans-serif;background:#2c3446;color:#fff;border-radius:5px;padding:1px 8px;white-space:nowrap}
+  .btn.blue{background:var(--accent)}
+  .ui{font-weight:600;white-space:nowrap}
+  .steps{counter-reset:s;list-style:none;padding-left:0}
+  .steps>li{counter-increment:s;position:relative;padding-left:34px;margin:8px 0}
+  .steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/24px system-ui;text-align:center}
+  .muted{color:var(--muted)}
+  a{color:var(--accent)}
+  .top{float:right;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Blitz <span>Card Creator</span> - User Guide</h1>
+  <p>How to make, check and print code cards for the HPC Blitz 1200 with the five pages in this folder, and how to look after the card data.</p>
+</header>
+<div class="layout">
+<nav>
+  <b>Start here</b>
+  <a href="#overview">What this is</a>
+  <a href="#files">Files in the folder</a>
+  <a href="#setup">Setting up &amp; browsers</a>
+  <a href="#printing">Printing correctly</a>
+  <a href="#launcher">The launcher</a>
+  <b>Card Maker</b>
+  <a href="#cm">Overview</a>
+  <a class="sub" href="#cm-screen">The screen</a>
+  <a class="sub" href="#cm-find">Finding a card</a>
+  <a class="sub" href="#cm-header">Card header fields</a>
+  <a class="sub" href="#cm-cuts">Spaces &amp; depths</a>
+  <a class="sub" href="#cm-series">Series, notes, headings</a>
+  <a class="sub" href="#cm-adjust">Card-specific adjustments</a>
+  <a class="sub" href="#cm-preview">Preview, messages, tick table</a>
+  <a class="sub" href="#cm-bigtitle">Large title</a>
+  <a class="sub" href="#cm-output">Print, PDF, SVG</a>
+  <a class="sub" href="#cm-printer">Printer scale correction</a>
+  <a class="sub" href="#cm-designs">Saving designs</a>
+  <a class="sub" href="#cm-extras">Extras</a>
+  <a class="sub" href="#cm-category">Locks &amp; vehicles</a>
+  <a class="sub" href="#cm-custom">Adding cards</a>
+  <a class="sub" href="#cm-calib">Scales &amp; calibration</a>
+  <a class="sub" href="#cm-howto">How-to recipes</a>
+  <b>Card data</b>
+  <a href="#data">The card database</a>
+  <a class="sub" href="#py-fields">Record fields</a>
+  <a href="#editor">Database Editor</a>
+  <b>Other pages</b>
+  <a href="#print">Print List</a>
+  <a href="#micro">Micrometer Card</a>
+  <a href="#blank">Blank Card</a>
+  <b>Help</b>
+  <a href="#trouble">Troubleshooting</a>
+  <a href="#versions">Versions</a>
+</nav>
+<main>
+
+<section id="overview">
+  <h2>What this is</h2>
+  <p>HPC Blitz Card Creator is a set of web pages that run straight from a folder on your computer - no installation, no internet connection, no server. Open a page in your browser, pick or build a card, and print it. The cards are drawn to the measured geometry of the HPC Blitz 1200 so the tick marks line up with the machine's tracer and pointer.</p>
+  <table>
+    <tr><th>Page</th><th>What it's for</th></tr>
+    <tr><td><a href="#launcher">Launcher</a></td><td>Start page: a short description of each tool with buttons to open them, plus a check that the data files are present. Bookmark this one.</td></tr>
+    <tr><td><a href="#cm">Card Maker</a></td><td>Find, make and edit depth &amp; space code cards; print, PDF or SVG; keep your changes (extras); add your own cards; set the printer correction.</td></tr>
+    <tr><td><a href="#print">Print List</a></td><td>Print many cards, two to a landscape sheet, with a preview of every sheet. Lists can be saved and opened again.</td></tr>
+    <tr><td><a href="#micro">Micrometer Card</a></td><td>HPC-style micrometer cards (CMMI, CMMM, CMBI, CMBM, CMRT, CMRM, CMHT, CMHM) for checking and setting up the machine.</td></tr>
+    <tr><td><a href="#blank">Blank Card</a></td><td>A card with no ticks, for marking an unknown key by hand.</td></tr>
+  </table>
+</section>
+
+<section id="files">
+  <h2>Files in the folder</h2>
+  <p>Keep all of these together in one folder. The pages find each other and their data by name.</p>
+  <table>
+    <tr><th>File</th><th>What it is</th><th>Edit it?</th></tr>
+    <tr><td><code>HPC_Blitz_Launcher.html</code></td><td>The start page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Help.html</code></td><td>This guide.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Card_Maker.html</code></td><td>The Card Maker page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Card_Print.html</code></td><td>The Print List page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Micrometer_Card.html</code></td><td>The Micrometer Card page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Blank_Card.html</code></td><td>The Blank Card page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Card_Render.js</code></td><td>Shared card drawing, PDF writer, card finder and card rules used by the Card Maker, the Print List and the launcher. Both pages draw identical cards because they share it.</td><td>No</td></tr>
+    <tr><td><code>Blitz_Card_Database.json</code></td><td><b>The card database</b> - every card, one record per card, merged from all sources, each with its permanent <b>card #</b>. This is the master copy, kept by the <a href="#editor">Database Editor</a>. See <a href="#data">The card database</a>.</td><td>Only with the editor (or very carefully by hand)</td></tr>
+    <tr><td><code>Blitz_Card_Database.js</code></td><td>The same records, in the form the pages can load. Written together with the master.</td><td>No</td></tr>
+    <tr><td><code>Blitz_Card_KeyMap.js</code></td><td>Translates card keys saved before the database (old print lists, designs, extras: <code>dsd:40</code>, <code>card:C45</code>…) to card numbers.</td><td>No</td></tr>
+    <tr><td><code>HPC_Card_Extras.js</code></td><td>Your changes to cards: titles, series lists, headings, notes, cut labels, finder category, widen lines. Written by <span class="ui">Save to extras</span>, or by hand.</td><td>Yes, carefully (see <a href="#cm-extras-file">format</a>)</td></tr>
+    <tr><td><code>Reference_Cards\Card_Database_Sources.jsonl</code></td><td><b>Private:</b> for every card #, where its data came from (source references, pages, original values). Not part of the database - for tracing a card back to its original.</td><td>No</td></tr>
+    <tr><td><code>Reference_Cards\Card_Database_Excluded.jsonl</code></td><td>Source data left out of the database (custom Jaw C / D, stops a Blitz card can't show, entries that looked wrong), with the reason - kept in case it's needed.</td><td>No</td></tr>
+    <tr><td><code>dsd_*.py</code>, <code>gcode_import.py</code>, <code>dsd_custom.json</code>, <code>HPC_Card_Data.js</code>, <code>HPC_GCode_Data.js</code>, <code>HPC_Framon_Data.js</code></td><td>The import tools and data files the database was built from (December 2026). The pages no longer use them; kept for the record.</td><td>No</td></tr>
+  </table>
+</section>
+
+<section id="setup">
+  <h2>Setting up &amp; browsers</h2>
+  <ul>
+    <li><b>Open a page</b> by double-clicking it in File Explorer, or open the launcher and use its buttons. Bookmark the launcher.</li>
+    <li><b>Recommended browsers:</b> Microsoft Edge or Google Chrome. Everything works in them, including <span class="ui">Save to extras</span> writing <code>HPC_Card_Extras.js</code> directly.</li>
+    <li><b>Firefox and Safari</b> work for finding, editing, previewing and printing, but can't write files: <span class="ui">Save to extras</span> downloads a new extras file instead (you then replace the one in the folder), or use <span class="ui">Copy extras line</span> and paste it in by hand. See <a href="#cm-extras">Extras</a>.</li>
+    <li><b>Settings are remembered per browser:</b> the last card, the printer correction, the large-title option, the finder filter, the print list and any extras changes not yet written to the file. They are kept by the browser (not in the folder), so a different browser or computer starts fresh. Your files in the folder are always the lasting record.</li>
+    <li>The pages work without an internet connection.</li>
+  </ul>
+</section>
+
+<section id="printing">
+  <h2>Printing correctly</h2>
+  <p>A code card is only as accurate as its print. Every page prints at true size; your job is to make sure the printer doesn't scale it.</p>
+  <ol class="steps">
+    <li>In the print dialog choose <b>Actual size</b> / <b>Scale 100%</b> (never "Fit to page").</li>
+    <li>Set margins to <b>None</b> (or Minimum) and turn off headers and footers.</li>
+    <li>Card Maker, Micrometer Card and Blank Card print <b>portrait</b>, one card centred on the page. The Print List prints <b>landscape</b>, two cards per sheet.</li>
+    <li>Once per printer, check its accuracy with the scale-check ruler and set the <a href="#cm-printer">printer scale correction</a> in the Card Maker. All pages use it.</li>
+    <li>Cut along the card outline. Snipping the two bottom corners slightly helps the card into the machine; the small text along the bottom edge is placed clear of the corners.</li>
+  </ol>
+  <div class="tip">Card stock prints best on a printer that feeds it straight. If the ruler measures right but a card doesn't line up on the machine, check the card is cut exactly on the outline and sits fully home in the holder.</div>
+</section>
+
+<section id="launcher">
+  <h2>The launcher</h2>
+  <p><code>HPC_Blitz_Launcher.html</code> is the front door. Bookmark it.</p>
+  <ul>
+    <li><b>Top banner:</b> the counts of DSD lock cards, vehicle cards and cards with extras, and the card version - all read live from your files. On the right, three real cards drawn by the same code as the Card Maker (or your machine photo, if <code>Blitz_Machine.jpg</code> or <code>.png</code> is in the folder).</li>
+    <li><b>Tool panels:</b> each tool with a short description and an <span class="btn blue">Open …</span> button. Each opens in a new tab, so the launcher stays put.</li>
+    <li><b>Help &amp; documentation:</b> opens this guide.</li>
+    <li><b>Files in this folder:</b> shows <span style="color:#067647">✓ found</span>, <span style="color:#b42318">missing</span> or <span style="color:#b42318">can't be read</span> for the three script files. "Can't be read" means the file is there but has an error in it - most often a stray or missing comma in <code>HPC_Card_Extras.js</code> after a hand edit.</li>
+    <li><b>Printing tips:</b> a reminder of the essentials.</li>
+  </ul>
+</section>
+
+<section id="cm">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Card Maker</h2>
+  <p><code>HPC_Blitz_Card_Maker.html</code> is the main tool. It makes a standard Blitz depth &amp; space card: a chart at the top (spaces and depths tables, a jaw/stop panel, the cutter, cut-to-cut and depth increment, and a series / key blank list), notes, and two arcs with a tick for every cut - depths on the outer arc, spaces on the inner arc.</p>
+
+  <h3 id="cm-screen">The screen</h3>
+  <table>
+    <tr><th>Area</th><th>What's there</th></tr>
+    <tr><td>Header bar</td><td>The <b>finder</b> (search box) and its <b>Locks / Vehicles / All cards</b> filter, then the buttons: <span class="btn">New blank</span> <span class="btn">Save design</span> <span class="btn">Open design</span> <span class="btn">Save to extras</span> <span class="btn">Forget browser extras</span> (only when needed) <span class="btn">Copy as custom card</span> <span class="btn">Copy extras line</span> <span class="btn">Download SVG</span> <span class="btn">Download PDF</span> <span class="btn blue">Print card</span></td></tr>
+    <tr><td>Left column</td><td><b>Card header</b> (scale, title, card number, cutter, DSD #, finder category, jaw, key stop, panel, column headings, card-specific adjustments, series list, notes), <b>Spaces</b> and <b>Depths</b> tables, <b>Calibration (advanced)</b>.</td></tr>
+    <tr><td>Right column</td><td>Preview options (<span class="ui">Print scale-check ruler</span>, <span class="ui">Show whole page</span>, <span class="ui">Print large title</span>), messages, the live card preview, <b>Printer scale correction</b> and the <b>Tick mark positions</b> table.</td></tr>
+  </table>
+  <p>Everything updates the preview as you type. The page remembers the card you were working on and reopens it next time (the first time, it opens on Schlage C45, DSD #60).</p>
+
+  <h3 id="cm-find">Finding a card</h3>
+  <p>Click in the search box and type. Every word you type must match something in the card's record: card #, DSD #, Blitz card (C45, CX32…), Ilco #, title, maker, other names, key blanks, cutter, jaw, key stop, status (<code>needs review</code>), any space or depth value, and anything in its extras (series, title, notes).</p>
+  <ul>
+    <li><kbd>↑</kbd> <kbd>↓</kbd> move through the list, <kbd>Enter</kbd> loads the highlighted card, <kbd>Esc</kbd> closes the list. Clicking a card also loads it.</li>
+    <li>Words of one or two characters must start a word (so <code>6</code> or <code>B</code> doesn't match inside everything); longer words match anywhere.</li>
+    <li>A number on its own that equals a card #, DSD #, Blitz card id or Ilco # goes to the top.</li>
+    <li>Each card is listed as e.g. <code>CX32 · #34 · DSD 40 · HUDSON DISC</code>; cards that need review carry a red <b>review</b> badge.</li>
+    <li>Examples: <code>C45</code> · <code>60</code> · <code>schlage</code> · <code>kwikset titan</code> · <code>CW-90MC jaw b</code> · <code>SC1</code> (a key blank in a series list) · <code>.335</code> (a cut value).</li>
+    <li>The <b>Locks / Vehicles / All cards</b> filter beside the box chooses which cards are searched (counts shown). It starts on Locks and remembers your choice; the Print List shares it. If a search finds nothing in the current filter, the list header says how many matches the other filter has.</li>
+    <li>Vehicle cards carry an orange badge with their type (Automotive, Motorcycle / powersport, Marine, Truck / RV).</li>
+  </ul>
+  <p>When a card from the database needs review, the Card Maker says why (e.g. "Card #34 needs review: depths differ") and shows the other sources' values, which are kept in the card's non-printing info.</p>
+  <p>Loading a card from the finder fills every field from the card data, then applies that card's extras. The card stays "linked" to its database record, which is what lets you save changes to extras.</p>
+
+  <h3 id="cm-header">Card header fields</h3>
+  <table>
+    <tr><th>Field</th><th>What it does</th></tr>
+    <tr><td>Scale</td><td><b>HPC scale</b> (default; the page always opens on it) or <b>Instacode scale</b>. Sets the tick formulas. Printed in the card's bottom-right corner. See <a href="#cm-calib">Scales</a>.</td></tr>
+    <tr><td>Card title (top row)</td><td>Printed centred across the top row of the chart (shrinks to fit if long).</td></tr>
+    <tr><td>Card number (above the jaw)</td><td>Printed in the jaw/stop panel above "JAW A/B", in the same font, e.g. <code>HPC #: C45</code>. Blank for a card with no Blitz card number.</td></tr>
+    <tr><td>Cutter</td><td>Printed as "Cutter: CW-…" under the panel.</td></tr>
+    <tr><td>Card # (printed bottom right)</td><td>The card's permanent number in the card database, printed as "Card #34" in the bottom-right corner, so any printed card can be traced back to its record. Filled in when a card is loaded from the finder; also used for file names (<code>Card_34_CX32.pdf</code>).</td></tr>
+    <tr><td>DSD # (printed after the card #)</td><td>Printed as "DSD# 40" after the card #. A card merged from several DSD records shows the first one with a "+".</td></tr>
+    <tr><td>Finder category (not printed)</td><td>Lock, Automotive, Motorcycle / powersport, Marine or Truck / RV - where the card shows in the finder. Only for cards loaded from the finder; change it and save to extras. See <a href="#cm-category">Locks &amp; vehicles</a>.</td></tr>
+    <tr><td>Jaw</td><td>A or B. Sets the depth scale and the "JAW A/B" text.</td></tr>
+    <tr><td>Key stop</td><td>Shoulder, Black (horseshoe) tip stop, or Red tip stop. Sets the space scale (tip stops run the other way round the arc) and the stop tag in the panel: outlined tag for shoulder, solid black tag for both tip stops (the card is black and white only).</td></tr>
+    <tr><td>Jaw / stop panel</td><td><b>Jaw and stop</b> (normal), <b>None</b> (panel left empty; the card number then joins the title), or <b>Custom image…</b> (your own picture in the panel).</td></tr>
+    <tr><td>Column 1 / Column 2 heading</td><td>Headings of the right-hand list, normally "Series" and "Key Blank".</td></tr>
+  </table>
+
+  <h3 id="cm-cuts">Spaces &amp; depths</h3>
+  <p>Each table holds one row per cut: a <b>Cut #</b> (the label printed on the card and beside the tick - numbers, letters, "5½", "4/8"…) and a <b>Value</b> (the measurement that cut stands for, exactly as in the table on a reference card). The <b>Angle</b> column shows where the tick falls on its arc.</p>
+  <ul>
+    <li><b>Units:</b> Inches or Millimetres per table. Inches as decimals (<code>.829</code>) or thousandths (<code>829</code>); mm as decimals (<code>21.05</code>) or hundredths (<code>2105</code>). Changing Units converts the values already entered, so ticks don't move.</li>
+    <li><span class="btn">+ Add space</span> / <span class="btn">+ Add depth</span> adds a row; <b>✕</b> removes one.</li>
+    <li><b>Fill evenly:</b> enter First #, First value, Increment and Count, then <span class="btn">Fill spaces</span> / <span class="btn">Fill depths</span> to fill a regular scale in one go. Use a negative increment for depths that get shallower as the number rises.</li>
+    <li><b>Wide-cut side lines</b> (spaces): adds two short lines either side of each space tick to mark a wider-than-usual cut; set the side-line distance from centre in inches (e.g. <code>0.085</code>). Can be saved to extras.</li>
+    <li>The chart prints the values in inches (3 places, <code>.335</code>, <code>1.011</code>) and millimetres (2 places, <code>8.51</code>), whichever unit you entered.</li>
+    <li>Up to 12 rows print in the chart; the card's cut-to-cut and depth increment are worked out from the values ("varies" with the range when the steps are uneven).</li>
+  </ul>
+  <div class="warn">A red angle means the tick falls off the end of its arc - the value is outside what the machine can show (or mistyped). An orange message about the end dot means the tick runs into (or almost touches) the dot at the end of its arc, so it may be hard to read; the card still works, but check the value. Ticks near the end that stay clear of the dot get no message.</div>
+
+  <h3 id="cm-series">Series list, notes and headings</h3>
+  <ul>
+    <li><b>Series list:</b> one line per row of the right-hand list (up to 12). Use <code>|</code> to split a line between the two columns: <code>All codes | C, CE, E</code>. A line with no <code>|</code> fills column 1 only.</li>
+    <li><b>Card notes:</b> up to 3 lines printed centred between the chart and the depths arc. Cards from the database start with the record's printed notes (setup instructions, shims, widen cuts, "Read tip to bow"); change them as you like.</li>
+    <li>Title, series list, headings, notes, cut labels, finder category and widen lines can all be saved to extras so they come back every time the card is loaded.</li>
+  </ul>
+
+  <h3 id="cm-adjust">Card-specific adjustments</h3>
+  <p>For the odd card whose ticks don't follow the usual rules. Leave blank for normal cards. These are saved with a design (<span class="ui">Save design</span>), not in extras.</p>
+  <table>
+    <tr><th>Setting</th><th>Effect</th></tr>
+    <tr><td>Depth ticks placed for</td><td>Draw the depth ticks for the other jaw's scale (e.g. a card printed "Jaw B" whose depths follow the Jaw A scale, as on HPC's own C3).</td></tr>
+    <tr><td>Depth / Space tick shift (in)</td><td>Moves the ticks as if every value were that much larger (negative = smaller), e.g. to suit a machine that reads slightly off. The table still prints the true values.</td></tr>
+  </table>
+  <div class="tip">When a tick shift is set, the card prints a boxed <b>NON-STANDARD TICK MARKS</b> warning inside the spaces arc giving each shift in inches and mm, so anyone using the card later knows the ticks were moved on purpose.</div>
+
+  <h3 id="cm-preview">Preview, messages and the tick table</h3>
+  <ul>
+    <li><span class="ui">Print scale-check ruler</span> - prints the 7" and 170 mm rulers under the card and a 9" ruler down the right of the page (for checking the printer). Turn off for normal printing.</li>
+    <li><span class="ui">Show whole page</span> - preview the full sheet instead of just the card.</li>
+    <li><span class="ui">Print large title</span> - see <a href="#cm-bigtitle">Large title</a>.</li>
+    <li><b>Messages:</b> blue = information (e.g. which extras were applied), orange = something to check, red = a problem (a tick off the arc, an unreadable data file). The warning about browser-kept extras has its own <span class="btn">Forget browser extras</span> button.</li>
+    <li><b>Tick mark positions:</b> where each tick meets its arc, in inches from the card's top-left corner - handy for checking a print with calipers.</li>
+  </ul>
+
+  <h3 id="cm-bigtitle">Large title</h3>
+  <p><span class="ui">Print large title</span> makes the title readable with the card in the machine. It's a page setting: off until you turn it on, then it stays on (in this browser) until you turn it off. It's shared with the Print List.</p>
+  <ul>
+    <li>The card is <b>3/8" taller</b>, all of it at the top: the top edge and the title row move up; the arcs, notch and bottom edge don't move.</li>
+    <li>The title prints in a larger font (up to 20 pt) at the <b>top</b> of the title row, so it shows above the machine's card cover.</li>
+    <li>The rest of the chart sits <b>one chart row higher</b> than on a standard card, so its bottom row shows in the machine's window.</li>
+    <li>Cards printed without the large title are not affected in any way.</li>
+  </ul>
+
+  <h3 id="cm-output">Print, PDF and SVG</h3>
+  <ul>
+    <li><span class="btn blue">Print card</span> prints the card on a portrait letter page, centred top to bottom (with the ruler on, card and rulers are centred together). The printer correction is applied.</li>
+    <li><span class="btn">Download PDF</span> saves a vector PDF at true size (or printer-corrected, if you tick <span class="ui">Also apply this correction to downloaded PDFs</span>). Named from the card number, e.g. <code>C45_HPC.pdf</code>.</li>
+    <li><span class="btn">Download SVG</span> saves the drawing as an SVG file, always true size - useful for laser cutters or other software.</li>
+    <li>The card's bottom-left corner carries the card version and print date; the bottom-right the card #, the DSD # (if any) and the scale.</li>
+  </ul>
+
+  <h3 id="cm-printer">Printer scale correction</h3>
+  <p>Some printers shrink or stretch a page slightly, often by a different amount across and down. Set this once per printer:</p>
+  <ol class="steps">
+    <li>Turn on <span class="ui">Print scale-check ruler</span> and print a card (Actual size, no margins).</li>
+    <li>Measure the horizontal ruler (7 in, or 170 mm) and the vertical ruler (9 in) as accurately as you can.</li>
+    <li>Open <b>Printer scale correction</b>, choose the unit you measured in, enter both measurements and click <span class="btn blue">Calculate</span>.</li>
+    <li>Print again and measure to confirm. Repeat if needed - each calculation refines the last.</li>
+  </ol>
+  <ul>
+    <li>The result shows as <b>Across %</b> and <b>Down %</b>; you can also type them directly. <span class="btn">Reset to 100%</span> turns the correction off.</li>
+    <li>It's saved in this browser as a printer setting and used by every page (Card Maker, Print List, Micrometer Card, Blank Card). It never changes saved designs or SVG files.</li>
+    <li>The Print List prints landscape and swaps the two figures automatically (the paper's long side is "down" in portrait but "across" in landscape).</li>
+    <li>A correction of more than 10% is refused - check the units and that the page was printed at 100%.</li>
+  </ul>
+
+  <h3 id="cm-designs">Saving designs</h3>
+  <p><span class="btn">Save design</span> downloads the whole card exactly as it is on screen - every field, cut, adjustment and the scale - as a file like <code>C45.hpccard.json</code> into your browser's downloads folder. <span class="btn">Open design</span> loads one back. Designs can also be added to the Print List.</p>
+  <p>Use a design for a one-off card, or a card with settings that can't go in extras (tick shifts, other-jaw ticks, a custom panel image). Designs are not searchable in the finder - for that, make it one of <a href="#cm-custom">your own cards</a>.</p>
+  <p><span class="btn">New blank</span> starts an empty card (it asks first).</p>
+
+  <h3 id="cm-extras">Extras - keeping your changes to a card</h3>
+  <p>The card data comes from HPC's listing and is rebuilt by the Python script, so you never edit it directly. Instead, your changes to a card are kept in <code>HPC_Card_Extras.js</code> and laid over the data every time the card is loaded - in the Card Maker, the Print List and the launcher.</p>
+  <h4>What extras can hold</h4>
+  <p>Title · series list · column headings · card notes · cut labels (renaming cut numbers) · finder category · widen lines. (Cut <i>values</i>, cutter, jaw, stop and tick shifts can't go in extras - see <a href="#cm-howto">recipes</a>.)</p>
+  <h4>Saving to extras</h4>
+  <ol class="steps">
+    <li>Load the card from the finder and make your changes.</li>
+    <li>Click <span class="btn">Save to extras</span>. A confirmation lists what will be saved (e.g. "Card title: …", "Series list (6 lines)", "Widen lines: on, 0.085" from centre").</li>
+    <li>The first time in a session the browser asks where <code>HPC_Card_Extras.js</code> is: pick the one in this folder and replace it. Later saves go straight to it.</li>
+  </ol>
+  <p>Only what differs from the card data is saved, so the file stays small. If everything matches the data again, saving removes the card's entry.</p>
+  <h4>Copy extras line (any browser)</h4>
+  <p><span class="btn">Copy extras line</span> builds the same line Save to extras would write, copies it to the clipboard and shows it in a box with instructions. Open <code>HPC_Card_Extras.js</code> in Notepad and paste it as a new line between <code>window.HPC_CARD_EXTRAS = {</code> and <code>};</code> - or replace the existing line that starts with the same key (e.g. <code>"dsd:60"</code>). Save the file and reload the page.</p>
+  <h4>Browser-kept extras and "Forget browser extras"</h4>
+  <p>If a browser can't write the file, Save to extras keeps the change in the browser (and downloads a new file for you to put in place). Until the file has it, that browser copy is used instead of the file, and an orange message names the cards. Once the file holds the same entry the browser copy is dropped automatically. If an old browser copy is hiding what's in the file, click <span class="btn">Forget browser extras</span> (in the message or the header) to go back to the file.</p>
+  <h4 id="cm-extras-file">The extras file format</h4>
+  <pre>window.HPC_CARD_EXTRAS = {
+  "dsd:46": {"series":[["All codes","KW1"],["Direct digit codes","KW1K"]],"wide":"0.085"},
+  "dsd:60": {"title":"Schlage Large Pin [C45]","note":["MACS=7","READ BOW TO TIP"]},
+  "dsd:1086": {"cat":"lock"}
+};</pre>
+  <table>
+    <tr><th>Key / field</th><th>Meaning</th></tr>
+    <tr><td><code>"id:34"</code></td><td>The card, by card #. (Keys from before the database - <code>"dsd:40"</code>, <code>"card:C45"</code> - are still understood.)</td></tr>
+    <tr><td><code>title</code></td><td>Card title printed in the top row.</td></tr>
+    <tr><td><code>series</code></td><td><code>[["column 1","column 2"], …]</code>; <code>[]</code> = no lines.</td></tr>
+    <tr><td><code>colA</code>, <code>colB</code></td><td>The two column headings.</td></tr>
+    <tr><td><code>note</code></td><td><code>["line 1","line 2"]</code> - card notes (up to 3); <code>[]</code> = none.</td></tr>
+    <tr><td><code>spaceLabels</code>, <code>depthLabels</code></td><td><code>{"data label":"new label"}</code> - rename cut numbers, e.g. <code>{"7":"W"}</code>.</td></tr>
+    <tr><td><code>cat</code></td><td><code>"lock"</code>, <code>"auto"</code>, <code>"moto"</code>, <code>"marine"</code> or <code>"truck"</code>.</td></tr>
+    <tr><td><code>wide</code></td><td><code>"0.085"</code> = widen lines on at that distance (in); <code>false</code> = off.</td></tr>
+  </table>
+  <div class="warn">One misplaced comma stops the whole extras file loading, and then no extras apply anywhere. The pages say so in red ("HPC_Card_Extras.js … can't be read"), and Save to extras refuses to overwrite the file until it's fixed. Each entry ends with <code>},</code> - check the line you last changed for a doubled or missing comma, quote or bracket.</div>
+
+  <h3 id="cm-category">Locks &amp; vehicles</h3>
+  <p>The data holds both lock cards and vehicle cards (automotive, motorcycle / powersport, marine, truck / RV). The finder shows Locks by default. Vehicle cards were sorted by words in their titles (makes such as FORD, HONDA, KAWASAKI; words such as TRUCK, MARINE, TRUNK, IGNITION) - <code>dsd_vehicles_review.txt</code> lists each vehicle card and the word that sorted it.</p>
+  <p><b>To move a card that's in the wrong group:</b> load it (set the finder filter to the group it's in now), change <span class="ui">Finder category</span>, then <span class="btn">Save to extras</span> or <span class="btn">Copy extras line</span>. It moves at once, no rebuild needed. For a permanent fix, change the card's category in the <a href="#editor">Database Editor</a>.</p>
+
+  <h3 id="cm-custom">Adding and changing cards</h3>
+  <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>. (The old <span class="ui">Copy as custom card</span> / <code>dsd_custom.json</code> route is retired; your own cards from it are in the database, source 8.)</p>
+
+  <h3 id="cm-calib">Scales &amp; calibration</h3>
+  <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces. Two sets of constants are provided:</p>
+  <table>
+    <tr><th>Scale</th><th>Measured from</th></tr>
+    <tr><td>HPC scale (default)</td><td>True-scale scans of HPC's 2012 micrometer cards: CMMI (Jaw A depths, all spaces), CMBI (Jaw B depths), CMHT and CMRT (tip-stop zeros).</td></tr>
+    <tr><td>Instacode scale</td><td>Nine Instacode card PDFs. Kept for comparison.</td></tr>
+  </table>
+  <ul>
+    <li><b>Jaw B:</b> HPC's Jaw B scale was measured on an arc that sits slightly higher on the card than Jaw A's. The Card Maker draws Jaw B cards on the Jaw A arc (which matches the machine's windows best): each Jaw B tick is moved along its own pointer line onto the A arc, so every reading is exactly as measured. Tick lengths match Jaw A.</li>
+    <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets for the scale in use. Leave them alone unless you are deliberately re-calibrating against measured cards; <span class="btn">Reset this scale to measured values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
+  </ul>
+
+  <h3 id="cm-howto">How-to recipes</h3>
+  <table>
+    <tr><th>I want to…</th><th>Do this</th></tr>
+    <tr><td>Print a card</td><td>Find it, check the preview, <span class="btn blue">Print card</span>.</td></tr>
+    <tr><td>Change a card's title, series list or notes for good</td><td>Edit, then <span class="btn">Save to extras</span> (or <span class="btn">Copy extras line</span>).</td></tr>
+    <tr><td>Rename a cut number (e.g. 7 → W)</td><td>Change the Cut # in the table and save to extras (cut labels are saved when no cuts were added or removed).</td></tr>
+    <tr><td>Add widen lines to a card</td><td>Set <span class="ui">Widen lines</span> in the <a href="#editor">Database Editor</a> (permanent). In the Card Maker, ticking <span class="ui">Wide-cut side lines</span> and saving to extras overrides the database for that card.</td></tr>
+    <tr><td>Move a card between Locks and Vehicles</td><td>Change <span class="ui">Finder category</span>, save to extras.</td></tr>
+    <tr><td>Fix a wrong cut value, or add a card</td><td>In the <a href="#editor">Database Editor</a>.</td></tr>
+    <tr><td>Trace a printed card back</td><td>Type its card # (bottom right) in the finder. The private file <code>Reference_Cards\Card_Database_Sources.jsonl</code> says where that card's data came from.</td></tr>
+    <tr><td>Print a card for a machine that reads slightly off</td><td>Set a depth/space tick shift (the card will say NON-STANDARD TICK MARKS); keep it as a design.</td></tr>
+    <tr><td>Print lots of cards</td><td>Use the <a href="#print">Print List</a>.</td></tr>
+  </table>
+</section>
+
+<section id="data">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>The card database</h2>
+  <p>Every card comes from <code>Blitz_Card_Database.json</code> (the pages load the copy <code>Blitz_Card_Database.js</code>). It was built in December 2026 by merging all the card data collected so far into one record per card: the DSD listing, the GeneriCard collection, the Framon charts and your own cards. A card found in several sources is one record; when the sources disagreed, the DSD listing's values were kept first, then Framon's, then the GeneriCard's, and the card is marked <b>needs review</b> with the other values kept in its info.</p>
+  <h3 id="py-fields">Fields of a card record</h3>
+  <table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td><code>id</code></td><td>The <b>card #</b>: our own permanent number. Never changed or reused (a card that's no longer wanted is marked <code>retired</code>, not deleted). Printed on every card. The file header's <code>nextId</code> is the next free number.</td></tr>
+    <tr><td><code>status</code></td><td><code>imported</code> (as merged), <code>needs review</code>, <code>verified</code> (checked by you), <code>retired</code>.</td></tr>
+    <tr><td><code>flags</code></td><td>Why a card needs review: <code>jaw differs</code>, <code>cutter differs</code>, <code>depths differ</code> (between sources), <code>tip stop unknown</code>, <code>as printed - check</code> (a likely misprint kept as printed), <code>check values</code>; and <code>jaw from depth rule</code> (jaw set by the rule: any depth .140 or less = Jaw B).</td></tr>
+    <tr><td><code>source</code></td><td>Where the data came from, as one number: 1 = DSD listing, 2 = GeneriCard, 4 = Framon chart, 8 = your own card, added together (3 = DSD + GeneriCard, 7 = all three).</td></tr>
+    <tr><td><code>dsd</code>, <code>blitz</code>, <code>ilco</code></td><td>DSD #, Blitz card # and Ilco card # (several, comma separated, when merged records had different ones). Blank if none.</td></tr>
+    <tr><td><code>category</code></td><td><code>lock</code>, <code>auto</code>, <code>moto</code>, <code>marine</code>, <code>truck</code> (where the card shows in the finder).</td></tr>
+    <tr><td><code>maker</code>, <code>title</code>, <code>aliases</code>, <code>models</code></td><td>Manufacturer, when a source listed it separately (the GeneriCard and Framon data did; the DSD listing puts it in the title, so DSD-only cards have it blank). The card title, other names the card is known by, models. Only the title prints; the rest are searched.</td></tr>
+    <tr><td><code>blanks</code></td><td>Key blanks, separated by semicolons; each prints on its own row of the Key Blank column (up to 12). Commas are part of the text, so "1069E, 1069FL" is one row. Manufacturers' numbers vary; blanks never make a separate card.</td></tr>
+    <tr><td><code>series</code></td><td>The Series column, separated by semicolons, printed row by row beside the key blanks. An empty entry (<code>A; ; C</code>) leaves that row's cell empty so the two columns line up. (An extras series list replaces both columns.)</td></tr>
+    <tr><td><code>jaw</code>, <code>stop</code>, <code>cutter</code></td><td>Jaw A / B; key stop <code>shoulder</code>, <code>tip</code> (black horseshoe), <code>red</code>, or <code>tip?</code> (a tip stop is needed but which one isn't known - needs review); cutter. Blank = not known.</td></tr>
+    <tr><td><code>spacing</code>, <code>increment</code></td><td>Cut-to-cut and depth increment as the source gave them (<code>VAR</code> = variable).</td></tr>
+    <tr><td><code>spacingBlock</code></td><td>Spacing block number(s) for cutting machines that use spacing blocks (blank if unknown or none). Doesn't print.</td></tr>
+    <tr><td><code>readTipToBow</code></td><td>true when the key is read tip to bow (bow to tip is the standard). Not printed by itself: put "Read tip to bow" in the notes; the editor sets this field from the notes.</td></tr>
+    <tr><td><code>wide</code></td><td>Widen (wide-cut) lines: the side-line distance from each space tick, in inches, measured halfway up the lines (C31 / C31X use <code>0.085</code>). The lines point at the arc centre like the ticks. Blank = no widen lines. Cards whose notes mention widening or cut width are flagged <code>widen lines - check</code> until set.</td></tr>
+    <tr><td><code>spaces</code>, <code>depths</code></td><td><code>[label, inches]</code>, labels exactly as published (letters, reversed numbers…). Spaces are listed bow to tip, depths shallow to deep. A space or depth may have a third value, an <b>alternative label</b> (<code>["1", ".250", "0"]</code>), printed small at the base of its tick, as on HPC's C55 (Yale original depths 0-4 for 1-5).</td></tr>
+    <tr><td><code>notes</code></td><td>Printed on the card (setup instructions, shims, widen cuts, read tip to bow).</td></tr>
+    <tr><td><code>info</code></td><td>Not printed: other sources' values, differences, code-book references, as-printed remarks.</td></tr>
+    <tr><td><code>updated</code></td><td>Date the record last changed.</td></tr>
+  </table>
+  <p>Data that couldn't go on a card (custom Jaw C / D, stops a Blitz card can't show, key-tip setups) or that looked wrong is kept in <code>Reference_Cards\Card_Database_Excluded.jsonl</code> with the reason. Where every card's data came from is kept privately in <code>Reference_Cards\Card_Database_Sources.jsonl</code>.</p>
+</section>
+
+<section id="editor">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Database Editor</h2>
+  <p><code>HPC_Blitz_Card_Editor.html</code> edits every field of every card in <code>Blitz_Card_Database.json</code>, with a live preview of the card as the Card Maker draws it.</p>
+  <ul>
+    <li><b>Find a card</b> in the list on the left: type a card #, DSD #, HPC #, Ilco #, name, key blank or value (every word must match). Narrow it with status, category, review reason and source. ↑ / ↓ in the search box, the <span class="btn">◀ Prev</span> / <span class="btn">Next ▶</span> buttons at the top, or Alt+Page Up / Alt+Page Down step through the list (with the search and filters applied). <span class="ui">Unsaved changes</span> in the status filter lists the cards you've changed.</li>
+    <li><b>Edit</b> any field. The preview and the <b>Checks</b> update as you type: ticks off the arc or touching the end dot, values that aren't numbers, a label used twice, more than 12 rows or 3 notes, rows out of order, an unknown tip stop, and the jaw the depth rule suggests.</li>
+    <li><b>Spaces and depths</b>: labels are kept exactly as typed. ▲ ▼ move a row, ✕ deletes it, <span class="btn">+ row</span> adds one (numbered after the last), <span class="btn">Sort</span> puts the rows in order (spaces bow to tip, depths shallow to deep) keeping each label with its value. A value typed as <code>150</code> or <code>0.150</code> becomes <code>.150</code>.</li>
+    <li><b>Alt</b> (spaces and depths tables): an optional alternative label for that cut, number or letter, printed small at the base of the tick, just outside the arc: on the side toward the next depth for depths (as on HPC's C55 card), toward the next space for spaces. Checks warn if one runs into the next tick, a widen line, or past the end of the arc. The Card Maker keeps and prints them but edits them only here.</li>
+    <li><b>Widen lines</b>: enter the side-line distance from the cut centre in inches (blank = none); the preview draws the pair of lines beside every space tick. The review reason <span class="ui">widen lines - check</span> lists the cards whose notes mention widening or cut width: set each one's distance (or leave it blank), then remove the reason or Mark verified.</li>
+    <li><span class="btn">Mark verified</span> sets the status to verified and clears the review reasons. <span class="btn">Retire</span> keeps the card with status retired (its number is never reused): it no longer shows in the Card Maker / Print List finder or the Launcher counts, but print lists and designs that already name it still draw it. The editor always lists every card. <span class="btn">Duplicate</span> and <span class="btn">+ New card</span> take the next card # from <code>nextId</code>. <span class="btn">Undo changes</span> puts the card back as last saved.</li>
+  </ul>
+  <h3>Saving</h3>
+  <p><span class="btn">Save</span> (or Ctrl+S) writes every change to <code>Blitz_Card_Database.json</code> and its copy <code>Blitz_Card_Database.js</code> together, and sets each changed card's <code>updated</code> date. The button turns orange and counts the cards changed but not saved; the page warns before closing with unsaved changes.</p>
+  <ul>
+    <li><b>Chrome or Edge:</b> the first Save asks for the folder: pick <b>Card_Designer</b> and allow editing. The folder is remembered; later Saves write straight to it. When the editor is opened again the browser may ask once to allow editing (one click).  <span class="btn">Folder…</span> picks a different folder.</li>
+    <li><b>Other browsers</b> can't write into a folder: Save downloads the two files to copy into Card_Designer.</li>
+    <li>Each session's first save keeps a copy of the file it replaces in <code>Database_backups\</code> (date and time in the name). Delete old copies whenever you like.</li>
+    <li>If the file in the folder changed after the editor was opened (another editor window, or a build tool), Save stops and asks before replacing it.</li>
+    <li>Other open pages (Card Maker, Print List) pick up the changes when reloaded.</li>
+  </ul>
+  <h3>Extras</h3>
+  <p>Extras (<code>HPC_Card_Extras.js</code>: titles, notes, series lists, column headings, cut-label overrides, category, widen lines) replace the database's values when a card is drawn; they can be made in the Card Maker or here. The <b>Extras</b> panel under the notes shows the open card's extras:</p>
+  <ul>
+    <li>Every item can be edited in place: title, notes (one per line; empty = no notes), series list (one row per line, <code>series | key blank</code>), column headings, space / depth labels to rename (one per line, <code>card label = printed label</code>), category, widen lines (inches, or <code>off</code>).</li>
+    <li><span class="ui">Add an extras item…</span> adds one the card doesn't have yet, filled in from the card (the series list starts from its key blanks).</li>
+    <li><span class="btn">Remove</span> drops one item from the card's extras, so the database's value is used again. <span class="btn">Remove all extras for this card</span> drops the whole entry.</li>
+    <li><span class="btn">Use on card</span> (title, notes, category, widen lines) copies the extras value into the card's database field and removes it from the extras: the card prints the same, but the value now lives in the database.</li>
+    <li>The preview shows the result straight away. <span class="btn">Save</span> writes <code>HPC_Card_Extras.js</code> along with the database (only the changed cards' entries change; a copy of the old file goes into <code>Database_backups\</code> first). Card Maker extras kept only in this browser for that card are written to the file as shown.</li>
+    <li><span class="ui">with extras</span> above the preview turns the extras off to see the card as the database alone draws it.</li>
+  </ul>
+</section>
+
+<section id="print">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Print List</h2>
+  <p><code>HPC_Blitz_Card_Print.html</code> prints any number of cards two to a landscape letter sheet, drawn by exactly the same code as the Card Maker. It doesn't edit cards - change a card in the Card Maker.</p>
+  <h3>Adding cards</h3>
+  <ul>
+    <li><b>Finder:</b> type and press <kbd>Enter</kbd> (or click) to add the card - same search and Locks / Vehicles / All filter as the Card Maker.</li>
+    <li><span class="btn">Add Card Maker's current card</span> - the card open in the Card Maker (same browser), including unsaved edits.</li>
+    <li><span class="btn">Add design files…</span> - one or more <code>.hpccard.json</code> designs.</li>
+  </ul>
+  <h3>The list</h3>
+  <ul>
+    <li>Set <b>copies</b> (1-99) per card, move cards up/down (▲ ▼), remove (✕), or <span class="btn">Clear list</span>. The total shows as e.g. "5 cards on 3 sheets".</li>
+    <li>Each card's grey line says where its extras come from ("title, series from extras file") or, for a <b>fixed copy</b>, why it isn't linked ("fixed copy (cutter changed)").</li>
+    <li><b>Linked cards</b> are rebuilt from the current data and extras every time - fix a title in extras and the list shows it. A card whose printed values (cuts, cutter, jaw, stop, shifts…) were changed in the Card Maker is kept as a fixed copy, exactly as added; <b>↻</b> swaps it for the current data card.</li>
+    <li>The list is remembered in the browser. Cards with cuts off the arc are flagged in red.</li>
+  </ul>
+  <h3>Saving and opening lists</h3>
+  <ul>
+    <li><b>List name</b> (optional) is used for file names.</li>
+    <li><span class="btn">Save list</span> downloads a <code>.hpclist.json</code>; <span class="btn">Open list…</span> loads one (asks whether to replace the current list or add to it). Finder cards reopen with the latest data and extras.</li>
+  </ul>
+  <h3>Preview and output</h3>
+  <ul>
+    <li>Every sheet is previewed ("Sheet 1 of N"). Two cards are centred as a pair; a single card is centred on its sheet.</li>
+    <li><b>Options:</b> <span class="ui">Print large title</span> (shared with the Card Maker); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice), Inches (10" across, 6" down) or Millimetres (250 mm, 150 mm).</li>
+    <li><span class="btn blue">Print</span> prints all sheets landscape; <span class="btn">Download PDF</span> makes one PDF with every sheet; <span class="btn">Download SVG</span> saves one SVG per sheet.</li>
+    <li>The Card Maker's printer correction is applied, turned for landscape. Print at Actual size, landscape, margins None.</li>
+  </ul>
+</section>
+
+<section id="micro">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Micrometer Card</h2>
+  <p><code>HPC_Blitz_Micrometer_Card.html</code> prints HPC-style micrometer cards: fine graduated scales instead of cut ticks, for checking the machine and reading unknown keys. It uses the same tick formulas and scales as the Card Maker.</p>
+  <h3>Built-in cards (dropdown at the top)</h3>
+  <table>
+    <tr><th>Card</th><th>Units</th><th>Jaw</th><th>Stop</th></tr>
+    <tr><td>CMMI</td><td>Inch</td><td>A</td><td>Shoulder</td></tr>
+    <tr><td>CMMM</td><td>Metric</td><td>A</td><td>Shoulder</td></tr>
+    <tr><td>CMBI</td><td>Inch</td><td>B</td><td>Shoulder</td></tr>
+    <tr><td>CMBM</td><td>Metric</td><td>B</td><td>Shoulder (ranges converted from CMBI - no scan of a real CMBM yet)</td></tr>
+    <tr><td>CMRT / CMRM</td><td>Inch / Metric</td><td>A</td><td>Red tip stop</td></tr>
+    <tr><td>CMHT / CMHM</td><td>Inch / Metric</td><td>A</td><td>Horseshoe tip stop</td></tr>
+    <tr><td>Whole-arc scales</td><td>Inch</td><td>A / B</td><td>Shoulder, horseshoe, red - the scale runs the full length of each arc</td></tr>
+  </table>
+  <h3>Settings</h3>
+  <ul>
+    <li><b>Machine setup:</b> Scale (HPC, the default on opening; or Instacode), Vice (jaw), Key stop, Units.</li>
+    <li><b>Scales:</b> value per division and how often to number, for depths and spaces; the range to print (blank = to the end of the arc); optionally draw the regular card's arc lines and end dots.</li>
+    <li><b>Card text:</b> card ID and up to four title lines plus a note (blank lines fill in automatically from the setup).</li>
+    <li><b>Calibration (advanced):</b> the same constants as the Card Maker - change only if you changed them there.</li>
+    <li>The messages show each scale's range, tick count and degrees per division, and warn if divisions or numbers would crowd.</li>
+  </ul>
+  <h3>Printing</h3>
+  <p>Portrait, centred on the page (with the ruler, card and rulers centred together). Uses the shared printer correction (also editable here). Print, PDF and SVG work as in the Card Maker.</p>
+  <div class="tip">Jaw B micrometer cards print their depth arc in the Jaw A position, like the Card Maker's Jaw B cards: each tick is moved along its own pointer line, so every reading is exactly as measured from HPC's CMBI.</div>
+</section>
+
+<section id="blank">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Blank Card</h2>
+  <p><code>HPC_Blitz_Blank_Card.html</code> prints a card with no tick marks. Put it in the machine with an unknown key, mark the depths and spaces by hand along the two arcs, then fill in the table.</p>
+  <ul>
+    <li><b>Cut numbering:</b> Bow to tip (standard) or Tip to bow - sets the 1-6 numbers on the key sketch and the "CUTS READ …" caption.</li>
+    <li>The card has a fill-in table (DEPTHS 0-9, SPACES 1-7, two CUTS columns 1-7 under SECTION), write-in lines for cutter, jaw, stop, keyway and key blank, a key sketch, a CARD # strip and a LOCATION box.</li>
+    <li>The arcs sit exactly where the Card Maker's HPC-scale cards put them for Jaw A, so a hand-marked card lines up the same way.</li>
+    <li>Portrait, centred; same printer correction, ruler, Print / PDF / SVG as the other pages.</li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>Cause and fix</th></tr>
+    <tr><td>Red message: "HPC_Card_Extras.js … can't be read"</td><td>A typo in the extras file (usually a stray or missing comma after a hand edit). Open it in Notepad, fix the line you last changed, save, reload. Until then no extras apply and Save to extras is blocked.</td></tr>
+    <tr><td>My saved title / series doesn't show</td><td>(1) Check for the red "can't be read" message above. (2) An orange message about browser-kept extras: click <span class="btn">Forget browser extras</span>. (3) In the Print List, a "fixed copy" won't follow extras: click ↻.</td></tr>
+    <tr><td>Save to extras downloads a file instead of saving</td><td>The browser can't write files (Firefox, Safari). Replace <code>HPC_Card_Extras.js</code> in the folder with the downloaded one (watch for names like <code>HPC_Card_Extras(1).js</code>), or use <span class="btn">Copy extras line</span>. Edge and Chrome save directly.</td></tr>
+    <tr><td>The finder finds nothing</td><td>Check the Locks / Vehicles / All filter (the list header says if the other group has matches). If it says "Blitz_Card_Database.js not found", the database file is missing from the folder.</td></tr>
+    <tr><td>Printed card is the wrong size</td><td>Print at Actual size / 100% with no margins, then set the <a href="#cm-printer">printer scale correction</a>.</td></tr>
+    <tr><td>Top line of a large-title card missing</td><td>Printer margins: set margins to None. Portrait pages are centred, so the card is well inside the page.</td></tr>
+    <tr><td>A tick is red / off the arc</td><td>The value is outside the machine's range for that jaw/stop, or mistyped (check units: <code>829</code> = .829").</td></tr>
+    <tr><td>An old print list or design opens with different card numbers</td><td>Normal: cards are now keyed by card # and old keys are translated (<code>Blitz_Card_KeyMap.js</code>). Cards merged from several sources may now be one card.</td></tr>
+    <tr><td>Settings (printer correction, list…) are gone</td><td>They're kept per browser. A different browser, a cleared browser history or another computer starts fresh.</td></tr>
+  </table>
+</section>
+
+<section id="versions">
+  <h2>Versions</h2>
+  <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
+  <p class="muted">This guide describes card version 1.53, Database Editor 1.9, Print List 1.10, Micrometer Card 1.12 and Blank Card 1.2 (December 2026).</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
