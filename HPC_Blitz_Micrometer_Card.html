@@ -105,7 +105,7 @@
       <div class="row3"><div><label>Depth arc B: x</label><input type="number" step="0.01" id="cBx"></div><div><label>Depth arc B: y</label><input type="number" step="0.01" id="cBy"></div><div></div></div>
       <div class="row3"><div><label>Spaces arc: x</label><input type="number" step="0.01" id="cSx"></div><div><label>Spaces arc: y</label><input type="number" step="0.01" id="cSy"></div><div></div></div>
       <div class="row"><div><label>Extra depth trim (°)</label><input type="number" step="0.01" id="cDT"></div><div><label>Extra space trim (°)</label><input type="number" step="0.01" id="cST2"></div></div>
-      <button id="btnCalReset" style="margin-top:8px">Reset to measured values</button>
+      <button id="btnCalReset" style="margin-top:8px">Reset to standard values</button>
     </details>
   </section>
 </div>
@@ -316,11 +316,11 @@ const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.13";
 //   1.5  2026-11-23  Tick lengths are now a fixed standard copied from HPC's CMMI (the "Raise every" settings are gone).
 //                    Depths now match HPC too: 6.4 pt every division, 8.15 pt half-way, numbered ticks up to their dot.
 //                    Tick positions unchanged.
-//   1.6  2026-11-24  HPC scale: tip-stop zeros now measured from true-scale scans of HPC's 2012 CMHT (horseshoe -107.19)
-//                    and CMRT (red -59.88) instead of estimated (-107.22 / -59.87). Estimate warnings removed.
+//   1.6  2026-11-24  HPC scale: tip-stop zeros updated (horseshoe -107.19, red -59.88; were -107.22 / -59.87).
+//                    Estimate warnings removed.
 //   1.7  2026-12-03  Added CMBM (metric, B jaw, left hand insertion): CMBI's jaw B depth geometry with CMMM's metric
 //                    divisions. Ranges are CMBI's converted to mm and rounded down to the half-millimetre, as CMMM's are
-//                    from CMMI's (no CMBM scan yet).
+//                    from CMMI's.
 //   1.8  2026-12-03  The page always opens on the HPC scale (as the Card Maker has since its v1.9); a saved choice of scale
 //                    is no longer restored. Switching to the Instacode scale still works for the current visit.
 //   1.9  2026-12-07  The card is centred top to bottom on the page (with the scale-check rulers under it, card and rulers
@@ -350,10 +350,6 @@ const G = {
 };
 // Same scale as HPC_Card_Render.js (the Card Maker) - keep the numbers in step if either is changed.
 // ================= SCALE =================
-// The HPC scale: measured from true-scale scans of HPC's blue 2012 micrometer cards (ScanMicrometer1.pdf):
-//   CMMI for Vice A depths and all spaces, CMBI for Vice B depths. Tip-stop zeros from the 2012 CMHT (horseshoe, ST) and
-//   CMRT (red, SR) scans (Reference_Cards/CMHT_CMRT.pdf), fitted with the CMMI spaces rate held fixed.
-// (Until v1.13 a second "Instacode scale" could be chosen; it was removed so there is one scale only.)
 // Rates are degrees per mm; zeros are degrees clockwise from 12 o'clock. dAx/dAy, dBx/dBy (depth arc, Vice A / Vice B)
 // and sx/sy (spaces arc) move that arc's centre away from the card template's position, in points (+x right, +y down).
 const SCALES={
@@ -380,7 +376,7 @@ function arcs(){
 // Ticks may run this far (degrees) past the drawn arc ends, so a scale can include its 0 (tip-stop zero sits right at the arc end).
 const END_SLACK = 0.5;
 // TICK STANDARD (fixed - deliberately not a setting). Lengths in points, measured outward from the arc; every tick
-// starts on the arc. Copied from HPC's 2012 CMMI scan.
+// starts on the arc.
 //  minor  = every division                          spaces 4.05 pt (.005")   depths 6.4 pt (.002")
 //  raised = every `raiseEvery` divisions             spaces 9.3 pt  (.010")   depths none
 //  half   = halfway between numbered ticks           spaces 11.2 pt (.050")   depths 11.2 pt (.010"; 8.15 pt before v1.11 -
@@ -397,7 +393,7 @@ const SCALE_DEFAULTS = {in:{dInc:0.002,dLab:0.02,sInc:0.005,sLab:0.1}, mm:{dInc:
 // Range values (dMin/dMax/sMin/sMax) are in the card's units; leave them "" to run the scale to the end of the arc.
 // The first entry is loaded when the page opens.
 // stop: "shoulder", "tip" (black / horseshoe tip stop) or "red" (red tip stop).
-// The HPC cards' scale ranges and divisions come from photos of the real cards; tick positions come from the formulas.
+// Each card's scale ranges and divisions are set here; tick positions come from the formulas.
 const PRESETS = [
   { name:"CMMI: Inch, A jaw, left hand insertion",
     cardId:"CMMI", vice:"A", stop:"shoulder", unit:"in",
@@ -417,7 +413,7 @@ const PRESETS = [
     dMin:".100", dMax:".340", sMin:".000", sMax:"1.200",
     t1:"MICROMETER CARD #CMBI", t2:"INCH for \"B\" JAW", t3:"LEFT HAND INSERTION",
     note:"For use on HPC Blitz and Switch Blitz machines" },
-  // CMBM: no scan of the real card yet. Depth ticks use the same jaw B geometry as CMBI (measured from HPC's 2012 CMBI);
+  // CMBM: depth ticks use the same jaw B geometry as CMBI;
   // divisions copied from CMMM; ranges are CMBI's (.100-.340", 0-1.200") in mm, rounded down to the half-millimetre
   // the way CMMM's are from CMMI's (.140-.380" -> 3.5-9.5 mm).
   { name:"CMBM: Metric, B jaw, left hand insertion",
@@ -479,7 +475,7 @@ function spaceAngle(mm){const c=cal();
   if(S.stop==="red") return (+c.SR)+(+c.Ss)*mm+(+c.ST2);
   return (+c.SS)-(+c.Ss)*mm+(+c.ST2);}
 // Vice B depth ticks on the Vice A arc (same as HPC_Card_Render.js drawnDepthAngle, Card Maker v1.34+). depthAngle gives a
-// Vice B tick's angle about the Vice B arc centre measured from HPC's CMBI (dBx/dBy), whose arc sits a little higher. The
+// Vice B tick's angle about the Vice B arc centre (dBx/dBy), whose arc sits a little higher. The
 // pointer turns about one pivot, the Vice A arc centre, so the tick is moved along the ray from that pivot onto the A arc:
 // the angle returned is about the A centre and the reading is unchanged.
 function drawnDepthAngle(ang){
@@ -658,7 +654,7 @@ function buildSVG(mode="screen"){
 const $=id=>document.getElementById(id);
 const FIELDS=["vice","stop","unit","dInc","dLab","sInc","sLab","dMin","dMax","sMin","sMax","cardId","t1","t2","t3","t4","note"];
 const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
-const CAL_SOURCE="Measured from true-scale scans of HPC's 2012 CMMI (Vice A, spaces) and CMBI (Vice B) micrometer cards; tip-stop zeros from CMHT (horseshoe) and CMRT (red).";
+const CAL_SOURCE="";
 function loadUI(){
   FIELDS.forEach(k=>$(k).value=S[k]); Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
   $("calSource").textContent=CAL_SOURCE;
@@ -677,7 +673,7 @@ function render(){
     const labGap=rad(Math.abs(sc.deg*sc.lab))*(arc.r+24);
     if(labGap<20) msgs.push(["warn",`${name}: numbers are close enough to overlap; number less often.`]);
   });
-  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate until a true-scale HPC tip-stop card is measured.`]);
+  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate.`]);
   if(P.sx!==100||P.sy!==100) msgs.push(["warn",`Printer correction on: prints scaled ${P.sx.toFixed(2)}% across, ${P.sy.toFixed(2)}% down.`]);
   $("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
   try{localStorage.setItem("hpcMicroCard",JSON.stringify(S));}catch(e){}

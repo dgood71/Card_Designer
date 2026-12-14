@@ -194,7 +194,7 @@
       <div class="row3"><div><label>Depth arc B: x</label><input type="number" step="0.01" id="cBx"></div><div><label>Depth arc B: y</label><input type="number" step="0.01" id="cBy"></div><div></div></div>
       <div class="row3"><div><label>Spaces arc: x</label><input type="number" step="0.01" id="cSx"></div><div><label>Spaces arc: y</label><input type="number" step="0.01" id="cSy"></div><div></div></div>
       <div class="row"><div><label>Extra depth trim (°)</label><input type="number" step="0.01" id="cDT"></div><div><label>Extra space trim (°)</label><input type="number" step="0.01" id="cST2"></div></div>
-      <button id="btnCalReset" style="margin-top:8px">Reset to measured values</button>
+      <button id="btnCalReset" style="margin-top:8px">Reset to standard values</button>
     </details>
   </section>
 </div>
@@ -252,7 +252,7 @@ document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style
 const $=id=>document.getElementById(id);
 const FIELDS=["idText","cardNo","cardId","dsd","cat","cutter","vice","stop","imgMode","align","colA","colB","series","spaceUnit","depthUnit","tickVice","depthShift","spaceShift","note"];
 const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
-const CAL_SOURCE="Measured from true-scale scans of HPC's 2012 CMMI (Jaw A, spaces) and CMBI (Jaw B) micrometer cards; tip-stop zeros from CMHT (horseshoe) and CMRT (red).";
+const CAL_SOURCE="";
 function loadUI(){
   if(typeof browseUI==="function") browseUI();
   FIELDS.forEach(k=>$(k).value=S[k]);
@@ -300,7 +300,7 @@ function render(){
   [["depthShift","Depth"],["spaceShift","Space"]].forEach(([k,n])=>{ const v=parseFloat(S[k]); if(S[k]&&!isFinite(v)) msgs.push(["err",`${n} tick shift is not a number.`]); else if(v) msgs.push(["warn",`Card-specific: ${n.toLowerCase()} ticks shifted ${v>0?"+":""}${v}".`]); });
   if(String(S.note||"").split(/\r?\n/).filter(s=>s.trim()).length>3) msgs.push(["warn","Only the first 3 note lines are printed."]);
   if(S.series.split(/\r?\n/).length>12) msgs.push(["warn","Only the first 12 series lines fit on the card."]);
-  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate until a true-scale HPC tip-stop card is measured.`]);
+  if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate.`]);
   extrasMsgs(msgs);
   $("btnExtras").disabled=$("btnExtrasCopy").disabled=!(S.extrasKey&&S.base);
   // (No "all clear" message: the messages area only shows information, warnings and problems.)

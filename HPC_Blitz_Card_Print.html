@@ -169,7 +169,7 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.10";
 //                    copy can be switched to the current data and extras (↻). Browser-only extras are named and can be
 //                    forgotten here too.
 //   1.5  2026-12-04  The Forget browser extras button now sits in the warning message itself.
-//   1.6  2026-12-07  The scanned HPC cards are found as DSD records (cards v1.37); old "card:" keys in lists still work.
+//   1.6  2026-12-07  The standard HPC cards are found as DSD records (cards v1.37); old "card:" keys in lists still work.
 //   1.10 2026-12-09  Cards come from the card database (Blitz_Card_Database.js); list entries show the card #. Lists saved
 //                    before keep working: their old card keys are translated (Blitz_Card_KeyMap.js).
 //   1.9  2026-12-09  Loads the Framon cards (HPC_Framon_Data.js) too; they show as "DSD 30001 (Framon FR0001)".
@@ -228,7 +228,7 @@ function sheetSVG(cards,mode){
 // current card, design files) are kept exactly as added. The list (and its name) is kept in this browser across reloads.
 let list=[], listName="", ruler="none";
 const copiesOf=v=>Math.max(1,Math.min(99,Math.round(+v)||1));
-// A card copied from one of the old built-in scanned cards (its key is a legacy "card:" key) is taken from its DSD record
+// A card copied from one of the old built-in standard cards (its key is a legacy "card:" key) is taken from its DSD record
 // instead: those cards are no longer kept separately (cards v1.37).
 const legacyKey=st=>st&&LEGACY_KEYS[st.extrasKey]||"";
 const entryOf=e=>{ const k=e.key?cardKey(String(e.key)):legacyKey(e.state); return {state:fixState(e.state),copies:copiesOf(e.copies),...(k?{key:k}:{})}; };
@@ -384,7 +384,7 @@ $("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value="";
   catch(err){ return alert("Could not read that print list: "+err.message); }
   const notes=[], cards=[];
   doc.cards.forEach((c,i)=>{ try{
-    if(c.key) c.key=cardKey(String(c.key));   // scanned-card keys from before cards v1.37
+    if(c.key) c.key=cardKey(String(c.key));   // built-in card keys from before cards v1.37
     let state=c.key?keyState(c.key):null;
     if(c.key&&!state) notes.push(`${c.title||c.key}: no longer in the card data, so the saved copy is used.`);
     const lk=!c.key&&legacyKey(c.state);

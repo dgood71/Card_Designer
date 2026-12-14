@@ -177,25 +177,25 @@ const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.54";
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
 const EXTRAS_EDITING=true;
 // Change log:
-//   1.0  2026-11-20  First versioned release. Card template and tick formulas ("Instacode scale") measured from 9 Instacode card PDFs;
+//   1.0  2026-11-20  First versioned release. Card template and tick formulas ("Instacode scale");
 //                    shoulder, black (horseshoe) and red tip stops; Vice A/B; optional wide-cut lines;
 //                    "Key Blank" column; printer scale correction; PDF download.
-//   1.1  2026-11-20  Added the "HPC scale" (from true-scale scans of HPC's 2012 CMMI and CMBI) beside the Instacode scale:
+//   1.1  2026-11-20  Added the "HPC scale" beside the Instacode scale:
 //                    own rates, zeros and arc-centre positions, separate Vice B depth geometry. The scale in use is printed
 //                    on the card's bottom-right corner. Instacode-scale output is unchanged from 1.0.
 //   1.2  2026-11-20  Fix: the Spaces/Depths Units dropdowns now convert the entered values (mm <-> inches) instead of
 //                    re-reading the same numbers in the new unit, which moved every tick. Ticks no longer move on a units change.
-//   1.3  2026-11-24  HPC scale: tip-stop zeros now measured from true-scale scans of HPC's 2012 CMHT (horseshoe -107.19)
-//                    and CMRT (red -59.88) instead of estimated (-107.22 / -59.87). Estimate warnings removed.
+//   1.3  2026-11-24  HPC scale: tip-stop zeros updated (horseshoe -107.19, red -59.88; were -107.22 / -59.87).
+//                    Estimate warnings removed.
 //   1.4  2026-11-24  Reference-card list replaced with 12 HPC standard cards (C3, C26, C30, C31, C31X, C34, C35, C37, C45,
-//                    C55, CX7, CX32), checked against true-scale scans; values entered in inches as printed. C31 has its
+//                    C55, CX7, CX32); values entered in inches as printed. C31 has its
 //                    .020" widen lines (0.085" side-line distance). Tick formulas unchanged.
 //   1.5  2026-11-24  Card-specific adjustments (saved with designs, settable in presets): depth ticks placed for another
 //                    jaw, depth/space tick shifts, and a setup note printed under the table. C3 preset now Jaw B with
 //                    Jaw A depth positions and a setup note, matching HPC's C3 card.
 //   1.6  2026-11-24  C31X preset: widen lines on every space (0.085" side-line distance, as on HPC's C31X), including
 //                    cut 1, which is widened by hand with a file because it sits so close to the shoulder.
-//   1.7  2026-11-24  Card finder replaces the reference-card dropdown: full-text search of the 12 scanned cards plus
+//   1.7  2026-11-24  Card finder replaces the reference-card dropdown: full-text search of the 12 standard cards plus
 //                    HPC's DSD listing (HPC_Card_Data.js, 773 non-vehicle records; optional). A DSD card prints its title,
 //                    DSD #, Blitz card, gauge ref and punch card in the note area. Tick formulas unchanged.
 //   1.8  2026-11-24  Gauge refs 6 and 7 confirmed as the same stops as 8 (red) and 9 (horseshoe); their warning removed.
@@ -224,7 +224,7 @@ const EXTRAS_EDITING=true;
 //                    the jaw/stop panel, on its own line above "JAW A/B" and in the same font, so the title row holds only
 //                    the title. New "Card number" field; older designs have the number split out of their title on load.
 //   1.21 2026-11-26  "DSD# nnn" printed before the scale name in the bottom-right corner when the card has a DSD number
-//                    (new "DSD #" field, filled in for the scanned cards and DSD records).
+//                    (new "DSD #" field, filled in for the standard cards and DSD records).
 //   1.22 2026-12-03  The card notes box (lines printed above the depths arc) moved out of "Card-specific adjustments" into
 //                    the main form under the series list, so a loaded card's notes can be seen and edited before printing.
 //   1.23 2026-12-03  Save to extras also keeps the card notes ("note": [line, ...] in HPC_Card_Extras.js; [] = no notes).
@@ -262,7 +262,7 @@ const EXTRAS_EDITING=true;
 //   1.36 2026-12-07  Portrait sheets: the card is centred top to bottom on the page (with the scale-check rulers under it,
 //                    card and rulers are centred together); the 9" vertical ruler is centred on the page on its own.
 //                    Only the card's place on the sheet changes; the card itself does not.
-//   1.37 2026-12-07  The 12 scanned HPC cards are no longer a separate built-in set: they are found and drawn from their
+//   1.37 2026-12-07  The 12 standard HPC cards are no longer a separate built-in set: they are found and drawn from their
 //                    DSD records (HPC_Card_Data.js) as listed there; their series lists moved to HPC_Card_Extras.js. Old
 //                    "card:C45"-style keys in designs, print lists and extras are read as the matching "dsd:" key.
 //   1.38 2026-12-07  Widen (wide-cut) lines can be saved to extras: "wide":"0.085" = on, with that side-line distance
@@ -280,7 +280,7 @@ const EXTRAS_EDITING=true;
 //                    numbered 10000+ (C####) / 20000+ (A####), card panel "GC #: C0045" when there is no HPC #, notes line
 //                    "GeneriCard C0045 · Ilco # · blank · CTC/INC". HPC cards a GeneriCard matches exactly are also found by
 //                    its GC / Ilco number. No change to existing cards.
-//   1.44 2026-12-09  Framon cards: HPC_Framon_Data.js (from the Framon chart scan) is loaded too - 204 cards numbered 30000+,
+//   1.44 2026-12-09  Framon cards: HPC_Framon_Data.js (from the Framon chart) is loaded too - 204 cards numbered 30000+,
 //                    panel "Framon FR0001", notes with the Framon id / page / blank and a reminder that jaw, stop and cutter
 //                    are assumed. Cards that a Framon entry matches are found by its Framon id. No change to existing cards.
 //   1.45 2026-12-09  Card database: every card now comes from Blitz_Card_Database.js (one record per card, merged from all
@@ -324,7 +324,7 @@ function versionSVG(){
   const right=[String(S.cardId||"").trim()?"Card #"+String(S.cardId).trim():"",dsd1?"DSD# "+dsd1+more:""].filter(Boolean).join(" · ");   // (no scale name since v1.54)
   return `<g font-family="Arial, Helvetica, sans-serif" fill="#000">`+piece(versionText(),c.x0+inset,lx)+piece(right,rx,c.x1-inset)+`</g>`;
 }
-// The 12 HPC standard cards scanned in Reference_Cards/ were built-in cards until v1.37. They are DSD records, so they
+// The 12 HPC standard cards were built-in cards until v1.37. They are DSD records, so they
 // are now found and drawn from HPC_Card_Data.js like every other card; their series lists moved to HPC_Card_Extras.js.
 // Their old keys ("card:C45") still work in saved designs, print lists and extras: they are read as the DSD record's key.
 // Card keys are "id:N" (the card database's permanent card number). Keys saved before the database ("dsd:40", "dsd:10045",
@@ -333,11 +333,11 @@ const KEYMAP=window.BLITZ_CARD_KEYMAP||{};
 const cardKey=k=>{ k=String(k||""); return KEYMAP[k]!=null?"id:"+KEYMAP[k]:k; };
 
 
-// ---------- Template geometry (PDF points, 1/72 in, page origin top-left; measured from the reference PDFs) ----------
+// ---------- Template geometry (PDF points, 1/72 in, page origin top-left) ----------
 const G = {
   card:{x0:42.48,y0:41.955,x1:341.4,y1:426.6},
   outline:"M42.48 41.955H341.4V414.6A12 12 0 0 1 329.4 426.6H240.81L204.81 361.125C201.6 357.307 196.867 355.103 191.872 355.103C186.915 355.103 182.205 357.277 178.995 361.057L143.062 426.6H54.48A12 12 0 0 1 42.48 414.6Z",
-  cornerR:12,   // bottom corners rounded like HPC's cards (radius 12 pt, about 1/6"; measured from a photo of the C55)
+  cornerR:12,   // bottom corners rounded like HPC's cards (radius 12 pt, about 1/6")
   notch:{l:[143.062,426.6,178.995,361.057], r:[240.81,426.6,204.81,361.125]},   // notch edges: [bottom x, bottom y, top x, top y]
   depthArc:{cx:191.864,cy:414.394,r:183.66, a0:-43.89, a1:41.62, p0:[64.545,282.037], p1:[313.86,277.11]},
   spaceArc:{cx:191.872,cy:372.468,r:99.12, a0:-105.95, a1:105.35, p0:[96.562,399.705], p1:[287.46,398.7]},
@@ -350,13 +350,9 @@ const G = {
   arcName:{size:7, dy:10}   // "DEPTHS" / "SPACES": font size and baseline distance below the top of each arc
 };
 // ================= SCALE =================
-// The HPC scale: measured from true-scale scans of HPC's blue 2012 micrometer cards (ScanMicrometer1.pdf):
-//   CMMI for Jaw A depths and all spaces, CMBI for Jaw B depths. Tip-stop zeros from the 2012 CMHT (horseshoe, ST) and
-//   CMRT (red, SR) scans (Reference_Cards/CMHT_CMRT.pdf), fitted with the CMMI spaces rate held fixed; those cards' depth
-//   scales matched the CMMI, confirming the stop changes spacing only.
-// (Until v1.54 a second "Instacode scale" could be chosen; it was removed so there is one scale only.)
 // Rates are degrees per mm; zeros are degrees clockwise from 12 o'clock. dAx/dAy, dBx/dBy (depth arc, Jaw A / Jaw B)
 // and sx/sy (spaces arc) move that arc's centre away from the card template's position, in points (+x right, +y down).
+// ST / SR are the black (horseshoe) and red tip-stop zeros.
 const SCALES={
   hpc:{label:"HPC scale", tipEstimated:false,
     cal:{Ds:11.5516,DsB:11.6983,DA:68.947,DB:58.241,Ss:6.7723,SS:101.939,ST:-107.19,SR:-59.88,dAx:0.24,dAy:-0.86,dBx:-0.77,dBy:-4.32,sx:0.15,sy:-2.69,DT:0,ST2:0}},
@@ -365,7 +361,7 @@ const CAL_DEFAULT=SCALES.hpc.cal;
 function freshCals(){ const o={}; for(const k in SCALES) o[k]={...SCALES[k].cal}; return o; }
 // Earlier built-in values that have since been replaced. A remembered or saved calibration still holding one of these
 // was never edited by hand, so it is brought up to the current value; numbers changed by hand are left alone.
-const OLD_DEFAULTS={hpc:{ST:[-107.22],SR:[-59.87]}};   // HPC tip-stop estimates used before CMHT/CMRT were measured
+const OLD_DEFAULTS={hpc:{ST:[-107.22],SR:[-59.87]}};   // earlier HPC tip-stop values
 function upgradeCals(cals){ for(const sc in OLD_DEFAULTS) for(const k in OLD_DEFAULTS[sc]){ const c=cals[sc];
   if(c && OLD_DEFAULTS[sc][k].some(v=>Math.abs(+c[k]-v)<1e-9)) c[k]=SCALES[sc].cal[k]; } return cals; }
 function cal(){ return S.cals.hpc; }
@@ -427,8 +423,8 @@ function parseVal(str,unit){
   return unit==="in" ? v*25.4 : v;   // -> mm
 }
 function depthAngle(mm){const c=cal(), b=depthVice()==="B"; return (b?+c.DB:+c.DA) - (b?+c.DsB:+c.Ds)*mm + (+c.DT);}
-// Jaw B depth ticks on the Jaw A arc. depthAngle gives a Jaw B tick's angle about the Jaw B arc centre measured from HPC's
-// CMBI (dBx/dBy), whose arc sits a little higher than Jaw A's. The machine's pointer turns about one pivot, the Jaw A arc
+// Jaw B depth ticks on the Jaw A arc. depthAngle gives a Jaw B tick's angle about the Jaw B arc centre
+// (dBx/dBy), whose arc sits a little higher than Jaw A's. The machine's pointer turns about one pivot, the Jaw A arc
 // centre, so a tick reads correctly wherever it sits on the pointer line through that pivot. Each B tick is moved along
 // its pointer line, from the B arc onto the A arc: the angle returned is the one about the A centre. Every reading stays
 // exactly as it was; only the arc's place on the card changes.

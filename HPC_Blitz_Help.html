@@ -98,7 +98,7 @@
 
 <section id="overview">
   <h2>What this is</h2>
-  <p>HPC Blitz Card Creator is a set of web pages that run straight from a folder on your computer - no installation, no internet connection, no server. Open a page in your browser, pick or build a card, and print it. The cards are drawn to the measured geometry of the HPC Blitz 1200 so the tick marks line up with the machine's tracer and pointer.</p>
+  <p>HPC Blitz Card Creator is a set of web pages that run straight from a folder on your computer - no installation, no internet connection, no server. Open a page in your browser, pick or build a card, and print it. The cards are drawn to the geometry of the HPC Blitz 1200 so the tick marks line up with the machine's tracer and pointer.</p>
   <table>
     <tr><th>Page</th><th>What it's for</th></tr>
     <tr><td><a href="#launcher">Launcher</a></td><td>Start page: a short description of each tool with buttons to open them, plus a check that the data files are present. Bookmark this one.</td></tr>
@@ -326,10 +326,10 @@
   <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>. (The old <span class="ui">Copy as custom card</span> / <code>dsd_custom.json</code> route is retired; your own cards from it are in the database, source 8.)</p>
 
   <h3 id="cm-calib">Scale &amp; calibration</h3>
-  <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces. The constants were measured from true-scale scans of HPC's 2012 micrometer cards: CMMI (Jaw A depths, all spaces), CMBI (Jaw B depths), CMHT and CMRT (tip-stop zeros).</p>
+  <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces.</p>
   <ul>
-    <li><b>Jaw B:</b> HPC's Jaw B scale was measured on an arc that sits slightly higher on the card than Jaw A's. The Card Maker draws Jaw B cards on the Jaw A arc (which matches the machine's windows best): each Jaw B tick is moved along its own pointer line onto the A arc, so every reading is exactly as measured. Tick lengths match Jaw A.</li>
-    <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets. Leave them alone unless you are deliberately re-calibrating against measured cards; <span class="btn">Reset to measured values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
+    <li><b>Jaw B:</b> The Jaw B scale belongs on an arc that sits slightly higher on the card than Jaw A's. The Card Maker draws Jaw B cards on the Jaw A arc (which matches the machine's windows best): each Jaw B tick is moved along its own pointer line onto the A arc, so every reading is unchanged. Tick lengths match Jaw A.</li>
+    <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets. Leave them alone unless you are deliberately re-calibrating; <span class="btn">Reset to standard values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
   </ul>
 
   <h3 id="cm-howto">How-to recipes</h3>
@@ -450,7 +450,7 @@
     <tr><td>CMMI</td><td>Inch</td><td>A</td><td>Shoulder</td></tr>
     <tr><td>CMMM</td><td>Metric</td><td>A</td><td>Shoulder</td></tr>
     <tr><td>CMBI</td><td>Inch</td><td>B</td><td>Shoulder</td></tr>
-    <tr><td>CMBM</td><td>Metric</td><td>B</td><td>Shoulder (ranges converted from CMBI - no scan of a real CMBM yet)</td></tr>
+    <tr><td>CMBM</td><td>Metric</td><td>B</td><td>Shoulder (ranges converted from CMBI)</td></tr>
     <tr><td>CMRT / CMRM</td><td>Inch / Metric</td><td>A</td><td>Red tip stop</td></tr>
     <tr><td>CMHT / CMHM</td><td>Inch / Metric</td><td>A</td><td>Horseshoe tip stop</td></tr>
     <tr><td>Whole-arc scales</td><td>Inch</td><td>A / B</td><td>Shoulder, horseshoe, red - the scale runs the full length of each arc</td></tr>
@@ -465,7 +465,7 @@
   </ul>
   <h3>Printing</h3>
   <p>Portrait, centred on the page (with the ruler, card and rulers centred together). Uses the shared printer correction (also editable here). Print, PDF and SVG work as in the Card Maker.</p>
-  <div class="tip">Jaw B micrometer cards print their depth arc in the Jaw A position, like the Card Maker's Jaw B cards: each tick is moved along its own pointer line, so every reading is exactly as measured from HPC's CMBI.</div>
+  <div class="tip">Jaw B micrometer cards print their depth arc in the Jaw A position, like the Card Maker's Jaw B cards: each tick is moved along its own pointer line, so every reading is unchanged.</div>
 </section>
 
 <section id="blank">
