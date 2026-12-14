@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.54";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.55";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -310,6 +310,9 @@ const EXTRAS_EDITING=true;
 //                    by its own size and angle so the gap is the same all round the arc; easier to read in the machine.
 //   1.54 2026-12-14  One scale only: the Instacode scale is gone, every card uses the HPC scale, and "HPC scale" is no longer
 //                    printed in the bottom-right corner (it shows the card # and DSD # only). Tick positions unchanged.
+//   1.55 2026-12-14  Values can be edited in millimetres (Card Maker and Database Editor, one remembered choice). The printed
+//                    card doesn't depend on that choice: cut-to-cut and depth increment are worked out the same way for
+//                    both (mm first only when the step is a clean metric figure). Inch cards print exactly as before.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -420,7 +423,9 @@ function parseVal(str,unit){
   str=String(str??"").trim(); if(!str) return null;
   let v=Number(str); if(!isFinite(v)) return NaN;
   if(!str.includes(".")){ if(unit==="in" && Math.abs(v)>=10) v/=1000; else if(unit==="mm" && Math.abs(v)>=100) v/=100; }
-  return unit==="in" ? v*25.4 : v;   // -> mm
+  // mm values are put on a ten-millionth-of-an-inch grid (v1.55), so a cut typed in mm draws and prints exactly like the
+  // same cut typed in inches (no float drift); the change is under 0.000003 mm
+  return unit==="in" ? v*25.4 : Math.round(v/25.4*1e7)/1e7*25.4;   // -> mm
 }
 function depthAngle(mm){const c=cal(), b=depthVice()==="B"; return (b?+c.DB:+c.DA) - (b?+c.DsB:+c.Ds)*mm + (+c.DT);}
 // Jaw B depth ticks on the Jaw A arc. depthAngle gives a Jaw B tick's angle about the Jaw B arc centre
@@ -541,7 +546,9 @@ function tableSVG(sp,dp){
   // Values with their decimal points: inches to 3 places without the leading zero (.335, 1.011), mm to 2 places (8.51).
   // Inch and mm cells are 17 pt wide and the numbers are right-aligned 1.4 pt in from the right grid line, so each number
   // may use 14.6 pt (1 pt clear of the left line). All numbers in both tables share one size, shrunk only if needed.
-  const inTxt=v=>v.toFixed(3).replace(/^0\./,"."), mmTxt=v=>v.toFixed(2), has=c=>c.mm!=null&&!isNaN(c.mm);
+  const inTxt=v=>v.toFixed(3).replace(/^0\./,"."), has=c=>c.mm!=null&&!isNaN(c.mm);
+  // mm column from the inch value rounded to a millionth (v1.55), so a value typed in mm or in inches prints the same digits
+  const mmTxt=v=>(Math.round(v/25.4*1e6)/1e6*25.4).toFixed(2);
   const vals=[...sp,...dp].slice(0).filter(has).flatMap(c=>[inTxt(c.inch),mmTxt(c.mm)]);
   const ns=Math.min(5.89,14.6/Math.max(1e-9,...vals.map(s=>textW(s,1,0))));
   const put=(list,xs)=>list.slice(0,12).forEach((c,i)=>{
@@ -556,7 +563,8 @@ function tableSVG(sp,dp){
   // Middle cell, under the jaw/stop panel: cutter, a rule, then cut-to-cut and depth increment, each a bold label
   // with its value on the line below, centred.
   const cut="Cutter: "+S.cutter; o.push(txt(191.94,132,cut,Math.min(9.5,86/(textW(cut,1,1)||1)),{bold:1,anchor:"middle"}));
-  const inc=[["CUT TO CUT",stepText(cutStep(sp,S.spaceUnit),S.spaceUnit)],["DEPTH INCREMENT",stepText(cutStep(dp,S.depthUnit),S.depthUnit)]];
+  // Printed the same whatever unit the values were typed in (v1.55): mm comes first only for a clean metric step.
+  const inc=[["CUT TO CUT",stepText(cutStep(sp,"in"),"in")],["DEPTH INCREMENT",stepText(cutStep(dp,"in"),"in")]];
   const vs=Math.min(7.5,...inc.map(([,v])=>88/(textW(v,1,1)||1)));   // values bold, one size for both, as large as fits
   inc.forEach(([l,v],i)=>{ const y=145.5+i*17; o.push(txt(191.94,y,l,5.6,{bold:1,anchor:"middle"}),txt(191.94,y+8.2,v,vs,{bold:1,anchor:"middle"})); });
   o.push(`</g><g stroke="#000" stroke-width="${G.stroke}">`+line(144.48,137,239.4,137)+`</g>`);

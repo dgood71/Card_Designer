@@ -112,6 +112,8 @@
 <div>
   <section class="panel">
     <h2>Card header</h2>
+    <div class="row"><div><label>Edit values in</label><select id="editUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div>
+      <div><p class="hint" style="margin-top:20px">Cut values, fill and widen distances. The printed card always shows both.</p></div></div>
     <div class="row">
       <div><label>Card title (top row)</label><input type="text" id="idText"></div>
       <div><label>Card number (above the jaw)</label><input type="text" id="cardNo" placeholder="HPC #: C45"></div>
@@ -155,10 +157,9 @@
 
   <section class="panel" id="spacePanel">
     <h2>Spaces (inner arc)</h2>
-    <div class="row"><div><label>Units</label><select id="spaceUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div><div></div></div>
     <div class="row" style="align-items:end">
       <div><label style="display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin-bottom:7px"><input type="checkbox" id="wideLines"> Wide-cut side lines</label></div>
-      <div><label>Side line distance from centre (in)</label><input type="number" id="wideOff" step="0.001" min="0.001"></div>
+      <div><label id="wideLab">Side line distance from centre (in)</label><input type="number" id="wideOff" step="0.001" min="0.001"></div>
     </div>
     <p class="hint" style="margin-top:2px">Adds two short lines either side of each space tick to mark a wider-than-usual cut.</p>
     <table class="cuts"><thead><tr><th style="width:56px">Cut #</th><th>Value</th><th style="text-align:right">Angle</th><th></th></tr></thead><tbody id="spaceRows"></tbody></table>
@@ -171,7 +172,6 @@
 
   <section class="panel" id="depthPanel">
     <h2>Depths (outer arc)</h2>
-    <div class="row"><div><label>Units</label><select id="depthUnit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></div><div></div></div>
     <table class="cuts"><thead><tr><th style="width:56px">Cut #</th><th>Value</th><th style="text-align:right">Angle</th><th></th></tr></thead><tbody id="depthRows"></tbody></table>
     <button class="add" data-k="depths">+ Add depth</button>
     <details style="margin-top:8px"><summary>Fill evenly</summary>
@@ -250,16 +250,26 @@
 document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PAGE_VERSION}</span>`);
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
-const FIELDS=["idText","cardNo","cardId","dsd","cat","cutter","vice","stop","imgMode","align","colA","colB","series","spaceUnit","depthUnit","tickVice","depthShift","spaceShift","note"];
+const FIELDS=["idText","cardNo","cardId","dsd","cat","cutter","vice","stop","imgMode","align","colA","colB","series","tickVice","depthShift","spaceShift","note"];
 const CALF={cDs:"Ds",cDsB:"DsB",cSs:"Ss",cDA:"DA",cDB:"DB",cSS:"SS",cST:"ST",cSR:"SR",cAx:"dAx",cAy:"dAy",cBx:"dBx",cBy:"dBy",cSx:"sx",cSy:"sy",cDT:"DT",cST2:"ST2"};
 const CAL_SOURCE="";
+// ---- Units for editing (v1.11): inches (default) or millimetres, one page-wide choice remembered in this browser and shared
+// with the Database Editor. Cut values are converted when a card is loaded or the choice changes, so no tick moves.
+let editUnit="in"; try{ if(localStorage.getItem("hpcEditUnit")==="mm") editUnit="mm"; }catch(e){}
+// A number typed in one unit, in another ("" if it isn't a number). Inches keep 6 decimals and mm 4, so a round trip is exact.
+function unitNum(v,from,to){ const mm=parseVal(v,from); if(mm===null||isNaN(mm)) return ""; const x=to==="in"?mm/25.4:mm, t=String(+x.toFixed(to==="in"?6:4)); return to==="in"?t.replace(/^(-?)0\./,"$1."):t; }   // inches as ".231"
+// (e.g. 19.85 mm = 0.781496 in; at 5 decimals it became 0.78150 and the table flipped from 781 to 782).
+function toEditUnit(){ ["spaces","depths"].forEach(kind=>{ const u=kind==="spaces"?"spaceUnit":"depthUnit", from=S[u]||"in";
+  if(from!==editUnit) S[kind]=S[kind].map(([lab,val,...rest])=>{ const v=unitNum(val,from,editUnit); return v===""?[lab,val,...rest]:[lab,v,...rest]; });   // rest: an alternative label (kept)
+  S[u]=editUnit; }); }
 function loadUI(){
   if(typeof browseUI==="function") browseUI();
   FIELDS.forEach(k=>$(k).value=S[k]);
   $("calSource").textContent=CAL_SOURCE;
   Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
   $("optRuler").checked=S.ruler!==false; $("optBigTitle").checked=bigTitle;
-  $("wideLines").checked=!!S.wideLines; $("wideOff").value=S.wideOff; $("wideOff").disabled=!S.wideLines;
+  $("editUnit").value=editUnit; $("wideLab").textContent=`Side line distance from centre (${editUnit})`;
+  $("wideLines").checked=!!S.wideLines; $("wideOff").value=editUnit==="mm"?unitNum(S.wideOff,"in","mm"):S.wideOff; $("wideOff").disabled=!S.wideLines;
   $("cat").disabled=!S.extrasKey; if(S.extrasKey&&!S.cat) $("cat").value="lock";
   $("adjPanel").open=!!(S.tickVice||S.depthShift||S.spaceShift);   // open only for cards that use it
   rowsUI("spaces"); rowsUI("depths"); render();
@@ -314,22 +324,17 @@ document.addEventListener("input",e=>{
   const t=e.target;
   // Changing units converts the entered values, so every cut keeps the same measurement and no tick moves.
   // (Before v1.2 the numbers were simply re-read in the new unit, which moved every tick.)
-  if(t.id==="spaceUnit"||t.id==="depthUnit"){
-    const kind=t.id==="spaceUnit"?"spaces":"depths", from=S[t.id], to=t.value;
-    if(from!==to) S[kind]=S[kind].map(([lab,val,...rest])=>{   // rest: an alternative depth label (kept)
-      const mm=parseVal(val,from); if(mm===null||isNaN(mm)) return [lab,val,...rest];
-      // 6 decimals in inches / 4 in mm keep a round trip exact, so even the table's rounded digits never change
-      // (e.g. 19.85 mm = 0.781496 in; at 5 decimals it became 0.78150 and the table flipped from 781 to 782).
-      const v=to==="in"?mm/25.4:mm; return [lab, String(+v.toFixed(to==="in"?6:4)), ...rest];
-    });
-    S[t.id]=to; rowsUI(kind); render(); return;
+  if(t.id==="editUnit"){   // v1.11: one page-wide choice (remembered), shared with the Database Editor
+    editUnit=t.value==="mm"?"mm":"in"; try{ localStorage.setItem("hpcEditUnit",editUnit); }catch(e){}
+    [["sfV",S.spaceUnit],["sfI",S.spaceUnit],["dfV",S.depthUnit],["dfI",S.depthUnit]].forEach(([id,from])=>{ const v=unitNum($(id).value,from,editUnit); if(v!=="") $(id).value=v; });
+    toEditUnit(); loadUI(); return;
   }
   if(FIELDS.includes(t.id)){S[t.id]=t.value; if(t.id==="stop"&&/^Align (Shoulder|Black tip stop|Red tip stop|tip stop)$/.test(S.align)){S.align={tip:"Align Black tip stop",red:"Align Red tip stop",tipq:"Align tip stop"}[t.value]||"Align Shoulder";$("align").value=S.align;}}
   else if(CALF[t.id]) cal()[CALF[t.id]]=t.value;
   else if(t.dataset.k) S[t.dataset.k][+t.dataset.i][+t.dataset.c]=t.value;
   else if(t.id==="optRuler") S.ruler=t.checked;
   else if(t.id==="wideLines"){S.wideLines=t.checked; $("wideOff").disabled=!t.checked;}
-  else if(t.id==="wideOff") S.wideOff=t.value;
+  else if(t.id==="wideOff") S.wideOff=editUnit==="mm"?unitNum(t.value,"mm","in"):t.value;   // stored in inches
   else if(t.id==="optBigTitle"){ bigTitle=t.checked; try{localStorage.setItem("hpcBigTitle",bigTitle?"1":"0");}catch(_){} }
   else if(t.id!=="optFull") return;
   render();
@@ -348,7 +353,7 @@ document.addEventListener("click",e=>{
   }
 });
 $("btnCalReset").onclick=()=>{S.cals[S.scale]={...SCALES[S.scale].cal}; loadUI();};
-$("btnNew").onclick=()=>{ if(confirm("Start a new blank card? Unsaved changes will be lost.")){S=Object.assign(blankState(),{scale:S.scale,cals:S.cals}); loadUI();} };
+$("btnNew").onclick=()=>{ if(confirm("Start a new blank card? Unsaved changes will be lost.")){S=Object.assign(blankState(),{scale:S.scale,cals:S.cals}); toEditUnit(); loadUI();} };
 // What differs from the data, as an extras entry (null = nothing). Labels are matched by position, so they are
 // only saved when no cut was added or removed.
 function extrasEntry(){
@@ -366,7 +371,8 @@ function extrasEntry(){
     if(S[k].length!==b[k].length){ skipped.push(`${k==="spaces"?"Spaces":"Depths"}: cuts were added or removed, so ${k==="spaces"?"space":"depth"} labels can't be matched and are not saved.`); return; }
     const m={}; b[k].forEach((r,i)=>{ if(S[k][i][0]!==r[0]) m[r[0]]=S[k][i][0]; });
     if(Object.keys(m).length) e[f]=m;
-    if(b[k].some((r,i)=>String(S[k][i][1]).trim()!==String(r[1]).trim())) skipped.push(`Changed ${k==="spaces"?"space":"depth"} values are not saved to extras (use Save design for those).`);
+    const unit=k==="spaces"?S.spaceUnit:S.depthUnit, same=(a,c)=>{ const x=parseVal(a,unit), y=parseVal(c,"in"); return x!=null&&y!=null&&!isNaN(x)&&!isNaN(y)?Math.abs(x-y)<0.0015:String(a).trim()===String(c).trim(); };
+    if(b[k].some((r,i)=>!same(S[k][i][1],r[1]))) skipped.push(`Changed ${k==="spaces"?"space":"depth"} values are not saved to extras (use Save design for those).`);
   });
   return {entry:Object.keys(e).length?e:null, skipped};
 }
@@ -527,7 +533,7 @@ function findShow(){
 }
 function findLoad(k){
   const it=findHits[k]; if(!it||it.bad) return;
-  S=Object.assign(itemState(it),{scale:S.scale,cals:S.cals});
+  S=Object.assign(itemState(it),{scale:S.scale,cals:S.cals}); toEditUnit();
   $("findList").hidden=true; $("find").value=""; $("find").blur(); loadUI();
 }
 $("find").addEventListener("input",()=>{findOn=0; findShow();});
@@ -542,7 +548,7 @@ function browseUI(){ const L=browseList(), i=L.findIndex(it=>it.key===S.extrasKe
   $("browsePos").textContent=i<0?`${L.length} cards`:`${i+1} of ${L.length}`; $("btnPrev").disabled=$("btnNext").disabled=!L.length; }
 function browse(step){ const L=browseList(); if(!L.length) return;
   const i=L.findIndex(it=>it.key===S.extrasKey), j=i<0?(step>0?0:L.length-1):(i+step+L.length)%L.length;   // wraps round at the ends
-  S=Object.assign(itemState(L[j]),{scale:S.scale,cals:S.cals}); loadUI(); }
+  S=Object.assign(itemState(L[j]),{scale:S.scale,cals:S.cals}); toEditUnit(); loadUI(); }
 $("btnPrev").onclick=()=>browse(-1);
 $("btnNext").onclick=()=>browse(1);
 document.addEventListener("keydown",e=>{ if(e.altKey&&(e.key==="PageUp"||e.key==="PageDown")){ e.preventDefault(); browse(e.key==="PageUp"?-1:1); } });
@@ -570,7 +576,7 @@ $("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent=
   finally{ b.disabled=false; b.textContent="Download PDF"; } };
 $("btnSave").onclick=()=>download(fname()+".hpccard.json",JSON.stringify({...S,savedWith:PAGE_NAME+" v"+PAGE_VERSION},null,1),"application/json");
 $("btnLoad").onclick=()=>$("fileLoad").click();
-$("fileLoad").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; fl.text().then(t=>{try{S=fixState(JSON.parse(t)); loadUI();}catch(err){alert("Could not read that file: "+err.message);}}); e.target.value="";};
+$("fileLoad").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; fl.text().then(t=>{try{S=fixState(JSON.parse(t)); toEditUnit(); loadUI();}catch(err){alert("Could not read that file: "+err.message);}}); e.target.value="";};
 $("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
 window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });
 
@@ -602,6 +608,7 @@ const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key===cardKey("dsd:60")&&!x.
 try{ const saved=JSON.parse(localStorage.getItem("hpcCardMaker")||"null"); S = saved ? fixState(saved) : firstCard(); }
 catch(e){ S=firstCard(); }
 S.scale="hpc";   // one scale only
+toEditUnit();
 loadUI();
 </script>
 </body>

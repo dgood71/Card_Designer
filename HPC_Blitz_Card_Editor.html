@@ -15,6 +15,8 @@
   header a{color:#c9d3e6;font-size:13px}
   #folderState{font-size:12.5px;color:#c9d3e6}
   .browse{display:inline-flex;align-items:center;gap:6px}
+  .unitpick{display:inline-flex;align-items:center;gap:6px;margin:0;color:#c9d3e6;font-size:12.5px}
+  .unitpick select{width:auto;padding:3px 6px}
   #navPos{font-size:12px;color:#c9d3e6;min-width:84px;text-align:center;white-space:nowrap}
   #folderState.ok{color:#8fe0ae}
   button,select,input,textarea{font:inherit}
@@ -94,6 +96,7 @@
   <a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a>
   <h1>HPC Blitz Database Editor</h1>
   <button id="bNew" title="Make a new card with the next card number">+ New card</button>
+  <label class="unitpick" title="Units for typing and showing cut values, cut to cut, depth increment and widen lines. The database always stores inches; the choice is remembered and shared with the Card Maker.">Units <select id="unitSel"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label>
   <span class="browse"><button id="bPrev" title="Previous card in the list (Alt+Page Up)">◀ Prev</button><span id="navPos"></span><button id="bNext" title="Next card in the list (Alt+Page Down)">Next ▶</button></span>
   <span class="sp"></span>
   <span id="folderState"></span>
@@ -141,7 +144,7 @@
 // Chrome / Edge: the Card_Designer folder is picked once (remembered in this browser); after that Save writes straight
 // to it - the browser may ask "Allow" once per session. Other browsers download the two files instead.
 // Each session's first save keeps a copy of the file it replaces in Database_backups\.
-const EDITOR_VERSION="1.9";   // 1.1: "large title" preview toggle; 1.2: widen lines (wide); 1.3: remove / use a card's extras; 1.4: edit / add extras; 1.5: alternative depth labels; 1.6: key blanks split at semicolons only; 1.7: series field; 1.8: no Read tip to bow box, alternative space labels; 1.9: previous / next card
+const EDITOR_VERSION="2.0";   // 1.1: "large title" preview toggle; 1.2: widen lines (wide); 1.3: remove / use a card's extras; 1.4: edit / add extras; 1.5: alternative depth labels; 1.6: key blanks split at semicolons only; 1.7: series field; 1.8: no Read tip to bow box, alternative space labels; 1.9: previous / next card; 2.0: edit in millimetres
 const $=id=>document.getElementById(id);
 const H=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const todayStr=()=>new Date().toLocaleDateString("en-CA");
@@ -151,6 +154,17 @@ if(!DB||!Array.isArray(DB.records)){
   return;
 }
 const R=DB.records;
+// ---- Units (v2.0): values are typed and shown in inches (default) or millimetres; the database always stores inches.
+// The choice is remembered in this browser and shared with the Card Maker ("hpcEditUnit"). A value is only rewritten when
+// it is typed in; mm are shown to 3 decimals, which turns back into the same thousandth of an inch exactly.
+let editUnit="in"; try{ if(localStorage.getItem("hpcEditUnit")==="mm") editUnit="mm"; }catch(e){}
+const unit=()=>editUnit;
+const UNIT_FIELDS=["spacing","increment","wide"];
+const isNum=v=>/^-?(\d+\.?\d*|\.\d+)$/.test(String(v??"").trim());
+function showVal(v){ if(editUnit!=="mm"||!isNum(v)) return v??""; return String(+(parseFloat(v)*25.4).toFixed(3)); }   // inches -> mm text
+function storeVal(t){ t=String(t??"").trim(); if(editUnit!=="mm"||!isNum(t)) return t;   // mm text -> inches, as the database writes them
+  const inch=parseFloat(t)/25.4, r3=Math.round(inch*1000)/1000, use=Math.abs(inch-r3)<0.00005?r3:Math.round(inch*10000)/10000;
+  return (use<0?"-":"")+Math.abs(use).toFixed(Math.abs(use-r3)<1e-9?3:4).replace(/^0\./,"."); }
 const FIELDS=["id","status","flags","source","dsd","blitz","ilco","category","maker","title","aliases","models","blanks","series","jaw","stop","cutter","spacing","increment","spacingBlock","readTipToBow","wide","spaces","depths","notes","info","updated"];
 const STATUSES=DB.statuses||["imported","needs review","verified","retired"];
 const STOPS={shoulder:"Shoulder",tip:"Horseshoe tip stop",red:"Red tip stop","tip?":"Tip stop - which? (unknown)"};
@@ -374,6 +388,8 @@ function navUI(){ const i=cur?shown.indexOf(cur):-1;
 function step(d){ if(!shown.length) return; const i=cur?shown.indexOf(cur):-1;
   const j=i<0?(d>0?0:shown.length-1):Math.min(shown.length-1,Math.max(0,i+d)); if(j===i) return;
   const r=shown[j]; if(shown.indexOf(r)>=0&&!document.querySelector(`.it[data-id="${r.id}"]`)){ cur=r; renderList(); } select(r.id); }
+$("unitSel").value=editUnit;
+$("unitSel").onchange=()=>{ editUnit=$("unitSel").value==="mm"?"mm":"in"; try{ localStorage.setItem("hpcEditUnit",editUnit); }catch(e){} renderForm(); };
 $("bPrev").onclick=()=>step(-1); $("bNext").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{ if(e.altKey&&(e.key==="PageUp"||e.key==="PageDown")){ e.preventDefault(); step(e.key==="PageUp"?-1:1); } });
 function select(id,keepFocus){
@@ -391,7 +407,7 @@ const cutters=()=>[...new Set(R.map(r=>r.cutter).filter(Boolean))].sort();
 function renderForm(){
   const r=cur; if(!r){ $("form").innerHTML=`<div class="panel" id="empty">Pick a card on the left, or make a new one.</div>`; return; }
   const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${H(k)}"${k===v?" selected":""}>${H(t)}</option>`).join("");
-  const txt=(f,lab,ph,tip)=>`<label title="${H(tip||"")}">${lab}</label><input type="text" data-f="${f}" value="${H(r[f])}" placeholder="${H(ph||"")}">`;
+  const txt=(f,lab,ph,tip)=>`<label title="${H(tip||"")}">${lab}</label><input type="text" data-f="${f}"${UNIT_FIELDS.includes(f)?' data-u="1"':""} value="${H(UNIT_FIELDS.includes(f)?showVal(r[f]):r[f])}" placeholder="${H(ph||"")}">`;
   const area=(f,lab,hint,rows)=>`<label>${lab}</label><textarea data-l="${f}" rows="${rows||3}">${H(r[f].join("\n"))}</textarea>${hint?`<div class="hint">${hint}</div>`:""}`;
   const srcs=Object.entries(DB.sources||{}).map(([k,v])=>`<label class="chk"><input type="checkbox" data-src="${k}"${r.source&+k?" checked":""}> ${H(v)}</label>`).join("");
   const state=isNew(r)?`<span class="badge b-new">new, not saved yet</span>`:isDirty(r)?`<span class="badge b-dirty">unsaved changes</span>`:"";
@@ -426,8 +442,8 @@ function renderForm(){
       <div><label>Key stop</label><select data-f="stop">${opt(STOPS,r.stop)}</select></div>
       <div><label>Cutter</label><input type="text" data-f="cutter" list="cutterList" value="${H(r.cutter)}"><datalist id="cutterList">${cutters().map(c=>`<option value="${H(c)}">`).join("")}</datalist></div>
     </div>
-    <div class="row3"><div>${txt("spacing","Cut to cut","",'As the source gave it; "VAR" = variable')}</div><div>${txt("increment","Depth increment")}</div><div>${txt("spacingBlock","Spacing block","","Spacing block number(s) for cutting machines that use spacing blocks")}</div></div>
-    <div class="row"><div>${txt("wide","Widen lines: side-line distance from cut centre (in)","blank = none","Draws a pair of widen (wide-cut) lines beside every space tick, this far either side of it. C31 / C31X use 0.085.")}</div><div></div></div>
+    <div class="row3"><div>${txt("spacing",`Cut to cut (${unit()})`,"",'As the source gave it; "VAR" = variable')}</div><div>${txt("increment",`Depth increment (${unit()})`)}</div><div>${txt("spacingBlock","Spacing block","","Spacing block number(s) for cutting machines that use spacing blocks")}</div></div>
+    <div class="row"><div>${txt("wide",`Widen lines: side-line distance from cut centre (${unit()})`,"blank = none",`Draws a pair of widen (wide-cut) lines beside every space tick, this far either side of it. C31 / C31X use ${unit()==="mm"?"2.159 mm":"0.085"}.`)}</div><div></div></div>
   </div>
   <div class="panel"><div class="two">
     <div>${cutTable("spaces","Spaces","bow to tip")}</div>
@@ -459,7 +475,7 @@ function extrasPanel(){
   [["spaceLabels","spaces","Space"],["depthLabels","depths","Depth"]].forEach(([f,c,n])=>{ if(xHas(x,f)) r.push(item(f,`${n} labels to rename (one per line: card label = printed label)`,
     `<textarea data-x="${f}" rows="2">${H(labText(x[f]))}</textarea>`,"",`The card's ${c} labels: ${cur[c].map(q=>H(q[0])).join(", ")||"none"}.`)); });
   if(xHas(x,"cat")) r.push(item("cat","Category",`<select data-x="cat">${Object.entries(CATS).map(([a,b])=>`<option value="${a}"${a===x.cat?" selected":""}>${H(b)}</option>`).join("")}</select>`,"Make this the card's category in the database, then remove it from the extras"));
-  if(xHas(x,"wide")) r.push(item("wide","Widen lines: side-line distance in inches, or off",`<input type="text" data-x="wide" value="${x.wide===false?"off":H(x.wide)}">`,"Make this the card's widen-line setting in the database, then remove it from the extras"));
+  if(xHas(x,"wide")) r.push(item("wide",`Widen lines: side-line distance (${unit()}), or off`,`<input type="text" data-x="wide" value="${x.wide===false?"off":H(showVal(x.wide))}">`,"Make this the card's widen-line setting in the database, then remove it from the extras"));
   const add=XITEMS.filter(([f])=>!xHas(x,f));
   return `<div class="panel">${head}${!any&&had?`<div class="hint">This card's extras entry will be removed from the file when you save.</div>`:""}${r.join("")}
     <div class="acts" style="align-items:center">${add.length?`<select id="xAdd" style="width:auto"><option value="">Add an extras item…</option>${add.map(([f,l])=>`<option value="${f}">${l}</option>`).join("")}</select>`:""}
@@ -491,30 +507,31 @@ function bindExtras(){
       else if(f==="series") x.series=seriesRows(v);
       else if(f==="spaceLabels"||f==="depthLabels") x[f]=labParse(v);
       else if(f==="cat") x.cat=v;
-      else if(f==="wide"){ const t=v.trim(); x.wide=/^off$/i.test(t)?false:t; }
+      else if(f==="wide"){ const t=v.trim(); x.wide=/^off$/i.test(t)?false:storeVal(t); }
     },false); }));
   const add=$("xAdd"); if(add) add.onchange=()=>{ const f=add.value; if(f&&XNEW[f]) exSet(x=>Object.assign(x,XNEW[f]())); };
   const all=$("xAll"); if(all) all.onclick=()=>exSet(x=>Object.keys(x).forEach(f=>delete x[f]));
 }
 function cutTable(k,name,order){
   const alt=true;   // spaces and depths may carry an alternative label (printed small at the base of the tick, as on HPC's C55)
-  const rows=cur[k].map((x,i)=>`<tr data-i="${i}"><td class="lab"><input type="text" data-cut="${k}" data-c="0" value="${H(x[0])}"></td><td><input type="text" data-cut="${k}" data-c="1" value="${H(x[1])}"></td>`+
+  const rows=cur[k].map((x,i)=>`<tr data-i="${i}"><td class="lab"><input type="text" data-cut="${k}" data-c="0" value="${H(x[0])}"></td><td><input type="text" data-cut="${k}" data-c="1" value="${H(showVal(x[1]))}"></td>`+
     (alt?`<td class="alt"><input type="text" data-cut="${k}" data-c="2" value="${H(x[2]??"")}" title="Alternative label, printed small beside the tick (optional)"></td>`:"")+
     `<td class="btn"><button class="x" data-mv="${k}:${i}:-1" title="Move up">▲</button><button class="x" data-mv="${k}:${i}:1" title="Move down">▼</button><button class="x del" data-del="${k}:${i}" title="Delete row">✕</button></td></tr>`).join("");
   return `<h2>${name} <span class="sp"></span><button class="x" data-sort="${k}" title="Put the rows in order (${order}); labels stay with their values">Sort</button><button class="x" data-add="${k}" title="Add a row">+ row</button></h2>
-    <table class="cuts"><tr><th>Label</th><th>Inches</th>${alt?'<th title="Alternative label, printed small at the base of the tick (e.g. Yale original depths 0-4 on C55)">Alt</th>':""}<th></th></tr>${rows}</table><div class="hint" id="st_${k}"></div>`;
+    <table class="cuts"><tr><th>Label</th><th>${unit()==="mm"?"mm":"Inches"}</th>${alt?'<th title="Alternative label, printed small at the base of the tick (e.g. Yale original depths 0-4 on C55)">Alt</th>':""}<th></th></tr>${rows}</table><div class="hint" id="st_${k}"></div>`;
 }
 function bindForm(){
   const F=$("form");
-  F.querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ cur[el.dataset.f]=el.tagName==="SELECT"?el.value:el.value.trim(); changed(el.dataset.f==="status"); }));
+  F.querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ const v=el.tagName==="SELECT"?el.value:el.value.trim();
+    cur[el.dataset.f]=el.dataset.u?storeVal(v):v; changed(el.dataset.f==="status"); }));
   F.querySelectorAll("[data-l]").forEach(el=>el.addEventListener("input",()=>{ cur[el.dataset.l]=lines(el.value);
     if(el.dataset.l==="notes") cur.readTipToBow=tipToBow(cur.notes);
     changed(); }));
   F.querySelectorAll("[data-src]").forEach(el=>el.addEventListener("change",()=>{ const b=+el.dataset.src; cur.source=el.checked?(cur.source|b):(cur.source&~b); changed(); }));
   F.querySelectorAll("[data-cut]").forEach(el=>{
     el.addEventListener("input",()=>{ const i=+el.closest("tr").dataset.i, row=cur[el.dataset.cut][i], c=+el.dataset.c, v=el.value.trim();
-      if(c===2){ if(v) row[2]=v; else row.length=2; } else row[c]=v; changed(); });
-    el.addEventListener("blur",()=>{ if(el.dataset.c!=="1") return; const v=normVal(el.value); if(v!==el.value.trim()){ const i=+el.closest("tr").dataset.i; cur[el.dataset.cut][i][1]=v; el.value=v; changed(); } });
+      if(c===2){ if(v) row[2]=v; else row.length=2; } else row[c]=c===1?storeVal(v):v; changed(); });
+    el.addEventListener("blur",()=>{ if(el.dataset.c!=="1"||unit()==="mm") return; const v=normVal(el.value); if(v!==el.value.trim()){ const i=+el.closest("tr").dataset.i; cur[el.dataset.cut][i][1]=v; el.value=v; changed(); } });
   });
   F.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.add, L=cur[k], last=L[L.length-1];
     const n=last&&/^\d+$/.test(last[0])?String(+last[0]+1):""; L.push([n,""]); changed(); renderForm();
