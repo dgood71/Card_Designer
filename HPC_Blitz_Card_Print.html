@@ -88,6 +88,10 @@
     #printArea svg:last-child{break-after:auto;page-break-after:auto}
   }
   .gc{color:#6b7280}
+  .sitelists{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px}
+  .sitelists .sh2{font-size:12px;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .sitelists .sh2 span{flex:1}
+  .sitelists button.lst{display:block;width:100%;text-align:left;margin:3px 0;padding:6px 10px}
   .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
   .home-btn:hover{border-color:#5b8def;background:#34405a}
 </style>
@@ -123,6 +127,7 @@
     <div id="list" style="margin-top:6px"></div>
     <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="btnSaveList" title="Save this list as a .hpclist.json file to open again later.">Save list</button><button id="btnOpenList">Open list…</button><button id="btnClear">Clear list</button><button id="btnForget" hidden title="Throw away extras changes kept only in this browser, and use HPC_Card_Extras.js as it is.">Forget browser extras</button><span class="hint" id="listSum" style="margin:0"></span></div>
     <input type="file" id="listFile" accept=".json,application/json" hidden>
+    <div id="siteLists" class="sitelists" hidden></div>
     <p class="hint">Cards are shown with the latest card data and extras (titles, series, notes…). A card whose cuts, cutter, jaw or other printed values were changed in the Card Maker is kept as a <b>fixed copy</b>, exactly as added.</p>
   </section>
   <section class="panel">
@@ -154,7 +159,7 @@
 // ================= PRINT LIST PAGE =================
 // Prints any number of cards two to a landscape letter sheet (a last odd card is centred on its own sheet). The cards are
 // drawn by HPC_Card_Render.js, the same code the Card Maker uses, so they print identically. This page edits nothing.
-const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.11";
+const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.12";
 // Change log:
 //   1.0  2026-12-04  First release: print list (finder, Card Maker's current card, design files; copies; reorder),
 //                    preview of every sheet, Print / PDF / SVG, large title (shared with the Card Maker), optional inch or
@@ -175,6 +180,8 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.11";
 //                    before keep working: their old card keys are translated (Blitz_Card_KeyMap.js).
 //   1.11 2026-12-15  Micrometer cards can go on the list (from the Micrometer Card page: its Add to Print List button or
 //                    "Add Micrometer Card's current card"), printed two to a sheet like any card, exactly as drawn there.
+//   1.12 2026-12-16  Open list on the website offers the print lists published with the site (*.hpclist.json in the
+//                    GitHub repository), as well as a file from this computer. Opened from a folder it works as before.
 //   1.9  2026-12-09  Loads more card data (numbered 30000+).
 //   1.8  2026-12-08  The finder also searches more card data (numbered 10000+).
 //   1.7  2026-12-07  Linking compares a card with its data card as extras set it up (widen lines from extras count as the
@@ -238,7 +245,7 @@ let list=[], listName="", ruler="none";
 const copiesOf=v=>Math.max(1,Math.min(99,Math.round(+v)||1));
 // A card copied from one of the old built-in standard cards (its key is a legacy "card:" key) is taken from its DSD record
 // instead: those cards are no longer kept separately (cards v1.37).
-const legacyKey=st=>st&&LEGACY_KEYS[st.extrasKey]||"";
+const legacyKey=st=>{ const k=String(st&&st.extrasKey||""); if(!k) return ""; const c=cardKey(k); return /^id:/.test(c)&&FIND_ITEMS.some(x=>x.key===c)?c:""; };   // (v1.12: was a lookup table that no longer exists, so lists with such cards failed to open)
 // Micrometer cards (v1.11) are entries {micro:{svg,title,info}, copies}: the card exactly as the Micrometer Card page drew it
 // (its card body, in the same page coordinates as a regular card), kept as a fixed copy.
 const isMicro=x=>!!(x&&x.micro&&typeof x.micro.svg==="string");
@@ -399,9 +406,34 @@ $("btnSaveList").onclick=()=>{
   const doc={type:"hpc-print-list", name:listName.trim(), savedWith:`${PRINT_PAGE_NAME} v${PRINT_PAGE_VERSION} (cards v${PAGE_VERSION})`, saved:today(),
     cards:list.map(e=>isMicro(e)?{copies:e.copies,title:[e.micro.id,e.micro.title].filter(Boolean).join(" · "),micro:e.micro}:({...(e.key?{key:e.key}:{}),copies:e.copies,title:[cardNoOf(e.state),e.state.idText].filter(Boolean).join(" · "),state:e.state}))};
   download((listName.trim()?listName.trim().replace(/[^\w.-]+/g,"_"):"Print_list_"+today())+".hpclist.json",JSON.stringify(doc,null,1),"application/json"); };
-$("btnOpenList").onclick=()=>$("listFile").click();
-$("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value=""; if(!fl) return;
-  let doc; try{ doc=JSON.parse(await fl.text()); if(doc.type!=="hpc-print-list"||!Array.isArray(doc.cards)) throw new Error("not a print list"); }
+// Open list (v1.12): from a file on this computer, or - when the page is opened from the website - from the print lists
+// published with the site (the *.hpclist.json files in the GitHub repository, found through GitHub's public API).
+$("btnOpenList").onclick=async()=>{ const box=$("siteLists");
+  if(!/^https?:$/.test(location.protocol)) return $("listFile").click();   // opened from a folder: pick a file as before
+  if(!box.hidden){ box.hidden=true; return; }
+  box.hidden=false; box.innerHTML=`<div class="sh2"><span>Looking for print lists on this site…</span></div>`;
+  let files=[]; try{ files=await siteListFiles(); }catch(e){}
+  box.innerHTML=`<div class="sh2"><span>${files.length?"Print lists on this site - click one to open it:":"No print lists were found on this site."}</span><button id="slClose" class="x" title="Close">✕</button></div>`+
+    files.map((f,i)=>`<button class="lst" data-sl="${i}">${esc(f.replace(/\.hpclist\.json$/i,"").replace(/_/g," "))}</button>`).join("")+
+    `<button class="lst" id="slLocal">From a file on this computer…</button>`;
+  $("slClose").onclick=()=>box.hidden=true;
+  $("slLocal").onclick=()=>{ box.hidden=true; $("listFile").click(); };
+  box.querySelectorAll("[data-sl]").forEach(b=>b.onclick=async()=>{ const f=files[+b.dataset.sl];
+    try{ const r=await fetch(encodeURI(f),{cache:"no-cache"}); if(!r.ok) throw new Error("HTTP "+r.status); box.hidden=true; await openListText(await r.text(),f); }
+    catch(err){ alert("Could not open "+f+": "+err.message); } });
+};
+// The site's print lists. GitHub Pages can't list a folder, so ask GitHub for the repository's files: the owner comes from
+// <owner>.github.io and the repository from the first part of the path (a site at the root is the <owner>.github.io repo).
+async function siteListFiles(){
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/i); if(!m) return [];
+  const seg=location.pathname.split("/").filter(Boolean), repo=seg.length>1||(seg[0]&&!/\.html?$/i.test(seg[0]))?seg[0]:location.hostname;
+  const r=await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok) throw new Error("GitHub "+r.status);
+  return (await r.json()).filter(x=>x.type==="file"&&/\.hpclist\.json$/i.test(x.name)).map(x=>x.name).sort((a,b)=>a.localeCompare(b));
+}
+$("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value=""; if(!fl) return; await openListText(await fl.text(),fl.name); };
+async function openListText(text,flName){ const fl={name:flName};
+  let doc; try{ doc=JSON.parse(text); if(doc.type!=="hpc-print-list"||!Array.isArray(doc.cards)) throw new Error("not a print list"); }
   catch(err){ return alert("Could not read that print list: "+err.message); }
   const notes=[], cards=[];
   doc.cards.forEach((c,i)=>{ try{
@@ -415,8 +447,8 @@ $("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value="";
   }catch(err){ notes.push(`Card ${i+1} (${c.title||"untitled"}) could not be read and was skipped.`); } });
   const replace=!list.length||confirm(`Open "${doc.name||fl.name}" (${cards.length} card${cards.length===1?"":"s"}).\n\nOK = replace the current print list\nCancel = add these cards to the end of it`);
   if(replace){ list=cards; listName=doc.name||fl.name.replace(/\.hpclist\.json$|\.json$/i,""); $("listName").value=listName; } else list.push(...cards);
-  saveList(); refresh(); if(notes.length) alert(notes.join("\n")); };
-
+  saveList(); refresh(); if(notes.length) alert(notes.join("\n"));
+}
 refresh();
 </script>
 </body>
