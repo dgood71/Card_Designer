@@ -110,10 +110,11 @@
     <div style="margin-top:6px;display:flex;gap:8px;align-items:center"><label style="margin:0">Search</label><select id="findFilter" style="width:auto" title="Which cards the finder searches"></select></div>
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
       <button id="btnCurrent" title="Adds the card open in the Card Maker, including edits you haven't saved.">Add Card Maker's current card</button>
+      <button id="btnMicro" title="Adds the card open on the Micrometer Card page (same browser), exactly as it is drawn there.">Add Micrometer Card's current card</button>
       <button id="btnFiles">Add design files…</button>
       <input type="file" id="fileLoad" accept=".json,application/json" multiple hidden>
     </div>
-    <p class="hint">Cards come out exactly as the Card Maker draws them, extras included. To change a card, edit it in the Card Maker.</p>
+    <p class="hint">Cards come out exactly as the Card Maker draws them, extras included. To change a card, edit it in the Card Maker. Micrometer cards are added from the Micrometer Card page (its <b>Add to Print List</b> button, or the button above) and print exactly as drawn there.</p>
   </section>
   <section class="panel">
     <h2>Print list</h2>
@@ -153,7 +154,7 @@
 // ================= PRINT LIST PAGE =================
 // Prints any number of cards two to a landscape letter sheet (a last odd card is centred on its own sheet). The cards are
 // drawn by HPC_Card_Render.js, the same code the Card Maker uses, so they print identically. This page edits nothing.
-const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.10";
+const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.11";
 // Change log:
 //   1.0  2026-12-04  First release: print list (finder, Card Maker's current card, design files; copies; reorder),
 //                    preview of every sheet, Print / PDF / SVG, large title (shared with the Card Maker), optional inch or
@@ -172,6 +173,8 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.10";
 //   1.6  2026-12-07  The standard HPC cards are found as DSD records (cards v1.37); old "card:" keys in lists still work.
 //   1.10 2026-12-09  Cards come from the card database (Blitz_Card_Database.js); list entries show the card #. Lists saved
 //                    before keep working: their old card keys are translated (Blitz_Card_KeyMap.js).
+//   1.11 2026-12-15  Micrometer cards can go on the list (from the Micrometer Card page: its Add to Print List button or
+//                    "Add Micrometer Card's current card"), printed two to a sheet like any card, exactly as drawn there.
 //   1.9  2026-12-09  Loads more card data (numbered 30000+).
 //   1.8  2026-12-08  The finder also searches more card data (numbered 10000+).
 //   1.7  2026-12-07  Linking compares a card with its data card as extras set it up (widen lines from extras count as the
@@ -214,10 +217,15 @@ function landscapeRulerSVG(kind){
 // The whole sheet is scaled about its centre, so the cards stay centred.
 const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};
 const corrOn=()=>P.sx!==100||P.sy!==100;
+let microSeq=0;   // keeps micrometer cards' caption-path ids unique across every sheet on the page
 function sheetSVG(cards,mode){
   const sx=P.sy/100, sy=P.sx/100, page=mode!=="screen";
   const tf=mode==="print"&&corrOn()?` transform="translate(${PW/2} ${PH/2}) scale(${sx} ${sy}) translate(${-PW/2} ${-PH/2})"`:"";
-  const body=(cards.length?slots(cards.length):[]).map((s,i)=>`<g transform="translate(${f(s.dx)} ${f(s.dy)})">${withCard(cards[i],cardBody)}</g>`).join("");
+  const body=(cards.length?slots(cards.length):[]).map((s,i)=>{ const c=cards[i];
+    if(!isMicro(c)) return `<g transform="translate(${f(s.dx)} ${f(s.dy)})">${withCard(c,cardBody)}</g>`;
+    // a micrometer card has no large title: centred top to bottom on its own height; its ids made unique per sheet slot
+    const dy=(PH-(G.card.y1-G.card.y0))/2-G.card.y0, u="_m"+(microSeq++), svg=c.micro.svg.replace(/\bid="([^"]+)"/g,`id="$1${u}"`).replace(/href="#([^"]+)"/g,`href="#$1${u}"`);
+    return `<g transform="translate(${f(s.dx)} ${f(dy)})">${svg}</g>`; }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" ${page?'width="11in" height="8.5in"':""}>`+
     `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff"/><g${tf}>${body}${landscapeRulerSVG(ruler)}</g></svg>`;
 }
@@ -231,7 +239,11 @@ const copiesOf=v=>Math.max(1,Math.min(99,Math.round(+v)||1));
 // A card copied from one of the old built-in standard cards (its key is a legacy "card:" key) is taken from its DSD record
 // instead: those cards are no longer kept separately (cards v1.37).
 const legacyKey=st=>st&&LEGACY_KEYS[st.extrasKey]||"";
-const entryOf=e=>{ const k=e.key?cardKey(String(e.key)):legacyKey(e.state); return {state:fixState(e.state),copies:copiesOf(e.copies),...(k?{key:k}:{})}; };
+// Micrometer cards (v1.11) are entries {micro:{svg,title,info}, copies}: the card exactly as the Micrometer Card page drew it
+// (its card body, in the same page coordinates as a regular card), kept as a fixed copy.
+const isMicro=x=>!!(x&&x.micro&&typeof x.micro.svg==="string");
+const entryOf=e=>{ if(isMicro(e)) return {micro:e.micro,copies:copiesOf(e.copies)};
+  const k=e.key?cardKey(String(e.key)):legacyKey(e.state); return {state:fixState(e.state),copies:copiesOf(e.copies),...(k?{key:k}:{})}; };
 // A card is linked (given a key) when it is a finder card whose printed values all match its data card, so only extras-type
 // fields (title, series, headings, notes, cut labels, category) differ: re-reading it from the data and extras then shows
 // it with the current extras. Cards edited in other ways (cuts, cutter, jaw, shifts...) stay fixed copies.
@@ -247,26 +259,30 @@ function linkWhy(state){ const k=state&&state.extrasKey; if(!k) return "not a fi
   return ""; }
 const linkKey=state=>linkWhy(state)===""?state.extrasKey:null;
 // Bring a list entry up to date: linked cards are rebuilt from the current data and extras.
-function relink(e){ const key=e.key||linkKey(e.state); if(!key) return e; const s=keyState(key); return s?{...e,key,state:s}:e; }
+function relink(e){ if(isMicro(e)) return e; const key=e.key||linkKey(e.state); if(!key) return e; const s=keyState(key); return s?{...e,key,state:s}:e; }
 try{ list=(JSON.parse(localStorage.getItem("hpcPrintList")||"[]")||[]).map(entryOf).map(relink); listName=localStorage.getItem("hpcPrintListName")||""; }catch(e){ list=[]; }
 const saveList=()=>{ try{ localStorage.setItem("hpcPrintList",JSON.stringify(list)); localStorage.setItem("hpcPrintListName",listName); }catch(e){} };
-// Calibration for finder cards: the Card Maker's own (it may have been adjusted there), on the HPC scale.
+// Calibration for finder cards: the Card Maker's own (it may have been adjusted there).
 function makerState(){ try{ const s=JSON.parse(localStorage.getItem("hpcCardMaker")||"null"); return s?fixState(s):null; }catch(e){ return null; } }
 function finderState(it){ const m=makerState();
   return Object.assign(itemState(it),{scale:"hpc",cals:m?m.cals:freshCals()}); }
 const cardNoOf=s=>String(s.cardNo||"").trim();
-const cardTag=s=>(s.cardId?"Card_"+s.cardId:cardNoOf(s).replace(/^\s*HPC #:\s*(\S+).*$/,"$1").replace(/^\s*DSD #:\s*(\S+).*$/,"DSD_$1").replace(/^\s*(?:HPC|DSD) #:\s*$/,"").trim()||(s.dsd?"DSD_"+s.dsd:"")||s.idText||"card").replace(/[^\w.-]+/g,"_");
-function cardProblems(s){ return withCard(s,()=>[["spaces","Space"],["depths","Depth"]].flatMap(([k,n])=>cuts(k).filter(c=>c.bad==="off the arc"||c.bad==="not a number").map(c=>`${n} ${c.lab} ${c.bad}`))); }
+const cardTag=s=>isMicro(s)?String(s.micro.id||"Micrometer").replace(/[^\w.-]+/g,"_"):(s.cardId?"Card_"+s.cardId:cardNoOf(s).replace(/^\s*HPC #:\s*(\S+).*$/,"$1").replace(/^\s*DSD #:\s*(\S+).*$/,"DSD_$1").replace(/^\s*(?:HPC|DSD) #:\s*$/,"").trim()||(s.dsd?"DSD_"+s.dsd:"")||s.idText||"card").replace(/[^\w.-]+/g,"_");
+function cardProblems(s){ if(isMicro(s)) return []; return withCard(s,()=>[["spaces","Space"],["depths","Depth"]].flatMap(([k,n])=>cuts(k).filter(c=>c.bad==="off the arc"||c.bad==="not a number").map(c=>`${n} ${c.lab} ${c.bad}`))); }
 function addCard(state,key){ list.push({state,copies:1,...(key?{key}:{})}); saveList(); refresh(); }
 // A finder card's state from its key, with the current data and extras (null if the key is no longer in the data).
 function keyState(key){ const it=FIND_ITEMS.find(x=>x.key===key); return it&&!it.bad?finderState(it):null; }
-function sequence(){ return list.flatMap(e=>Array(e.copies).fill(e.state)); }
+function sequence(){ return list.flatMap(e=>Array(e.copies).fill(isMicro(e)?{micro:e.micro}:e.state)); }
 function sheets(){ const q=sequence(), out=[]; for(let i=0;i<q.length;i+=2) out.push(q.slice(i,i+2)); return out; }
 
 function listUI(){
-  $("list").innerHTML=list.length?list.map((e,i)=>{ const s=e.state, bad=cardProblems(s);
+  $("list").innerHTML=list.length?list.map((e,i)=>{
+    if(isMicro(e)) return `<div class="li"><div class="lt"><b>${esc(e.micro.id||"Micrometer")}</b> ${esc(e.micro.title||"")}<div class="lm">Micrometer card${e.micro.info?" · "+esc(e.micro.info):""} · fixed copy</div></div>`+
+      `<input type="number" min="1" max="99" value="${e.copies}" data-copies="${i}" title="Copies"><span></span>`+
+      `<button class="x" data-up="${i}" title="Move up" ${i?"":"disabled"}>▲</button><button class="x" data-down="${i}" title="Move down" ${i<list.length-1?"":"disabled"}>▼</button><button class="x" data-del="${i}" title="Remove">✕</button></div>`;
+    const s=e.state, bad=cardProblems(s);
     const xf=e.key?extrasFields(EXTRAS[e.key]):[], src=e.key&&pending[e.key]!==undefined?"this browser":"extras file";
-    const meta=[e.key?(xf.length?`${xf.join(", ")} from ${src}`:""):`fixed copy (${linkWhy(s)})`,s.cardId?"Card #"+s.cardId:"",s.dsd?"DSD "+s.dsd.split(",")[0]+(s.dsd.includes(",")?"+":""):"",CAT_NAMES[s.cat]&&s.cat!=="lock"?CAT_NAMES[s.cat]:"",s.cutter,"Jaw "+s.vice,(SCALES[s.scale]||{}).label].filter(Boolean).join(" · ");
+    const meta=[e.key?(xf.length?`${xf.join(", ")} from ${src}`:""):`fixed copy (${linkWhy(s)})`,s.cardId?"Card #"+s.cardId:"",s.dsd?"DSD "+s.dsd.split(",")[0]+(s.dsd.includes(",")?"+":""):"",CAT_NAMES[s.cat]&&s.cat!=="lock"?CAT_NAMES[s.cat]:"",s.cutter,"Jaw "+s.vice].filter(Boolean).join(" · ");
     return `<div class="li"><div class="lt"><b>${esc(cardNoOf(s)||"—")}</b> ${esc(s.idText||"")}<div class="lm">${esc(meta)}${bad.length?`<br><span style="color:var(--err)">${esc(bad.join("; "))}</span>`:""}</div></div>`+
       `<input type="number" min="1" max="99" value="${e.copies}" data-copies="${i}" title="Copies">`+
       (e.key||!s.extrasKey||!keyState(s.extrasKey)?`<span></span>`:`<button class="x" data-relink="${i}" title="Use the current card data and extras instead of this fixed copy">↻</button>`)+
@@ -283,7 +299,7 @@ function refresh(){
   $("sheets").innerHTML=all.length?all.map((c,i)=>`<div class="sheet"><div class="sh">Sheet ${i+1} of ${all.length}</div>${sheetSVG(c,"screen")}</div>`).join(""):
     `<div class="sheet"><div class="sh">Preview</div>${sheetSVG([],"screen")}</div>`;
   if(corrOn()) msgs.push(["warn",`Printer correction from the Card Maker is on: printed sheets are scaled ${P.sy.toFixed(2)}% across and ${P.sx.toFixed(2)}% down (its across/down swapped for landscape).`]);
-  if(list.some(e=>cardProblems(e.state).length)) msgs.push(["err","Some cards have cuts that are off the arc or not numbers; fix them in the Card Maker."]);
+  if(list.some(e=>!isMicro(e)&&cardProblems(e.state).length)) msgs.push(["err","Some cards have cuts that are off the arc or not numbers; fix them in the Card Maker."]);
   $("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
   const pw=$("msgs").querySelector(".pend");   // the button that clears browser-only extras goes right in its message
   if(pw) pw.insertAdjacentHTML("beforeend",` <button type="button" class="forget2" style="margin-left:6px;padding:2px 10px">Forget browser extras</button>`);
@@ -306,6 +322,11 @@ $("btnForget").onclick=()=>{ if(!confirm(`Forget the extras changes kept only in
   discardPending(); list=list.map(relink); $("findFilter").innerHTML=findFilterOptions(); saveList(); refresh(); };
 $("btnClear").onclick=()=>{ if(list.length&&confirm("Remove every card from the print list?")){ list=[]; saveList(); refresh(); } };
 $("btnCurrent").onclick=()=>{ const s=makerState(); if(!s) return alert("No Card Maker card found. Open the Card Maker in this browser first (from the same folder)."); addCard(s,linkKey(s)); };
+$("btnMicro").onclick=()=>{ let m=null; try{ m=JSON.parse(localStorage.getItem("hpcMicroCurrent")||"null"); }catch(e){}
+  if(!m||!m.svg) return alert("No Micrometer card found. Open the Micrometer Card page in this browser first (from the same folder).");
+  list.push({micro:m,copies:1}); saveList(); refresh(); };
+// The Micrometer Card page's "Add to Print List" adds to the stored list; pick that up straight away if this page is open.
+window.addEventListener("storage",e=>{ if(e.key!=="hpcPrintList") return; try{ list=(JSON.parse(e.newValue||"[]")||[]).map(entryOf).map(relink); refresh(); }catch(err){} });
 $("btnFiles").onclick=()=>$("fileLoad").click();
 $("fileLoad").onchange=async e=>{ const bad=[];
   for(const fl of e.target.files){ try{ list.push({state:fixState(JSON.parse(await fl.text())),copies:1}); }catch(err){ bad.push(fl.name); } }
@@ -376,7 +397,7 @@ $("listName").oninput=e=>{ listName=e.target.value; saveList(); };
 $("btnSaveList").onclick=()=>{
   if(!list.length) return alert("The print list is empty.");
   const doc={type:"hpc-print-list", name:listName.trim(), savedWith:`${PRINT_PAGE_NAME} v${PRINT_PAGE_VERSION} (cards v${PAGE_VERSION})`, saved:today(),
-    cards:list.map(e=>({...(e.key?{key:e.key}:{}),copies:e.copies,title:[cardNoOf(e.state),e.state.idText].filter(Boolean).join(" · "),state:e.state}))};
+    cards:list.map(e=>isMicro(e)?{copies:e.copies,title:[e.micro.id,e.micro.title].filter(Boolean).join(" · "),micro:e.micro}:({...(e.key?{key:e.key}:{}),copies:e.copies,title:[cardNoOf(e.state),e.state.idText].filter(Boolean).join(" · "),state:e.state}))};
   download((listName.trim()?listName.trim().replace(/[^\w.-]+/g,"_"):"Print_list_"+today())+".hpclist.json",JSON.stringify(doc,null,1),"application/json"); };
 $("btnOpenList").onclick=()=>$("listFile").click();
 $("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value=""; if(!fl) return;
@@ -384,6 +405,7 @@ $("listFile").onchange=async e=>{ const fl=e.target.files[0]; e.target.value="";
   catch(err){ return alert("Could not read that print list: "+err.message); }
   const notes=[], cards=[];
   doc.cards.forEach((c,i)=>{ try{
+    if(isMicro(c)){ cards.push({micro:c.micro,copies:copiesOf(c.copies)}); return; }
     if(c.key) c.key=cardKey(String(c.key));   // built-in card keys from before cards v1.37
     let state=c.key?keyState(c.key):null;
     if(c.key&&!state) notes.push(`${c.title||c.key}: no longer in the card data, so the saved copy is used.`);

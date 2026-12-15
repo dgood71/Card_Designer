@@ -57,6 +57,7 @@
   <span class="sp"></span>
   <button id="btnSvg">Download SVG</button>
   <button id="btnPdf">Download PDF</button>
+  <button id="btnAddList" title="Add this card to the Print List (two cards to a sheet). Open the Print List from the launcher to print it.">Add to Print List</button>
   <button id="btnPrint" class="primary">Print card</button>
 </header>
 <main>
@@ -300,7 +301,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs.
-const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.13";
+const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.14";
 // Change log:
 //   1.0  2026-11-20  First versioned release. Same template and formulas (the original scale) as Card Maker 1.0; built-in HPC micrometer cards
 //                    CMMI, CMMM, CMBI, CMRT, CMRM, CMHT, CMHM; shoulder, black (horseshoe) and red tip stops;
@@ -334,6 +335,7 @@ const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.13";
 //   1.12 2026-12-11  Bottom corners rounded like HPC's cards (12 pt radius); the bottom-edge text moved in to clear them.
 //   1.13 2026-12-14  One scale only: the original scale is gone, every card uses the HPC scale, and the scale name is no
 //                    longer printed (bottom-right corner, small print). Tick positions unchanged.
+//   1.14 2026-12-15  "Add to Print List": puts this card on the Print List, which prints two to a landscape sheet.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 function versionSVG(){ return `<g font-size="5" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="50" y="422">${esc(versionText())}</text></g>`; }
@@ -645,10 +647,15 @@ function buildSVG(mode="screen"){
   const sx=P.sx/100, sy=P.sy/100, x0=306, y0=396;   // printer correction scales about the page centre
   const tf = mode==="print" && (sx!==1||sy!==1) ? ` transform="translate(${x0} ${y0}) scale(${sx} ${sy}) translate(${-x0} ${-y0})"` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${size}><rect x="0" y="0" width="612" height="792" fill="#fff"/><g${tf}><g transform="translate(0 ${f(sh)})">`+
-    `<path d="${G.outline}" fill="none" stroke="#000" stroke-width="${G.stroke}"/>`+versionSVG()+
-    (sc.d.err||sc.s.err?"":headerSVG(sc))+(S.arcs?arcsSVG():"")+scaleSVG("depth",sc.d)+scaleSVG("space",sc.s)+
-    (withRuler?rulerSVG("h"):"")+`</g>`+(withRuler?rulerSVG("v"):"")+`</g></svg>`;
+    microBody(sc)+(withRuler?rulerSVG("h"):"")+`</g>`+(withRuler?rulerSVG("v"):"")+`</g></svg>`;
 }
+// The card itself (outline, bottom text, header, arcs, scales) in page coordinates - what the Print List places on its sheets.
+function microBody(sc){ sc=sc||{d:scale("depth"),s:scale("space")};
+  return `<path d="${G.outline}" fill="none" stroke="#000" stroke-width="${G.stroke}"/>`+versionSVG()+
+    (sc.d.err||sc.s.err?"":headerSVG(sc))+(S.arcs?arcsSVG():"")+scaleSVG("depth",sc.d)+scaleSVG("space",sc.s); }
+// This card as a Print List entry (v1.14): kept in the browser for the Print List's "Add Micrometer Card's current card",
+// and appended to the stored print list by "Add to Print List".
+function microEntry(){ const t=titles(); return {id:"CMM "+S.cardId, title:t.filter(Boolean).slice(0,2).join(" · "), info:`Vice ${S.vice} · ${STOP_NAME[S.stop]||S.stop} · ${S.unit==="in"?"inch":"metric"}`, svg:microBody()}; }
 
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
@@ -677,6 +684,7 @@ function render(){
   if(P.sx!==100||P.sy!==100) msgs.push(["warn",`Printer correction on: prints scaled ${P.sx.toFixed(2)}% across, ${P.sy.toFixed(2)}% down.`]);
   $("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");
   try{localStorage.setItem("hpcMicroCard",JSON.stringify(S));}catch(e){}
+  try{localStorage.setItem("hpcMicroCurrent",JSON.stringify(microEntry()));}catch(e){}
 }
 document.addEventListener("input",e=>{
   const t=e.target;
@@ -703,6 +711,10 @@ $("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent=
     download(microName()+(scaled?"_printer-corrected":"")+".pdf", await svgToPdf(buildSVG(scaled?"print":"svg"),titles()[0]),"application/pdf"); }
   catch(err){ alert("Could not make the PDF: "+err.message); }
   finally{ b.disabled=false; b.textContent="Download PDF"; } };
+$("btnAddList").onclick=()=>{ let L=[]; try{ L=JSON.parse(localStorage.getItem("hpcPrintList")||"[]")||[]; }catch(e){}
+  const m=microEntry();
+  L.push({micro:m,copies:1}); try{ localStorage.setItem("hpcPrintList",JSON.stringify(L)); }catch(e){ return alert("Could not add it: this browser isn't keeping page data."); }
+  const n=L.reduce((a,e)=>a+(+e.copies||1),0); alert(`${m.id} added to the Print List (${n} card${n===1?"":"s"} on it). Open the Print List from the launcher to print.`); };
 $("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
 window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });
 
