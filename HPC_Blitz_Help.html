@@ -114,20 +114,21 @@
   <p>Keep all of these together in one folder. The pages find each other and their data by name.</p>
   <table>
     <tr><th>File</th><th>What it is</th><th>Edit it?</th></tr>
+    <tr><td><code>index.html</code></td><td>Opens the launcher (the website's home page).</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Launcher.html</code></td><td>The start page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Help.html</code></td><td>This guide.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Card_Maker.html</code></td><td>The Card Maker page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Card_Print.html</code></td><td>The Print List page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Micrometer_Card.html</code></td><td>The Micrometer Card page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Blank_Card.html</code></td><td>The Blank Card page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Card_Editor.html</code></td><td>The Database Editor page.</td><td>No</td></tr>
     <tr><td><code>HPC_Card_Render.js</code></td><td>Shared card drawing, PDF writer, card finder and card rules used by the Card Maker, the Print List and the launcher. Both pages draw identical cards because they share it.</td><td>No</td></tr>
     <tr><td><code>Blitz_Card_Database.json</code></td><td><b>The card database</b> - every card, one record per card, merged from all sources, each with its permanent <b>card #</b>. This is the master copy, kept by the <a href="#editor">Database Editor</a>. See <a href="#data">The card database</a>.</td><td>Only with the editor (or very carefully by hand)</td></tr>
     <tr><td><code>Blitz_Card_Database.js</code></td><td>The same records, in the form the pages can load. Written together with the master.</td><td>No</td></tr>
     <tr><td><code>Blitz_Card_KeyMap.js</code></td><td>Translates card keys saved before the database (old print lists, designs, extras: <code>dsd:40</code>, <code>card:C45</code>…) to card numbers.</td><td>No</td></tr>
     <tr><td><code>HPC_Card_Extras.js</code></td><td>Your changes to cards: titles, series lists, headings, notes, cut labels, finder category, widen lines. Written by <span class="ui">Save to extras</span>, or by hand.</td><td>Yes, carefully (see <a href="#cm-extras-file">format</a>)</td></tr>
-    <tr><td><code>Reference_Cards\Card_Database_Sources.jsonl</code></td><td><b>Private:</b> for every card #, where its data came from (source references, pages, original values). Not part of the database - for tracing a card back to its original.</td><td>No</td></tr>
-    <tr><td><code>Reference_Cards\Card_Database_Excluded.jsonl</code></td><td>Source data left out of the database (custom Jaw C / D, stops a Blitz card can't show, entries that looked wrong), with the reason - kept in case it's needed.</td><td>No</td></tr>
-    <tr><td><code>dsd_*.py</code>, <code>gcode_import.py</code>, <code>dsd_custom.json</code>, <code>HPC_Card_Data.js</code>, <code>HPC_GCode_Data.js</code>, <code>HPC_Framon_Data.js</code></td><td>The import tools and data files the database was built from (December 2026). The pages no longer use them; kept for the record.</td><td>No</td></tr>
+    <tr><td><code>*.hpccard.json</code>, <code>*.hpclist.json</code></td><td>Saved card designs and print lists (Card Maker: Save design; Print List: Save list).</td><td>No</td></tr>
+    <tr><td><code>Database_backups\</code></td><td>Made by the Database Editor in your folder: a copy of the database (and extras) from before each session's first save.</td><td>Delete old copies</td></tr>
   </table>
 </section>
 
@@ -259,7 +260,7 @@
   <h3 id="cm-output">Print, PDF and SVG</h3>
   <ul>
     <li><span class="btn blue">Print card</span> prints the card on a portrait letter page, centred top to bottom (with the ruler on, card and rulers are centred together). The printer correction is applied.</li>
-    <li><span class="btn">Download PDF</span> saves a vector PDF at true size (or printer-corrected, if you tick <span class="ui">Also apply this correction to downloaded PDFs</span>). Named from the card number, e.g. <code>C45_HPC.pdf</code>.</li>
+    <li><span class="btn">Download PDF</span> saves a vector PDF at true size (or printer-corrected, if you tick <span class="ui">Also apply this correction to downloaded PDFs</span>). Named from the card number, e.g. <code>Card_52_C45.pdf</code>.</li>
     <li><span class="btn">Download SVG</span> saves the drawing as an SVG file, always true size - useful for laser cutters or other software.</li>
     <li>The card's bottom-left corner carries the card version and print date; the bottom-right the card # and the DSD # (if any).</li>
   </ul>
@@ -285,7 +286,7 @@
   <p><span class="btn">New blank</span> starts an empty card (it asks first).</p>
 
   <h3 id="cm-extras">Extras - keeping your changes to a card</h3>
-  <p>The card data comes from HPC's listing and is rebuilt by the Python script, so you never edit it directly. Instead, your changes to a card are kept in <code>HPC_Card_Extras.js</code> and laid over the data every time the card is loaded - in the Card Maker, the Print List and the launcher.</p>
+  <p>Card values live in the card database (edited in the <a href="#editor">Database Editor</a>). Changes to how a card looks are kept in <code>HPC_Card_Extras.js</code> and laid over the data every time the card is loaded - in the Card Maker, the Print List and the launcher.</p>
   <h4>What extras can hold</h4>
   <p>Title · series list · column headings · card notes · cut labels (renaming cut numbers) · finder category · widen lines. (Cut <i>values</i>, cutter, jaw, stop and tick shifts can't go in extras - see <a href="#cm-howto">recipes</a>.)</p>
   <h4>Saving to extras</h4>
@@ -319,11 +320,11 @@
   <div class="warn">One misplaced comma stops the whole extras file loading, and then no extras apply anywhere. The pages say so in red ("HPC_Card_Extras.js … can't be read"), and Save to extras refuses to overwrite the file until it's fixed. Each entry ends with <code>},</code> - check the line you last changed for a doubled or missing comma, quote or bracket.</div>
 
   <h3 id="cm-category">Locks &amp; vehicles</h3>
-  <p>The data holds both lock cards and vehicle cards (automotive, motorcycle / powersport, marine, truck / RV). The finder shows Locks by default. Vehicle cards were sorted by words in their titles (makes such as FORD, HONDA, KAWASAKI; words such as TRUCK, MARINE, TRUNK, IGNITION) - <code>dsd_vehicles_review.txt</code> lists each vehicle card and the word that sorted it.</p>
+  <p>The data holds both lock cards and vehicle cards (automotive, motorcycle / powersport, marine, truck / RV). The finder shows Locks by default. Vehicle cards were sorted by words in their titles (makes such as FORD, HONDA, KAWASAKI; words such as TRUCK, MARINE, TRUNK, IGNITION).</p>
   <p><b>To move a card that's in the wrong group:</b> load it (set the finder filter to the group it's in now), change <span class="ui">Finder category</span>, then <span class="btn">Save to extras</span> or <span class="btn">Copy extras line</span>. It moves at once, no rebuild needed. For a permanent fix, change the card's category in the <a href="#editor">Database Editor</a>.</p>
 
   <h3 id="cm-custom">Adding and changing cards</h3>
-  <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>. (The old <span class="ui">Copy as custom card</span> / <code>dsd_custom.json</code> route is retired; your own cards from it are in the database, source 8.)</p>
+  <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>.</p>
 
   <h3 id="cm-calib">Scale &amp; calibration</h3>
   <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces.</p>
@@ -341,7 +342,7 @@
     <tr><td>Add widen lines to a card</td><td>Set <span class="ui">Widen lines</span> in the <a href="#editor">Database Editor</a> (permanent). In the Card Maker, ticking <span class="ui">Wide-cut side lines</span> and saving to extras overrides the database for that card.</td></tr>
     <tr><td>Move a card between Locks and Vehicles</td><td>Change <span class="ui">Finder category</span>, save to extras.</td></tr>
     <tr><td>Fix a wrong cut value, or add a card</td><td>In the <a href="#editor">Database Editor</a>.</td></tr>
-    <tr><td>Trace a printed card back</td><td>Type its card # (bottom right) in the finder. The private file <code>Reference_Cards\Card_Database_Sources.jsonl</code> says where that card's data came from.</td></tr>
+    <tr><td>Trace a printed card back</td><td>Type its card # (bottom right) in the finder, or in the Database Editor's search.</td></tr>
     <tr><td>Print a card for a machine that reads slightly off</td><td>Set a depth/space tick shift (the card will say NON-STANDARD TICK MARKS); keep it as a design.</td></tr>
     <tr><td>Print lots of cards</td><td>Use the <a href="#print">Print List</a>.</td></tr>
   </table>
@@ -350,17 +351,17 @@
 <section id="data">
   <a class="top" href="#overview">top ↑</a>
   <h2>The card database</h2>
-  <p>Every card comes from <code>Blitz_Card_Database.json</code> (the pages load the copy <code>Blitz_Card_Database.js</code>). It was built in December 2026 by merging all the card data collected so far into one record per card: the DSD listing, the GeneriCard collection, the Framon charts and your own cards. A card found in several sources is one record; when the sources disagreed, the DSD listing's values were kept first, then Framon's, then the GeneriCard's, and the card is marked <b>needs review</b> with the other values kept in its info.</p>
+  <p>Every card comes from <code>Blitz_Card_Database.json</code> (the pages load the copy <code>Blitz_Card_Database.js</code>). It was built in December 2026 by merging card data from several sources into one record per card. A card found in more than one source is one record; where the sources disagreed, the card is marked <b>needs review</b> and the other values are kept in its info.</p>
   <h3 id="py-fields">Fields of a card record</h3>
   <table>
     <tr><th>Field</th><th>Meaning</th></tr>
     <tr><td><code>id</code></td><td>The <b>card #</b>: our own permanent number. Never changed or reused (a card that's no longer wanted is marked <code>retired</code>, not deleted). Printed on every card. The file header's <code>nextId</code> is the next free number.</td></tr>
     <tr><td><code>status</code></td><td><code>imported</code> (as merged), <code>needs review</code>, <code>verified</code> (checked by you), <code>retired</code>.</td></tr>
     <tr><td><code>flags</code></td><td>Why a card needs review: <code>jaw differs</code>, <code>cutter differs</code>, <code>depths differ</code> (between sources), <code>tip stop unknown</code>, <code>as printed - check</code> (a likely misprint kept as printed), <code>check values</code>; and <code>jaw from depth rule</code> (jaw set by the rule: any depth .140 or less = Jaw B).</td></tr>
-    <tr><td><code>source</code></td><td>Where the data came from, as one number: 1 = DSD listing, 2 = GeneriCard, 4 = Framon chart, 8 = your own card, added together (3 = DSD + GeneriCard, 7 = all three).</td></tr>
+    <tr><td><code>source</code></td><td>Where the data came from, as one number: 1, 2 and 4 = sources A, B and C, 8 = your own card, added together (3 = A + B, 7 = all three).</td></tr>
     <tr><td><code>dsd</code>, <code>blitz</code>, <code>ilco</code></td><td>DSD #, Blitz card # and Ilco card # (several, comma separated, when merged records had different ones). Blank if none.</td></tr>
     <tr><td><code>category</code></td><td><code>lock</code>, <code>auto</code>, <code>moto</code>, <code>marine</code>, <code>truck</code> (where the card shows in the finder).</td></tr>
-    <tr><td><code>maker</code>, <code>title</code>, <code>aliases</code>, <code>models</code></td><td>Manufacturer, when a source listed it separately (the GeneriCard and Framon data did; the DSD listing puts it in the title, so DSD-only cards have it blank). The card title, other names the card is known by, models. Only the title prints; the rest are searched.</td></tr>
+    <tr><td><code>maker</code>, <code>title</code>, <code>aliases</code>, <code>models</code></td><td>Manufacturer, when a source listed it separately (blank when the maker is only in the title). The card title, other names the card is known by, models. Only the title prints; the rest are searched.</td></tr>
     <tr><td><code>blanks</code></td><td>Key blanks, separated by semicolons; each prints on its own row of the Key Blank column (up to 12). Commas are part of the text, so "1069E, 1069FL" is one row. Manufacturers' numbers vary; blanks never make a separate card.</td></tr>
     <tr><td><code>series</code></td><td>The Series column, separated by semicolons, printed row by row beside the key blanks. An empty entry (<code>A; ; C</code>) leaves that row's cell empty so the two columns line up. (An extras series list replaces both columns.)</td></tr>
     <tr><td><code>jaw</code>, <code>stop</code>, <code>cutter</code></td><td>Jaw A / B; key stop <code>shoulder</code>, <code>tip</code> (black horseshoe), <code>red</code>, or <code>tip?</code> (a tip stop is needed but which one isn't known - needs review); cutter. Blank = not known.</td></tr>
@@ -373,7 +374,6 @@
     <tr><td><code>info</code></td><td>Not printed: other sources' values, differences, code-book references, as-printed remarks.</td></tr>
     <tr><td><code>updated</code></td><td>Date the record last changed.</td></tr>
   </table>
-  <p>Data that couldn't go on a card (custom Jaw C / D, stops a Blitz card can't show, key-tip setups) or that looked wrong is kept in <code>Reference_Cards\Card_Database_Excluded.jsonl</code> with the reason. Where every card's data came from is kept privately in <code>Reference_Cards\Card_Database_Sources.jsonl</code>.</p>
 </section>
 
 <section id="editor">
@@ -395,7 +395,7 @@
     <li><b>Chrome or Edge:</b> the first Save asks for the folder: pick <b>Card_Designer</b> and allow editing. The folder is remembered; later Saves write straight to it. When the editor is opened again the browser may ask once to allow editing (one click).  <span class="btn">Folder…</span> picks a different folder.</li>
     <li><b>Other browsers</b> can't write into a folder: Save downloads the two files to copy into Card_Designer.</li>
     <li>Each session's first save keeps a copy of the file it replaces in <code>Database_backups\</code> (date and time in the name). Delete old copies whenever you like.</li>
-    <li>If the file in the folder changed after the editor was opened (another editor window, or a build tool), Save stops and asks before replacing it.</li>
+    <li>If the file in the folder changed after the editor was opened (for example another editor window), Save stops and asks before replacing it.</li>
     <li>Other open pages (Card Maker, Print List) pick up the changes when reloaded.</li>
   </ul>
   <h3>Extras</h3>

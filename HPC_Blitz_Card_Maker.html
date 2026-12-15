@@ -466,7 +466,7 @@ const STOP_GAUGE={shoulder:"1",red:"8",tip:"9"};
 function customRecord(){
   const num=d=>parseInt(String(d).replace(/\D/g,""),10)||0;
   const mine=DSD.find(r=>r.custom&&r.dsd===String(S.dsd||"").trim());   // already one of your own cards: same number
-  const dsd=mine?mine.dsd:String(Math.max(8999,...DSD.map(r=>num(r.dsd)).filter(n=>n>=9000&&n<10000))+1);   // own cards: 9000-9999 (10000+ GeneriCards, 30000+ Framon)
+  const dsd=mine?mine.dsd:String(Math.max(8999,...DSD.map(r=>num(r.dsd)).filter(n=>n>=9000&&n<10000))+1);   // own cards: 9000-9999
   const blitz=(String(S.cardNo||"").match(/HPC #:\s*(\S+)/)||[])[1]||"";
   const cuts=(rows,unit)=>rows.map(([l,v])=>{ const mm=parseVal(v,unit); return mm==null||isNaN(mm)?null:[String(l).trim(),(mm/25.4).toFixed(3).replace(/^0\./,".")]; }).filter(Boolean);
   const rec={dsd,blitz,title:String(S.idText||"").trim(),cutter:String(S.cutter||"").trim(),jaw:S.vice,gauge:STOP_GAUGE[S.stop]||"1",punchCard:"",page:0,
@@ -563,7 +563,7 @@ $("findList").addEventListener("mousedown",e=>{ const fi=e.target.closest(".fi")
 document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("findList").hidden=true; });
 function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 const fname=()=>(S.cardId?"Card_"+S.cardId+(S.cardNo&&/HPC #:\s*\S/.test(S.cardNo)?"_"+S.cardNo.replace(/^\s*HPC #:\s*([^,\s]+).*$/,"$1"):""):String(S.cardNo||"").replace(/^\s*HPC #:\s*(\S+).*$/,"$1").replace(/^\s*DSD #:\s*(\S+).*$/,"DSD_$1").replace(/^\s*(?:HPC|DSD) #:\s*$/,"").trim()||(S.source&&S.source.dsd?"DSD_"+S.source.dsd:"")||S.idText||"card").replace(/[^\w.-]+/g,"_");
-const scaleTag=()=>"";   // (file names ended _HPC / _Instacode while there were two scales)
+const scaleTag=()=>"";   // (file names used to end in the scale name)
 $("btnSvg").onclick=()=>download(fname()+scaleTag()+".svg",buildSVG("svg"),"image/svg+xml");
 // PDF: true size unless the user chose to apply the printer correction to PDFs as well.
 const pdfScaled=()=>{try{return localStorage.getItem("hpcPdfScale")==="1";}catch(e){return false;}};

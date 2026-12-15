@@ -1,6 +1,6 @@
 # HPC Blitz Card Creator - what goes into the Git repository (and the GitHub Pages site).
 # Everything is left out unless it is listed below with "!", so private or copyrighted files
-# (Reference_Cards, backups, scans, build tools, notes) can't be uploaded by accident.
+# (reference material, backups, build tools, notes) can't be uploaded by accident.
 # To publish another file, add a "!" line for it.
 *
 
@@ -35,6 +35,6 @@
 !*.hpccard.json
 !*.hpclist.json
 
-# Left out on purpose (not listed above): Reference_Cards\ (scans, source data, private sources file),
+# Left out on purpose (not listed above): Reference_Cards\ (private reference material),
 # Database_backups\, Archived\, Generated_Cards\, Claude outputs\, PLANNING_NOTES.md, the Python
-# build/import tools and their data (dsd_*.py, dsd_*.json, gcode_*), and temporary files such as *.crswap.
+# build/import tools and their data, and temporary files such as *.crswap.

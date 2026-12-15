@@ -177,12 +177,12 @@ const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.55";
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
 const EXTRAS_EDITING=true;
 // Change log:
-//   1.0  2026-11-20  First versioned release. Card template and tick formulas ("Instacode scale");
+//   1.0  2026-11-20  First versioned release. Card template and tick formulas (the original scale);
 //                    shoulder, black (horseshoe) and red tip stops; Vice A/B; optional wide-cut lines;
 //                    "Key Blank" column; printer scale correction; PDF download.
-//   1.1  2026-11-20  Added the "HPC scale" beside the Instacode scale:
+//   1.1  2026-11-20  Added the "HPC scale" beside the original scale:
 //                    own rates, zeros and arc-centre positions, separate Vice B depth geometry. The scale in use is printed
-//                    on the card's bottom-right corner. Instacode-scale output is unchanged from 1.0.
+//                    on the card's bottom-right corner. Original-scale output is unchanged from 1.0.
 //   1.2  2026-11-20  Fix: the Spaces/Depths Units dropdowns now convert the entered values (mm <-> inches) instead of
 //                    re-reading the same numbers in the new unit, which moved every tick. Ticks no longer move on a units change.
 //   1.3  2026-11-24  HPC scale: tip-stop zeros updated (horseshoe -107.19, red -59.88; were -107.22 / -59.87).
@@ -196,7 +196,7 @@ const EXTRAS_EDITING=true;
 //   1.6  2026-11-24  C31X preset: widen lines on every space (0.085" side-line distance, as on HPC's C31X), including
 //                    cut 1, which is widened by hand with a file because it sits so close to the shoulder.
 //   1.7  2026-11-24  Card finder replaces the reference-card dropdown: full-text search of the 12 standard cards plus
-//                    HPC's DSD listing (HPC_Card_Data.js, 773 non-vehicle records; optional). A DSD card prints its title,
+//                    the DSD card data (773 non-vehicle records; optional). A DSD card prints its title,
 //                    DSD #, Blitz card, gauge ref and punch card in the note area. Tick formulas unchanged.
 //   1.8  2026-11-24  Gauge refs 6 and 7 confirmed as the same stops as 8 (red) and 9 (horseshoe); their warning removed.
 //   1.9  2026-11-24  The page always opens on the HPC scale; new and unrecognised designs default to it too.
@@ -255,7 +255,7 @@ const EXTRAS_EDITING=true;
 //   1.34 2026-12-07  Large title: the title sits at the top of its taller row (readable with the card in the machine),
 //                    not centred. Jaw B depth scale drawn on the Jaw A arc: arc, end dots and tick lengths as Jaw A, each
 //                    tick moved along its own pointer line (the ray from the Jaw A arc centre, the machine's pivot) so
-//                    every cut reads exactly as before. Instacode scale (one arc for both jaws) unchanged.
+//                    every cut reads exactly as before. Original scale (one arc for both jaws) unchanged.
 //   1.35 2026-12-07  Large title adds 1/2" (was 1/4"), all of it to the title row; the rest of the card is unchanged.
 //                    On a portrait sheet the whole drawing (card and rulers) moves 1/4" down the page so the card's top
 //                    edge stays 1/3" from the paper's edge, where printers can reach.
@@ -276,13 +276,8 @@ const EXTRAS_EDITING=true;
 //                    series, notes and widen lines) to paste in before running dsd_build.py. No change to printed cards.
 //   1.42 2026-12-08  Card Maker: the orange end-of-arc warning now appears only when a tick runs into, or comes within 1 pt
 //                    of, the dot at the end of its arc (was: any tick within 4° / 3° of the end). No change to printed cards.
-//   1.43 2026-12-08  GeneriCard cards: HPC_GCode_Data.js (from gcode_import.py) is loaded beside HPC's data - 1,940 cards
-//                    numbered 10000+ (C####) / 20000+ (A####), card panel "GC #: C0045" when there is no HPC #, notes line
-//                    "GeneriCard C0045 · Ilco # · blank · CTC/INC". HPC cards a GeneriCard matches exactly are also found by
-//                    its GC / Ilco number. No change to existing cards.
-//   1.44 2026-12-09  Framon cards: HPC_Framon_Data.js (from the Framon chart) is loaded too - 204 cards numbered 30000+,
-//                    panel "Framon FR0001", notes with the Framon id / page / blank and a reminder that jaw, stop and cutter
-//                    are assumed. Cards that a Framon entry matches are found by its Framon id. No change to existing cards.
+//   1.43 2026-12-08  More card data loaded beside the DSD cards (numbered 10000+). No change to existing cards.
+//   1.44 2026-12-09  More card data loaded (numbered 30000+). No change to existing cards.
 //   1.45 2026-12-09  Card database: every card now comes from Blitz_Card_Database.js (one record per card, merged from all
 //                    sources) instead of the three source files. Cards print "Card #N" (the permanent card number) and the first
 //                    DSD # bottom right; the panel shows the HPC # when there is one. Key blanks go in the Key Blank column, the
@@ -308,7 +303,7 @@ const EXTRAS_EDITING=true;
 //   1.53 2026-12-11  Bottom corners rounded like HPC's own cards (12 pt radius); the bottom-edge text keeps clear of them.
 //                    Depth and space tick numbers moved in to half their old gap from the tick ends (2.6 pt), each number placed
 //                    by its own size and angle so the gap is the same all round the arc; easier to read in the machine.
-//   1.54 2026-12-14  One scale only: the Instacode scale is gone, every card uses the HPC scale, and "HPC scale" is no longer
+//   1.54 2026-12-14  One scale only: the original scale is gone, every card uses the HPC scale, and "HPC scale" is no longer
 //                    printed in the bottom-right corner (it shows the card # and DSD # only). Tick positions unchanged.
 //   1.55 2026-12-14  Values can be edited in millimetres (Card Maker and Database Editor, one remembered choice). The printed
 //                    card doesn't depend on that choice: cut-to-cut and depth increment are worked out the same way for
@@ -405,7 +400,7 @@ function fixState(s){
   if(s&&s.dsd==null) s.dsd=String((s.source&&s.source.dsd)||((s.cardNo||"").match(/DSD #:\s*(\S+)/)||[])[1]||"");   // before v1.21
   s=Object.assign(blankState(),s);
   s.extrasKey=cardKey(s.extrasKey||"");   // keys from before the card database (v1.45) are translated
-  delete s.cal; s.scale="hpc";   // one scale only (v1.54): designs saved on the old Instacode scale open on the HPC scale
+  delete s.cal; s.scale="hpc";   // one scale only (v1.54): designs saved on the old original scale open on the HPC scale
   const base=freshCals(), given=s.cals||{}; s.cals={};
   for(const k in base) s.cals[k]=Object.assign(base[k], given[k]||{});
   upgradeCals(s.cals);
