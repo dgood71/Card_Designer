@@ -99,7 +99,7 @@
 
 <section id="overview">
   <h2>What this is</h2>
-  <p>HPC Blitz Card Creator is a set of web pages that run straight from a folder on your computer - no installation, no internet connection, no server - or from the project's website, where they work the same way. Open a page in your browser, pick or build a card, and print it. The cards are drawn to the geometry of the HPC Blitz 1200 so the tick marks line up with the machine's tracer and pointer.</p>
+  <p>HPC Blitz Card Creator is a set of web pages that run straight from a folder on your computer - no installation, no internet connection, no server - or from the project's website. The website is <b>read-only</b>: finding, previewing and printing all work there, but the Database Editor can't save and the Card Maker's Save to extras is off. To edit, download the files (the launcher's <span class="btn">Download ZIP</span>), unpack them to a folder and open them from there. Open a page in your browser, pick or build a card, and print it. The cards are drawn to the geometry of the HPC Blitz 1200 so the tick marks line up with the machine's tracer and pointer.</p>
   <table>
     <tr><th>Page</th><th>What it's for</th></tr>
     <tr><td><a href="#launcher">Launcher</a></td><td>Start page: a short description of each tool with buttons to open them, plus a check that the data files are present. Bookmark this one.</td></tr>
@@ -165,6 +165,7 @@
   <ul>
     <li><b>Top banner:</b> the counts of DSD lock cards, vehicle cards and cards with extras, and the card version - all read live from your files. On the right, three real cards drawn by the same code as the Card Maker (or your machine photo, if <code>Blitz_Machine.jpg</code> or <code>.png</code> is in the folder).</li>
     <li><b>Tool panels:</b> each tool with a short description and an <span class="btn blue">Open …</span> button. Each opens in a new tab, so the launcher stays put; the <span class="btn">⌂ Launcher</span> button on every page comes back to it in that tab.</li>
+    <li><b>Online, or on your own computer:</b> links to the project on GitHub and a <span class="btn">Download ZIP</span> of every file. On the website it explains that editing is off online; opened from your own copy, it says editing is enabled.</li>
     <li><b>Help &amp; documentation:</b> opens this guide.</li>
     <li><b>Files in this folder:</b> shows <span style="color:#067647">✓ found</span>, <span style="color:#b42318">missing</span> or <span style="color:#b42318">can't be read</span> for the four script files the pages load (drawing code, database, key map, extras). "Can't be read" means the file is there but has an error in it - most often a stray or missing comma in <code>HPC_Card_Extras.js</code> after a hand edit.</li>
     <li><b>Printing tips:</b> a reminder of the essentials.</li>
@@ -395,6 +396,7 @@
     <li><span class="btn">Mark verified</span> sets the status to verified and clears the review reasons. <span class="btn">Retire</span> keeps the card with status retired (its number is never reused): it no longer shows in the Card Maker / Print List finder or the Launcher counts, but print lists and designs that already name it still draw it. The editor always lists every card. <span class="btn">Duplicate</span> and <span class="btn">+ New card</span> take the next card # from <code>nextId</code>. <span class="btn">Undo changes</span> puts the card back as last saved.</li>
   </ul>
   <h3>Saving</h3>
+  <p><b>Online, the Database Editor is read-only:</b> you can browse every card and try edits in the preview, but Save is off (an orange banner says so). Saving works in a copy of the files on your computer.</p>
   <p><span class="btn">Save</span> (or Ctrl+S) writes every change to <code>Blitz_Card_Database.json</code> and its copy <code>Blitz_Card_Database.js</code> together, and sets each changed card's <code>updated</code> date. The button turns orange and counts the cards changed but not saved; the page warns before closing with unsaved changes.</p>
   <ul>
     <li><b>Chrome or Edge:</b> the first Save asks for the folder: pick <b>Card_Designer</b> and allow editing. The folder is remembered; later Saves write straight to it. When the editor is opened again the browser may ask once to allow editing (one click).  <span class="btn">Folder…</span> picks a different folder.</li>
@@ -527,7 +529,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.55, Database Editor 2.0, Print List 1.12, Micrometer Card 1.14 and Blank Card 1.3 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.56, Database Editor 2.1, Print List 1.12, Micrometer Card 1.14 and Blank Card 1.3 (December 2026).</p>
 </section>
 
 </main>

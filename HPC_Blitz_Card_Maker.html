@@ -312,6 +312,7 @@ function render(){
   if(S.series.split(/\r?\n/).length>12) msgs.push(["warn","Only the first 12 series lines fit on the card."]);
   if(SCALES[S.scale].tipEstimated && S.stop!=="shoulder") msgs.push(["warn",`${SCALES[S.scale].label}: the ${S.stop==="red"?"red":"black (horseshoe)"} tip-stop zero is an estimate.`]);
   extrasMsgs(msgs);
+  if(ONLINE) msgs.push(["info","Online version: read-only, so Save to extras is off (designs, PDFs and printing work). To edit, use a copy of the files on your computer - see the launcher."]);
   $("btnExtras").disabled=$("btnExtrasCopy").disabled=!(S.extrasKey&&S.base);
   // (No "all clear" message: the messages area only shows information, warnings and problems.)
   $("msgs").innerHTML = msgs.map(([c,m])=>`<div class="${c}">${esc(m)}</div>`).join("");

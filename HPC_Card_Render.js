@@ -171,11 +171,13 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.55";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.56";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
-const EXTRAS_EDITING=true;
+// v1.56: on the website (http/https) the pages are read-only - editing needs a copy of the files on your own computer.
+const ONLINE=/^https?:$/.test(location.protocol);
+const EXTRAS_EDITING=!ONLINE;
 // Change log:
 //   1.0  2026-11-20  First versioned release. Card template and tick formulas (the original scale);
 //                    shoulder, black (horseshoe) and red tip stops; Vice A/B; optional wide-cut lines;
@@ -308,6 +310,8 @@ const EXTRAS_EDITING=true;
 //   1.55 2026-12-14  Values can be edited in millimetres (Card Maker and Database Editor, one remembered choice). The printed
 //                    card doesn't depend on that choice: cut-to-cut and depth increment are worked out the same way for
 //                    both (mm first only when the step is a clean metric figure). Inch cards print exactly as before.
+//   1.56 2026-12-16  Online (opened from the website) the pages are read-only: no Save to extras, and the Database Editor
+//                    can't save. Opened from a copy of the files on your computer, everything works as before. Cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
