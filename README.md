@@ -12,6 +12,7 @@ Offline web pages for making, checking and printing depth & space code cards for
 | `HPC_Blitz_Card_Maker.html` | Find a card in the database and make, adjust, print or save it as PDF / SVG |
 | `HPC_Blitz_Card_Print.html` | Print any number of cards, two to a landscape sheet |
 | `HPC_Blitz_Card_Editor.html` | Database Editor: edit every field of every card, with a live card preview |
+| `HPC_Blitz_Card_Submit.html` | Submit a new card or a correction (opens a GitHub issue); maintainers review submissions here |
 | `HPC_Blitz_Micrometer_Card.html` | Micrometer cards for checking and setting up the machine |
 | `HPC_Blitz_Blank_Card.html` | A blank card for marking an unknown key by hand |
 | `HPC_Blitz_Help.html` | The user guide |
@@ -31,3 +32,7 @@ Print at **100% / actual size**. Each card can carry scale-check rulers; if they
 ## Saving changes
 
 The Database Editor and the Card Maker's *Save to extras* write files on your own computer (Chrome or Edge save straight into a folder you pick; other browsers download the files). Changes to the published site are made by committing the updated files to this repository.
+
+## Contributing cards
+
+Missing a card, or found a mistake? Open **Submit a card or correction** from the launcher (or `HPC_Blitz_Card_Submit.html`). It builds a GitHub issue with the card filled in; the maintainer checks it and adds it to the database.

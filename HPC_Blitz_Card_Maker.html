@@ -328,7 +328,7 @@ document.addEventListener("input",e=>{
   if(t.id==="editUnit"){   // v1.11: one page-wide choice (remembered), shared with the Database Editor
     editUnit=t.value==="mm"?"mm":"in"; try{ localStorage.setItem("hpcEditUnit",editUnit); }catch(e){}
     [["sfV",S.spaceUnit],["sfI",S.spaceUnit],["dfV",S.depthUnit],["dfI",S.depthUnit]].forEach(([id,from])=>{ const v=unitNum($(id).value,from,editUnit); if(v!=="") $(id).value=v; });
-    toEditUnit(); loadUI(); return;
+    toEditUnit(); loadUI(); syncMeasureUnit(); return;
   }
   if(FIELDS.includes(t.id)){S[t.id]=t.value; if(t.id==="stop"&&/^Align (Shoulder|Black tip stop|Red tip stop|tip stop)$/.test(S.align)){S.align={tip:"Align Black tip stop",red:"Align Red tip stop",tipq:"Align tip stop"}[t.value]||"Align Shoulder";$("align").value=S.align;}}
   else if(CALF[t.id]) cal()[CALF[t.id]]=t.value;
@@ -593,16 +593,17 @@ $("pSy").onchange=()=>setPrinter(P.sx,$("pSy").value);
 $("pReset").onclick=()=>{ setPrinter(100,100); $("pMh").value=""; $("pMv").value=""; };
 $("pApply").onclick=()=>{
   // The test print was made with the current correction, so the new factor = current × nominal ÷ measured.
-  const u=$("pUnit").value, k=u==="mm"?25.4:1;
-  const mh=Number($("pMh").value), mv=Number($("pMv").value);
-  const nh=RULER.h*k, nv=RULER.v*k;
+  const nm=rulerNominal(rulerUnit(),$("pUnit").value), mh=Number($("pMh").value), mv=Number($("pMv").value);
+  const nh=nm.h, nv=nm.v;
   if(!(mh>0)&&!(mv>0)) return alert("Enter at least one measured ruler length.");
   const sx = mh>0 ? P.sx*nh/mh : P.sx, sy = mv>0 ? P.sy*nv/mv : P.sy;
   if(Math.abs(sx-100)>10||Math.abs(sy-100)>10) return alert("That works out to more than 10% off. Check the measurement and its units, and that the page was printed at Actual size / 100%.");
   setPrinter(sx,sy); $("pMh").value=""; $("pMv").value="";
 };
-$("pUnit").onchange=()=>{ const mm=$("pUnit").value==="mm"; $("pLh").textContent=mm?`Horizontal ${RULER.h} in ruler measured (mm)`:`Horizontal ${RULER.h} in ruler measured (in)`; $("pLv").textContent=mm?`Vertical ${RULER.v} in ruler measured (mm)`:`Vertical ${RULER.v} in ruler measured (in)`; };
-printerUI(); $("pUnit").onchange();
+$("pUnit").onchange=()=>{ const t=rulerLabel(rulerUnit(),$("pUnit").value); $("pLh").textContent=t.h; $("pLv").textContent=t.v; };
+// Measure in the rulers' own unit by default (v1.57): follow it whenever the units choice changes.
+function syncMeasureUnit(){ $("pUnit").value=rulerUnit(); if($("pUnit").onchange) $("pUnit").onchange(); }
+printerUI(); syncMeasureUnit();
 
 // First visit: open on the Schlage C45 card (DSD #60) if the card data is there, otherwise a blank card.
 const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key===cardKey("dsd:60")&&!x.bad); return it?itemState(it):blankState(); };

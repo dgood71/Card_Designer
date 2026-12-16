@@ -135,7 +135,7 @@
     <label class="chk"><input type="checkbox" id="optBigTitle"> Print large title</label>
     <p class="hint" style="margin-top:0">Shared with the Card Maker: turning it on here turns it on there too.</p>
     <label>Scale-check ruler</label>
-    <select id="ruler"><option value="none">Do not print</option><option value="in">Inches (10 in across, 6 in down)</option><option value="mm">Millimetres (250 mm across, 150 mm down)</option></select>
+    <select id="ruler"><option value="none">Do not print</option><option value="on" id="rulerOn">Print</option></select>
     <p class="hint" id="pStatus"></p>
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="pPdf"> Also apply the printer correction to downloaded PDFs</label>
     <p class="hint">Print at <b>Actual size / 100%</b>, landscape, with margins set to None or Minimum.</p>
@@ -159,7 +159,7 @@
 // ================= PRINT LIST PAGE =================
 // Prints any number of cards two to a landscape letter sheet (a last odd card is centred on its own sheet). The cards are
 // drawn by HPC_Card_Render.js, the same code the Card Maker uses, so they print identically. This page edits nothing.
-const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.12";
+const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.13";
 // Change log:
 //   1.0  2026-12-04  First release: print list (finder, Card Maker's current card, design files; copies; reorder),
 //                    preview of every sheet, Print / PDF / SVG, large title (shared with the Card Maker), optional inch or
@@ -182,6 +182,7 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.12";
 //                    "Add Micrometer Card's current card"), printed two to a sheet like any card, exactly as drawn there.
 //   1.12 2026-12-16  Open list on the website offers the print lists published with the site (*.hpclist.json in the
 //                    GitHub repository), as well as a file from this computer. Opened from a folder it works as before.
+//   1.13 2026-12-16  The scale-check ruler prints in the units chosen for editing (inches or mm); the option is Print / Do not print.
 //   1.9  2026-12-09  Loads more card data (numbered 30000+).
 //   1.8  2026-12-08  The finder also searches more card data (numbered 10000+).
 //   1.7  2026-12-07  Linking compares a card with its data card as extras set it up (widen lines from extras count as the
@@ -234,7 +235,7 @@ function sheetSVG(cards,mode){
     const dy=(PH-(G.card.y1-G.card.y0))/2-G.card.y0, u="_m"+(microSeq++), svg=c.micro.svg.replace(/\bid="([^"]+)"/g,`id="$1${u}"`).replace(/href="#([^"]+)"/g,`href="#$1${u}"`);
     return `<g transform="translate(${f(s.dx)} ${f(dy)})">${svg}</g>`; }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" ${page?'width="11in" height="8.5in"':""}>`+
-    `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff"/><g${tf}>${body}${landscapeRulerSVG(ruler)}</g></svg>`;
+    `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff"/><g${tf}>${body}${landscapeRulerSVG(ruler==="on"?rulerUnit():"none")}</g></svg>`;
 }
 
 // ---------- Print list ----------
@@ -373,6 +374,8 @@ document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("f
 $("optBigTitle").checked=bigTitle;
 $("optBigTitle").onchange=e=>{ bigTitle=e.target.checked; try{localStorage.setItem("hpcBigTitle",bigTitle?"1":"0");}catch(_){} refresh(); };
 $("ruler").value="none";   // always opens on "Do not print"
+// v1.13: the ruler is printed in the units chosen for editing (Card Maker / Database Editor), like the other pages' rulers
+$("rulerOn").textContent=rulerUnit()==="mm"?"Print - millimetres (250 mm across, 150 mm down)":"Print - inches (10 in across, 6 in down)";
 $("ruler").onchange=e=>{ ruler=e.target.value; refresh(); };
 $("pPdf").checked=pdfScaled();
 $("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};

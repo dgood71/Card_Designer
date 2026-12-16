@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Blitz - Submit a Card</title>
+<style>
+  :root{--bg:#f4f5f7;--panel:#fff;--ink:#1d2330;--muted:#5f6b7a;--line:#d8dde4;--accent:#1f5fbf;--warn:#b54708;--warnbg:#fff4e5;--err:#b42318;--errbg:#fdecea;--ok:#067647;--okbg:#e6f4ea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{padding:10px 18px;background:#1d2330;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sp{flex:1}
+  header a{color:#c9d3e6;font-size:13px}
+  .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:#2c3446;border:1px solid #3b4560;color:#fff!important;text-decoration:none;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}
+  .home-btn:hover{border-color:#5b8def;background:#34405a}
+  .tabs{display:inline-flex;gap:4px}
+  .tabs button{background:#2c3446;border:1px solid #3b4560;color:#c9d3e6;padding:6px 14px;border-radius:6px;cursor:pointer;font:inherit}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .unitpick{display:inline-flex;align-items:center;gap:6px;margin:0;color:#c9d3e6;font-size:12.5px}
+  .unitpick select{width:auto;padding:3px 6px}
+  button,select,input,textarea{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 11px;border-radius:6px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:8px 18px}
+  main{display:grid;grid-template-columns:minmax(440px,560px) 1fr;gap:14px;padding:14px;align-items:start}
+  @media (max-width:1050px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .panel h2{font-size:12.5px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .panel h2 .sp{flex:1}
+  label{display:block;font-size:12px;color:var(--muted);margin:6px 0 2px}
+  input[type=text],select,textarea{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}
+  textarea{min-height:60px;font-size:13px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+  .intro{font-size:13.5px;margin:0 0 6px}
+  .kind{display:flex;gap:16px;margin:4px 0 2px}
+  .kind label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--ink)}
+  .chg input,.chg select,.chg textarea{border-color:#e8a33d;background:#fffaf0}
+  /* finder */
+  .finder{position:relative}
+  .findlist{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.2);max-height:60vh;overflow:auto}
+  .findlist .fi{padding:6px 10px;border-bottom:1px solid #eef0f3;cursor:pointer}
+  .findlist .fi:hover,.findlist .fi.on{background:#eef4ff}
+  .findlist .m{font-size:11.5px;color:var(--muted)}
+  .findlist .fh{padding:5px 10px;font-size:11px;color:var(--muted);background:#f7f8fa}
+  mark{background:#fff1a8;color:inherit;padding:0}
+  .gc{color:#6b7280}
+  .badge{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:4px;margin-left:6px}
+  .badge.rev{background:#fdecec;color:#b42318}.badge.veh{background:#fdf0e1;color:#9a4b07}
+  .picked{margin-top:8px;padding:8px 10px;background:#eef4fd;border-radius:6px;font-size:13.5px}
+  /* cut tables */
+  table.cuts{width:100%;border-collapse:collapse}
+  table.cuts th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:2px 3px}
+  table.cuts td{padding:1px 2px}
+  table.cuts input{padding:3px 5px}
+  table.cuts td.lab{width:58px}
+  table.cuts td.alt{width:44px}
+  table.cuts td.btn{width:28px;text-align:right}
+  .x{border:none;background:none;color:var(--muted);padding:1px 5px}
+  .x:hover{color:var(--err)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  /* preview & messages */
+  .stage{background:#e6e8ec;border-radius:10px;padding:12px;display:flex;justify-content:center}
+  .stage svg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:100%;max-width:600px;height:auto}
+  .msgs div{padding:5px 9px;border-radius:6px;margin:4px 0;font-size:13px}
+  .msgs .warn{background:var(--warnbg);color:var(--warn)}
+  .msgs .err{background:var(--errbg);color:var(--err)}
+  .msgs .ok{background:var(--okbg);color:var(--ok)}
+  .msgs .info{background:#eef4fd;color:var(--accent)}
+  table.diff{width:100%;border-collapse:collapse;font-size:13px}
+  table.diff th,table.diff td{border-bottom:1px solid #eef0f3;padding:5px 6px;text-align:left;vertical-align:top}
+  table.diff th{font-size:11.5px;color:var(--muted)}
+  table.diff td.old{color:var(--muted)}
+  table.diff td.new{font-weight:600}
+  table.diff tr.conflict td{background:#fff4e5}
+  pre.code{background:#1d2330;color:#e6e8ec;padding:10px 12px;border-radius:8px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="HPC_Blitz_Launcher.html" title="Back to the launcher (opens in this window)">&#8962; Launcher</a>
+  <h1>Submit a Card</h1>
+  <span class="tabs" id="tabs" hidden><button id="tSubmit" class="on">Submit</button><button id="tReview" title="For the maintainer: import a submission into the card database">Review a submission</button></span>
+  <span class="sp"></span>
+  <label class="unitpick" title="Units for typing and showing cut values and widen lines (shared with the Card Maker and Database Editor)">Units <select id="unitSel"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label>
+  <a href="HPC_Blitz_Help.html#submit" target="_blank">Help</a>
+</header>
+
+<!-- ================= SUBMIT ================= -->
+<main id="submitView">
+  <section>
+    <div class="panel">
+      <p class="intro">Send in a card that isn't in the database yet, or a correction to one that is. Your submission goes to the project on GitHub as an issue (a free GitHub account is needed); the maintainer checks it and adds it to the database.</p>
+      <div class="kind"><label><input type="radio" name="kind" value="new" checked> New card</label><label><input type="radio" name="kind" value="correction"> Correction to an existing card</label></div>
+      <div id="pickBox" hidden>
+        <label>Find the card to correct</label>
+        <div class="finder"><input type="text" id="find" placeholder="Card #, DSD #, HPC #, Ilco #, name, key blank…" autocomplete="off"><div class="findlist" id="findList" hidden></div></div>
+        <div class="picked" id="picked" hidden></div>
+      </div>
+    </div>
+    <div id="formArea"></div>
+    <div class="panel">
+      <h2>About this submission</h2>
+      <label>Why / where the data comes from (required)</label>
+      <textarea id="why" placeholder="e.g. Measured from an original factory key; HPC card C45 shows .195 for depth 4; manufacturer's code chart"></textarea>
+      <label>Your name or handle (optional)</label>
+      <input type="text" id="who" placeholder="Shown in the submission">
+      <p class="hint">A photo helps: you can drag one into the GitHub issue before you submit it.</p>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="primary" id="bSend">Submit on GitHub…</button>
+        <button id="bCopy" title="Copy the submission text, e.g. to email it instead">Copy submission text</button>
+      </div>
+      <div class="msgs" id="sendMsg"></div>
+    </div>
+  </section>
+  <section>
+    <div class="panel"><h2>Checks</h2><div class="msgs" id="msgs"></div></div>
+    <div class="panel"><h2>Card preview</h2><div class="stage" id="stage"></div></div>
+  </section>
+</main>
+
+<!-- ================= REVIEW (maintainer, own copy only) ================= -->
+<main id="reviewView" hidden>
+  <section>
+    <div class="panel">
+      <h2>Review a submission</h2>
+      <p class="intro">Paste the submission from the GitHub issue - the whole issue text, or just the <code>hpc-card</code> block. Nothing changes until you accept it; then the Database Editor opens with the change applied, ready for you to check and Save.</p>
+      <textarea id="paste" style="min-height:150px" placeholder="Paste the issue text here"></textarea>
+      <div class="row" style="margin-top:6px"><div><label>GitHub issue # (optional, recorded in the card's info)</label><input type="text" id="issueNo" placeholder="e.g. 12"></div><div></div></div>
+      <div class="msgs" id="revMsg"></div>
+    </div>
+    <div class="panel" id="revBox" hidden></div>
+  </section>
+  <section>
+    <div class="panel"><h2>Card preview (as it would be after accepting)</h2><div class="stage" id="revStage"></div></div>
+  </section>
+</main>
+
+<script>window.HPC_FILES={};</script>
+<script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
+<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
+<script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
+<script src="HPC_Card_Render.js"></script>
+<script>
+(()=>{
+"use strict";
+// ================= HPC Blitz - Submit a Card (v1.0, 2026-12-16) =================
+// Anyone: builds a new-card or correction submission and opens it as a pre-filled GitHub issue (nothing is saved here, so
+// it works on the read-only website). Maintainer (opened from a copy on the computer): "Review a submission" reads a pasted
+// submission, shows the new card or a field-by-field comparison, and hands the accepted change to the Database Editor
+// (localStorage "hpcEditorImport"), which applies it to the card and waits for Save.
+const SUBMIT_VERSION="1.0";
+const REPO="https://github.com/dgood71/Card_Designer";
+const $=id=>document.getElementById(id);
+const H=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const DB=window.BLITZ_CARD_DATA, R=(DB&&DB.records)||[];
+const CATS=CAT_NAMES, STOPS={shoulder:"Shoulder",tip:"Horseshoe tip stop",red:"Red tip stop","tip?":"Tip stop - not sure which"};
+// The fields a submission can carry (everything printed on a card or used to find it).
+const SUB_FIELDS=["title","dsd","blitz","ilco","category","maker","aliases","models","series","blanks","jaw","stop","cutter","wide","spaces","depths","notes"];
+const NAMES={title:"Title",dsd:"DSD #",blitz:"HPC card #",ilco:"Ilco #",category:"Category",maker:"Maker",aliases:"Other names",models:"Models",series:"Series",blanks:"Key blanks",
+  jaw:"Jaw",stop:"Key stop",cutter:"Cutter",wide:"Widen lines",spaces:"Spaces",depths:"Depths",notes:"Printed notes"};
+const blank=()=>({title:"",dsd:"",blitz:"",ilco:"",category:"lock",maker:"",aliases:[],models:"",series:"",blanks:"",jaw:"A",stop:"shoulder",cutter:"CW-1011",wide:"",spaces:[["1",""]],depths:[["1",""]],notes:[]});
+const pick=r=>{ const o={}; SUB_FIELDS.forEach(k=>o[k]=JSON.parse(JSON.stringify(r[k]??blank()[k]))); return o; };
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const lines=t=>String(t||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const LOCAL=location.protocol==="file:";
+
+// ---------- units (shared choice with the Card Maker / Database Editor; the data is always inches) ----------
+let editUnit="in"; try{ if(localStorage.getItem("hpcEditUnit")==="mm") editUnit="mm"; }catch(e){}
+const isNum=v=>/^-?(\d+\.?\d*|\.\d+)$/.test(String(v??"").trim());
+const showVal=v=>editUnit!=="mm"||!isNum(v)?(v??""):String(+(parseFloat(v)*25.4).toFixed(3));
+function storeVal(t){ t=String(t??"").trim(); if(!isNum(t)) return t;
+  if(editUnit==="mm"){ const inch=parseFloat(t)/25.4, r3=Math.round(inch*1000)/1000, use=Math.abs(inch-r3)<0.00005?r3:Math.round(inch*10000)/10000;
+    return (use<0?"-":"")+Math.abs(use).toFixed(Math.abs(use-r3)<1e-9?3:4).replace(/^0\./,"."); }
+  if(/^\d+$/.test(t)&&t.length===3) return "."+t;   // 150 -> .150
+  return t.replace(/^0\./,"."); }
+$("unitSel").value=editUnit;
+$("unitSel").onchange=()=>{ editUnit=$("unitSel").value==="mm"?"mm":"in"; try{ localStorage.setItem("hpcEditUnit",editUnit); }catch(e){} renderForm(); };
+
+// ---------- submit: state ----------
+let kind="new", base=null, card=blank();   // base = the database record being corrected (null for a new card)
+document.querySelectorAll('input[name="kind"]').forEach(r=>r.onchange=()=>{ kind=r.value; $("pickBox").hidden=kind!=="correction";
+  if(kind==="new"){ base=null; card=blank(); $("picked").hidden=true; } else if(!base){ card=null; }
+  renderForm(); });
+
+// finder (same search as the other pages, all cards)
+findFilter="all";
+let hits=[], on=0;
+function findShow(){ const q=$("find").value.trim(); if(!q){ $("findList").hidden=true; return; }
+  const w=q.toUpperCase().split(/\s+/).filter(Boolean).map(x=>x.replace(/^#/,"")); hits=findSearch(q).slice(0,100); on=Math.min(on,Math.max(0,hits.length-1));
+  $("findList").innerHTML=`<div class="fh">${hits.length} card${hits.length===1?"":"s"}</div>`+hits.map((it,k)=>`<div class="fi${k===on?" on":""}" data-k="${k}"><div>${it.blitz?`<b>${hl(it.blitz,w)}</b> · `:""}${itemNo(it,w)} · ${hl(it.title,w)}${catBadge(it)}</div><div class="m">${[it.cutter,it.jaw?"Jaw "+it.jaw:"",it.stop].filter(Boolean).join(" · ")}</div></div>`).join("");
+  $("findList").hidden=false; }
+$("find").addEventListener("input",()=>{ on=0; findShow(); });
+$("find").addEventListener("keydown",e=>{ if($("findList").hidden) return;
+  if(e.key==="ArrowDown"){ on=Math.min(hits.length-1,on+1); findShow(); e.preventDefault(); }
+  else if(e.key==="ArrowUp"){ on=Math.max(0,on-1); findShow(); e.preventDefault(); }
+  else if(e.key==="Enter"){ choose(hits[on]); e.preventDefault(); } else if(e.key==="Escape") $("findList").hidden=true; });
+$("findList").addEventListener("mousedown",e=>{ const fi=e.target.closest(".fi"); if(fi){ e.preventDefault(); choose(hits[+fi.dataset.k]); } });
+document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("findList").hidden=true; });
+function choose(it){ if(!it) return; base=it.r; card=pick(base); $("findList").hidden=true; $("find").value="";
+  $("picked").hidden=false; $("picked").innerHTML=`Correcting <b>card #${base.id}</b>${base.blitz?" · HPC "+H(base.blitz):""}${base.dsd?" · DSD "+H(base.dsd):""} · ${H(base.title)}. Change what's wrong below; changed fields are highlighted.`;
+  renderForm(); }
+
+// ---------- submit: the form ----------
+function renderForm(){
+  const A=$("formArea");
+  if(!card){ A.innerHTML=`<div class="panel"><p class="hint" style="margin:0">Find the card you want to correct above.</p></div>`; preview(); return; }
+  const c=card, ch=k=>base&&!same(c[k],base[k])?" chg":"", u=editUnit==="mm"?"mm":"in";
+  const txt=(k,lab,ph)=>`<div class="${ch(k)}"><label>${lab}</label><input type="text" data-f="${k}" value="${H(k==="wide"?showVal(c[k]):c[k])}" placeholder="${H(ph||"")}"></div>`;
+  const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${H(k)}"${k===v?" selected":""}>${H(t)}</option>`).join("");
+  const table=(k,name,order)=>`<div class="${ch(k)}"><h2 style="font-size:12px">${name} <span class="sp"></span><button class="x" data-add="${k}" title="Add a row" style="color:var(--accent)">+ row</button></h2>
+    <table class="cuts"><tr><th>Label</th><th>${u==="mm"?"mm":"Inches"}</th><th title="Optional alternative label printed small beside the tick">Alt</th><th></th></tr>`+
+    c[k].map((x,i)=>`<tr data-i="${i}"><td class="lab"><input type="text" data-cut="${k}" data-c="0" value="${H(x[0])}"></td><td><input type="text" data-cut="${k}" data-c="1" value="${H(showVal(x[1]))}"></td><td class="alt"><input type="text" data-cut="${k}" data-c="2" value="${H(x[2]??"")}"></td><td class="btn"><button class="x" data-del="${k}:${i}" title="Remove row">✕</button></td></tr>`).join("")+
+    `</table><p class="hint">${order}</p></div>`;
+  A.innerHTML=`
+  <div class="panel"><h2>Card</h2>
+    ${txt("title","Title (prints at the top of the card)","e.g. SCHLAGE LARGE PIN")}
+    <div class="row3">${txt("dsd","DSD #")}${txt("blitz","HPC card #","e.g. C45")}${txt("ilco","Ilco #")}</div>
+    <div class="row"><div class="${ch("category")}"><label>Category</label><select data-f="category">${opt(CATS,c.category)}</select></div>${txt("maker","Maker")}</div>
+    <div class="${ch("aliases")}"><label>Other names (one per line)</label><textarea data-l="aliases" rows="2">${H(c.aliases.join("\n"))}</textarea></div>
+    ${txt("models","Models")}
+    ${txt("series","Series (rows separated by semicolons)")}
+    ${txt("blanks","Key blanks (rows separated by semicolons)")}
+  </div>
+  <div class="panel"><h2>Cutting</h2>
+    <div class="row3"><div class="${ch("jaw")}"><label>Jaw</label><select data-f="jaw">${opt({A:"Jaw A",B:"Jaw B"},c.jaw)}</select></div>
+      <div class="${ch("stop")}"><label>Key stop</label><select data-f="stop">${opt(STOPS,c.stop)}</select></div>${txt("cutter","Cutter","e.g. CW-1011")}</div>
+    ${txt("wide",`Widen lines: side-line distance from cut centre (${u}), blank = none`)}
+  </div>
+  <div class="panel"><div class="two">${table("spaces","Spaces","Bow to tip.")}${table("depths","Depths","Shallow to deep.")}</div>
+    <p class="hint">Labels exactly as on the card or chart (numbers, letters…). Values in ${u==="mm"?"millimetres":"inches (.150)"}.</p></div>
+  <div class="panel ${ch("notes").trim()}"><h2>Printed notes</h2><textarea data-l="notes" rows="3" placeholder="Up to 3 lines, e.g. Read tip to bow">${H(c.notes.join("\n"))}</textarea></div>`;
+  A.querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ const k=el.dataset.f, v=el.tagName==="SELECT"?el.value:el.value.trim(); card[k]=k==="wide"?storeVal(v):v; touched(el,k); }));
+  A.querySelectorAll("[data-l]").forEach(el=>el.addEventListener("input",()=>{ card[el.dataset.l]=lines(el.value); touched(el,el.dataset.l); }));
+  A.querySelectorAll("[data-cut]").forEach(el=>el.addEventListener("input",()=>{ const k=el.dataset.cut, row=card[k][+el.closest("tr").dataset.i], ci=+el.dataset.c, v=el.value.trim();
+    if(ci===2){ if(v) row[2]=v; else row.length=2; } else row[ci]=ci===1?storeVal(v):v; touched(el,k); }));
+  A.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{ const L=card[b.dataset.add], last=L[L.length-1]; L.push([last&&/^\d+$/.test(last[0])?String(+last[0]+1):"",""]); renderForm(); });
+  A.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ const [k,i]=b.dataset.del.split(":"); card[k].splice(+i,1); renderForm(); });
+  preview();
+}
+function touched(el,k){ const box=el.closest("div"); if(base&&box) box.classList.toggle("chg",!same(card[k],base[k])); preview(); }
+
+// ---------- submit: checks and preview ----------
+function changes(){ return base?SUB_FIELDS.filter(k=>!same(card[k],base[k])):[]; }
+function preview(){
+  const m=[], add=(c,t)=>m.push(`<div class="${c}">${t}</div>`);
+  if(!card){ $("stage").innerHTML=""; $("msgs").innerHTML=""; return; }
+  const rec={...card,id:base?base.id:"",readTipToBow:card.notes.some(n=>/\btip to bow\b/i.test(n))}, st=cardState(rec);
+  if(!base) st.cardId="";
+  $("stage").innerHTML=withCard(st,()=>buildSVG("screen"));
+  [["spaces","Space"],["depths","Depth"]].forEach(([k,n])=>{ withCard(st,()=>cuts(k)).forEach(c=>{ if(c.bad==="empty") add("warn",`${n} ${H(c.lab||"?")}: no value.`);
+    else if(c.bad==="not a number") add("err",`${n} ${H(c.lab)}: not a number.`); else if(c.bad==="off the arc") add("err",`${n} ${H(c.lab)}: off the arc - check the value.`); }); });
+  if(!card.title) add("warn","The card needs a title.");
+  if(kind==="correction"){ const ch=changes(); add(ch.length?"info":"warn",ch.length?"Changed: "+ch.map(k=>NAMES[k]).join(", ")+".":"Nothing changed yet."); }
+  if(!$("why").value.trim()) add("warn","Say why / where the data comes from (below).");
+  if(!m.length) add("ok","Ready to submit.");
+  $("msgs").innerHTML=m.join("");
+}
+$("why").addEventListener("input",preview);
+
+// ---------- submit: build the GitHub issue ----------
+const fmtCuts=L=>L.map(x=>`${x[0]}=${x[1]}${x[2]?" ("+x[2]+")":""}`).join("  ");
+const fmtVal=(k,v)=>k==="spaces"||k==="depths"?fmtCuts(v):Array.isArray(v)?v.join(" / "):String(v??"");
+function payload(){
+  const p={type:"hpc-card-submission",version:1,kind,date:new Date().toLocaleDateString("en-CA"),why:$("why").value.trim(),by:$("who").value.trim()};
+  if(kind==="new") p.card=card;
+  else{ const ch=changes(); p.id=base.id; p.title=base.title; p.changes={}; p.was={}; ch.forEach(k=>{ p.changes[k]=card[k]; p.was[k]=base[k]; }); }
+  return p; }
+function issueText(){ const p=payload();
+  const title=kind==="new"?`New card: ${card.title||"(untitled)"}${card.blitz?" ["+card.blitz+"]":""}`:`Correction to card #${base.id}: ${base.title}`;
+  const L=[];
+  L.push(kind==="new"?`**New card:** ${card.title}`:`**Correction to card #${base.id}:** ${base.title}`);
+  L.push("",`**Why / source:** ${p.why||"(not given)"}`); if(p.by) L.push(`**Submitted by:** ${p.by}`);
+  if(kind==="new"){ L.push("","| Field | Value |","|---|---|"); SUB_FIELDS.forEach(k=>{ const v=fmtVal(k,card[k]); if(v) L.push(`| ${NAMES[k]} | ${v.replace(/\|/g,"\\|")} |`); }); }
+  else{ L.push("","| Field | Was | Suggested |","|---|---|---|"); Object.keys(p.changes).forEach(k=>L.push(`| ${NAMES[k]} | ${fmtVal(k,p.was[k]).replace(/\|/g,"\\|")||"-"} | ${fmtVal(k,p.changes[k]).replace(/\|/g,"\\|")||"-"} |`)); }
+  L.push("","(Values in inches.) Add a photo below if you have one.","","<!-- Please keep the block below: it lets the maintainer import this submission. -->","```hpc-card",JSON.stringify(p),"```");
+  return {title,body:L.join("\n")};
+}
+function ready(){ if(!card) return "Pick the card to correct first."; if(kind==="correction"&&!changes().length) return "Nothing has been changed yet.";
+  if(!card.title) return "The card needs a title."; if(!$("why").value.trim()) return "Please say why / where the data comes from.";
+  if(!card.spaces.some(x=>isNum(x[1]))||!card.depths.some(x=>isNum(x[1]))) return "The card needs at least one space and one depth value."; return ""; }
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); return ok; } }
+$("bSend").onclick=async()=>{ const why=ready(); if(why){ $("sendMsg").innerHTML=`<div class="err">${H(why)}</div>`; return; }
+  const {title,body}=issueText(); let url=`${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  if(url.length>7500){ const ok=await copyText(body); url=`${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("(Paste the submission text here - it was copied to your clipboard.)")}`;
+    $("sendMsg").innerHTML=`<div class="warn">This card is too long to pre-fill, so the text was ${ok?"copied to your clipboard":"put below"}: paste it into the issue.</div>`+(ok?"":`<pre class="code">${H(body)}</pre>`); }
+  else $("sendMsg").innerHTML=`<div class="ok">A new GitHub issue opened in another tab with everything filled in. Check it, add a photo if you like, and click <b>Submit new issue</b>. (GitHub asks you to sign in first if you aren't.)</div>`;
+  window.open(url,"_blank","noopener"); };
+$("bCopy").onclick=async()=>{ const why=ready(); if(why){ $("sendMsg").innerHTML=`<div class="err">${H(why)}</div>`; return; }
+  const {title,body}=issueText(), t=title+"\n\n"+body, ok=await copyText(t);
+  $("sendMsg").innerHTML=ok?`<div class="ok">Copied. Paste it into a GitHub issue or an email to the maintainer.</div>`:`<pre class="code">${H(t)}</pre>`; };
+
+// ================= REVIEW (maintainer) =================
+// Only on a copy of the files on the computer: that's where the database can be edited and saved.
+if(LOCAL){ $("tabs").hidden=false;
+  $("tSubmit").onclick=()=>{ $("tSubmit").classList.add("on"); $("tReview").classList.remove("on"); $("submitView").hidden=false; $("reviewView").hidden=true; };
+  $("tReview").onclick=()=>{ $("tReview").classList.add("on"); $("tSubmit").classList.remove("on"); $("submitView").hidden=true; $("reviewView").hidden=false; }; }
+let sub=null, accept={};
+function parseSubmission(t){ t=String(t||"");
+  const m=t.match(/```\s*hpc-card\s*([\s\S]*?)```/); const raw=(m?m[1]:t).trim(); const j=raw.indexOf("{"); if(j<0) throw new Error("no submission block found");
+  const p=JSON.parse(raw.slice(j,raw.lastIndexOf("}")+1)); if(p.type!=="hpc-card-submission") throw new Error("not a card submission");
+  if(p.kind==="new"&&!p.card) throw new Error("the new card is missing"); if(p.kind==="correction"&&(p.id==null||!p.changes)) throw new Error("the correction is incomplete");
+  // keep only known fields, in the database's shapes
+  const clean=o=>{ const r={}; SUB_FIELDS.forEach(k=>{ if(o&&k in o) r[k]=o[k]; }); return r; };
+  if(p.card) p.card={...blank(),...clean(p.card)}; if(p.changes) p.changes=clean(p.changes); if(p.was) p.was=clean(p.was);
+  return p; }
+$("paste").addEventListener("input",()=>{ const t=$("paste").value.trim(); sub=null; accept={}; $("revBox").hidden=true; $("revStage").innerHTML="";
+  if(!t){ $("revMsg").innerHTML=""; return; }
+  try{ sub=parseSubmission(t); }catch(e){ $("revMsg").innerHTML=`<div class="err">Can't read that: ${H(e.message)}. Paste the whole issue text, including the hpc-card block.</div>`; return; }
+  $("issueNo").value=(t.match(/github\.com\/[^/\s]+\/[^/\s]+\/issues\/(\d+)/)||[])[1]||"";   // a new paste: its own issue # (if the text has the link)
+  $("revMsg").innerHTML=`<div class="info">${sub.kind==="new"?"New card":"Correction to card #"+H(sub.id)} · submitted ${H(sub.date||"")}${sub.by?" by "+H(sub.by):""}. Why: ${H(sub.why||"(not given)")}</div>`;
+  renderReview(); });
+function renderReview(){ const box=$("revBox"); box.hidden=false;
+  if(sub.kind==="new"){
+    const dup=R.filter(r=>(sub.card.blitz&&r.blitz&&r.blitz.split(/\s*,\s*/).includes(sub.card.blitz))||(sub.card.dsd&&r.dsd&&r.dsd.split(/\s*,\s*/).includes(sub.card.dsd)));
+    box.innerHTML=`<h2>New card</h2><table class="diff"><tr><th>Field</th><th>Value</th></tr>`+SUB_FIELDS.map(k=>{ const v=fmtVal(k,sub.card[k]); return v?`<tr><td>${NAMES[k]}</td><td class="new">${H(v)}</td></tr>`:""; }).join("")+`</table>`+
+      (dup.length?`<div class="msgs"><div class="warn">Already in the database with the same ${sub.card.blitz?"HPC #":"DSD #"}: ${dup.map(r=>"#"+r.id+" "+H(r.title)).join(", ")}. It may be a correction rather than a new card.</div></div>`:"")+
+      `<div style="margin-top:10px"><button class="primary" id="bAccept">Add as a new card in the Database Editor…</button></div><p class="hint">It gets the next card # and status "needs review", marked as contributed, with the reason in its info. Save in the editor to keep it.</p>`;
+    revPreview({...sub.card,id:""});
+  } else {
+    const cur=R.find(r=>r.id===+sub.id);
+    if(!cur){ box.innerHTML=`<div class="msgs"><div class="err">Card #${H(sub.id)} isn't in this database.</div></div>`; return; }
+    const keys=Object.keys(sub.changes); keys.forEach(k=>{ if(!(k in accept)) accept[k]=true; });
+    box.innerHTML=`<h2>Correction to card #${cur.id}: ${H(cur.title)}${cur.status==="retired"?' <span class="badge rev">retired</span>':""}</h2>
+      <table class="diff"><tr><th></th><th>Field</th><th>Now in the database</th><th>Suggested</th></tr>`+keys.map(k=>{ const conflict=sub.was&&k in sub.was&&!same(sub.was[k],cur[k]);
+        return `<tr class="${conflict?"conflict":""}"><td><input type="checkbox" data-acc="${k}"${accept[k]?" checked":""}></td><td>${NAMES[k]}</td><td class="old">${H(fmtVal(k,cur[k]))||"-"}${conflict?`<div class="hint">Changed since it was submitted (they saw: ${H(fmtVal(k,sub.was[k]))||"-"})</div>`:""}</td><td class="new">${H(fmtVal(k,sub.changes[k]))||"-"}</td></tr>`; }).join("")+`</table>
+      ${cur.status==="retired"?`<div class="msgs"><div class="warn">This card is retired. Accepting changes it but doesn't restore it.</div></div>`:""}
+      <div style="margin-top:10px"><button class="primary" id="bAccept">Apply the ticked changes in the Database Editor…</button></div><p class="hint">The card keeps its number; its info records the correction. Save in the editor to keep it.</p>`;
+    box.querySelectorAll("[data-acc]").forEach(c=>c.onchange=()=>{ accept[c.dataset.acc]=c.checked; revPreview(corrected(cur)); });
+    revPreview(corrected(cur));
+  }
+  $("bAccept").onclick=handOver;
+}
+function corrected(cur){ const r=JSON.parse(JSON.stringify(cur)); Object.keys(sub.changes).forEach(k=>{ if(accept[k]) r[k]=JSON.parse(JSON.stringify(sub.changes[k])); }); return r; }
+function revPreview(rec){ const st=cardState({...blank(),...rec,readTipToBow:false}); if(!rec.id) st.cardId=""; $("revStage").innerHTML=withCard(st,()=>buildSVG("screen")); }
+function handOver(){ const issue=$("issueNo").value.trim().replace(/^#/,""), src=issue?`issue #${issue}`:"a submission";
+  const note=(sub.by?` by ${sub.by}`:"")+(sub.why?`: ${sub.why}`:"");
+  let msg;
+  if(sub.kind==="new") msg={kind:"new",card:sub.card,note:`Contributed ${new Date().toLocaleDateString("en-CA")} from ${src}${note}`};
+  else{ const ch={}; Object.keys(sub.changes).forEach(k=>{ if(accept[k]) ch[k]=sub.changes[k]; }); if(!Object.keys(ch).length) return alert("Nothing is ticked.");
+    msg={kind:"correction",id:+sub.id,changes:ch,note:`Corrected ${new Date().toLocaleDateString("en-CA")} from ${src} (${Object.keys(ch).map(k=>NAMES[k]).join(", ")})${note}`}; }
+  try{ localStorage.setItem("hpcEditorImport",JSON.stringify({...msg,at:Date.now()})); }catch(e){ return alert("This browser isn't keeping page data, so the change can't be handed to the editor."); }
+  window.open("HPC_Blitz_Card_Editor.html","hpcDatabaseEditor");
+  $("revMsg").innerHTML=`<div class="ok">Handed to the Database Editor (opened in another tab, or updated if it was already open). Check the card there and click Save.</div>`; }
+
+renderForm();
+window.BLITZ_SUBMIT={payload,issueText,parseSubmission,get card(){return card;},set card(c){card=c;}};   // for testing
+})();
+</script>
+</body>
+</html>

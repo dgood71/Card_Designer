@@ -146,10 +146,12 @@
     <h3>Online, or on your own computer</h3>
     <p id="onlineNote">You can use every tool right here in your browser: find, preview and print cards, make micrometer cards and print lists.
       <b>Editing data is disabled in the online version</b> - the Database Editor can't save, and the Card Maker's <i>Save to extras</i> is turned off.
-      To edit the card database or extras, copy the files to your computer: download the zip, unpack it to a folder, and open <code>index.html</code> (or <code>HPC_Blitz_Launcher.html</code>) from there in Chrome or Edge. Everything then works offline, and your edits are saved in that folder.</p>
+      To edit the card database or extras, copy the files to your computer: download the zip, unpack it to a folder, and open <code>index.html</code> (or <code>HPC_Blitz_Launcher.html</code>) from there in Chrome or Edge. Everything then works offline, and your edits are saved in that folder.<br>
+      Have a card that's missing, or spotted a mistake? <b>Submit a card or correction</b> - it goes to the project on GitHub for checking.</p>
     <div class="btns">
       <a class="btn" href="https://github.com/dgood71/Card_Designer/archive/refs/heads/main.zip" title="Every file of the project as one zip, always the latest version">Download ZIP</a>
       <a class="btn ghost" href="https://github.com/dgood71/Card_Designer" target="_blank" rel="noopener" title="The project's GitHub repository: files, history and the Download ZIP button">View on GitHub</a>
+      <a class="btn ghost" href="HPC_Blitz_Card_Submit.html" title="Send in a card that isn't in the database yet, or a correction to one that is">Submit a card or correction</a>
     </div>
     <div class="file">https://github.com/dgood71/Card_Designer</div>
   </div>
@@ -193,7 +195,7 @@
   const okMiss=(id,ok)=>{ $(id).innerHTML=ok?'<span class="ok">✓ found</span>':'<span class="miss">missing</span>'; };
   const renderOK=typeof cardBody==="function"&&typeof FIND_ITEMS!=="undefined";
   // Opened from a copy on this computer (not the website): editing works, so say so instead.
-  if(location.protocol==="file:") $("onlineNote").innerHTML="You're using a copy on your computer, so <b>editing is enabled</b>: the Database Editor saves the card database into this folder and the Card Maker saves extras (Chrome or Edge). The online version of these tools is read-only. To update this copy with the latest files, download the zip and copy its files over these (keep your own database and extras if you've edited them).";
+  if(location.protocol==="file:") $("onlineNote").innerHTML="You're using a copy on your computer, so <b>editing is enabled</b>: the Database Editor saves the card database into this folder and the Card Maker saves extras (Chrome or Edge). The online version of these tools is read-only. Submissions people send in can be reviewed and added with <i>Submit a card or correction</i> → <i>Review a submission</i>. To update this copy with the latest files, download the zip and copy its files over these (keep your own database and extras if you've edited them).";
   okMiss("fRender",renderOK); okMiss("fData",!!window.BLITZ_CARD_DATA); okMiss("fKeys",!!window.BLITZ_CARD_KEYMAP); okMiss("fExtras",!!window.HPC_CARD_EXTRAS);
   [["fData",HPC_FILES.data&&!window.BLITZ_CARD_DATA],["fKeys",HPC_FILES.keymap&&!window.BLITZ_CARD_KEYMAP],["fExtras",HPC_FILES.extras&&!window.HPC_CARD_EXTRAS]].forEach(([id,bad])=>{ if(bad) $(id).innerHTML='<span class="miss" title="The file is there but has an error in it, such as a stray comma">can\'t be read</span>'; });
   const recs=window.BLITZ_CARD_DATA&&window.BLITZ_CARD_DATA.records.filter(r=>r.status!=="retired");   // retired cards aren't counted

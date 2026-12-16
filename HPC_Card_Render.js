@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.56";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.57";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -312,6 +312,8 @@ const EXTRAS_EDITING=!ONLINE;
 //                    both (mm first only when the step is a clean metric figure). Inch cards print exactly as before.
 //   1.56 2026-12-16  Online (opened from the website) the pages are read-only: no Save to extras, and the Database Editor
 //                    can't save. Opened from a copy of the files on your computer, everything works as before. Cards unchanged.
+//   1.57 2026-12-16  Scale-check rulers print in the units chosen for editing: one horizontal and one vertical ruler, inches
+//                    (7 in, 9 in) or millimetres (170 mm, 220 mm), instead of inch and mm horizontal rulers. Cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -657,31 +659,32 @@ function altLabelPos(D,c,T=G.depthTick,dir=1){
   const e=textW(c.alt,A.size,0)*Math.abs(nx)+0.72*A.size*Math.abs(ny), d=dir*(A.gap+e/2);
   return {x:p[0]+d*nx, y:p[1]+d*ny+0.35*A.size, hw:e/2, reach:c.ang+dir*(A.gap+e)/r*180/Math.PI};
 }
-// Scale-check rulers. Long rulers make a 0.5% printer error easy to measure.
-const RULER={h:7, v:9, mm:170, vx:570};   // horizontal inches, vertical inches, metric mm, vertical ruler x (pt)
-// part "h": the horizontal rulers and the caption under the card (drawn with the card, so they move with it);
-// part "v": the 9" vertical ruler at the right, centred on the page by itself. Omitted: both, as before v1.36.
-const RULER_BOTTOM=544;   // lowest point of the horizontal rulers' numbers, in the card's own coordinates
-function rulerSVG(part){
-  const H=part!=="v", V=part!=="h";
-  const o=[`<g stroke="#000" stroke-width="0.5" fill="none">`], x0=G.card.x0, y0=part==="v"?(792-RULER.v*72)/2:G.card.y0, y=470;
-  const tick=i=>i%16===0?12:i%8===0?9:i%4===0?7:i%2===0?5:3;
-  const y2=520, mm=72/25.4, vx=RULER.vx;
-  if(H){ o.push(line(x0,y,x0+RULER.h*72,y));
-    for(let i=0;i<=RULER.h*16;i++){const x=x0+i*4.5; o.push(line(x,y,x,y+tick(i)));}
-    o.push(line(x0,y2,x0+RULER.mm*mm,y2));
-    for(let i=0;i<=RULER.mm;i++){const x=x0+i*mm,h=i%10===0?12:i%5===0?8:4; o.push(line(x,y2,x,y2+h));} }
-  if(V){ o.push(line(vx,y0,vx,y0+RULER.v*72));
-    for(let i=0;i<=RULER.v*16;i++){const yy=y0+i*4.5; o.push(line(vx,yy,vx-tick(i),yy));} }
+const rulerUnit=()=>{ try{ return localStorage.getItem("hpcEditUnit")==="mm"?"mm":"in"; }catch(e){ return "in"; } };   // units chosen for editing
+// Scale-check rulers (v1.57): one horizontal ruler under the card and one vertical ruler down the page, in the units chosen
+// (the Card Maker's "Edit values in", shared with the Database Editor): inches = 7 in across and 9 in down, millimetres = 170 mm across and 220 mm down.
+const RULER={h:7, v:9, hmm:170, vmm:220, vx:570};   // inch lengths, mm lengths, vertical ruler x (pt)
+const rulerLen=u=>u==="mm"?{h:RULER.hmm,v:RULER.vmm,word:"mm",hp:RULER.hmm*72/25.4,vp:RULER.vmm*72/25.4}:{h:RULER.h,v:RULER.v,word:"in",hp:RULER.h*72,vp:RULER.v*72};
+// part "h": the horizontal ruler and caption under the card (drawn with the card, so they move with it);
+// part "v": the vertical ruler at the right, centred on the page by itself. Omitted: both.
+const RULER_BOTTOM=496;   // lowest point of the horizontal ruler's numbers, in the card's own coordinates
+function rulerSVG(part,u=rulerUnit()){
+  const H=part!=="v", V=part!=="h", L=rulerLen(u), mmU=u==="mm", step=mmU?72/25.4:4.5, n=mmU?{h:L.h,v:L.v}:{h:L.h*16,v:L.v*16};
+  const tick=i=>mmU?(i%10===0?12:i%5===0?8:4):(i%16===0?12:i%8===0?9:i%4===0?7:i%2===0?5:3), every=mmU?10:16;
+  const o=[`<g stroke="#000" stroke-width="0.5" fill="none">`], x0=G.card.x0, y0=part==="v"?(792-L.vp)/2:G.card.y0, y=470, vx=RULER.vx;
+  if(H){ o.push(line(x0,y,x0+L.hp,y)); for(let i=0;i<=n.h;i++){const x=x0+i*step; o.push(line(x,y,x,y+tick(i)));} }
+  if(V){ o.push(line(vx,y0,vx,y0+L.vp)); for(let i=0;i<=n.v;i++){const yy=y0+i*step; o.push(line(vx,yy,vx-tick(i),yy));} }
   o.push(`</g><g ${FONT} fill="#000">`);
-  if(H){ for(let i=0;i<=RULER.h;i++) o.push(txt(x0+i*72,y+22,i+(i===RULER.h?" in":""),7,{anchor:"middle"}));
-    for(let i=0;i<=RULER.mm;i+=10) o.push(txt(x0+i*mm,y2+22,i+(i===RULER.mm?" mm":""),7,{anchor:"middle"})); }
-  if(V) for(let i=0;i<=RULER.v;i++) o.push(txt(vx-16,y0+i*72+2.5,i+(i===RULER.v?" in":""),7,{anchor:"end"}));
-  if(H){ o.push(txt(x0,y-16,`Scale check: the horizontal rulers should measure exactly ${RULER.h} in and ${RULER.mm} mm, and the vertical ruler exactly ${RULER.v} in.`,7));
+  const lab=(i,last)=>String(i/every*(mmU?10:1))+(i===last?" "+L.word:"");
+  if(H) for(let i=0;i<=n.h;i+=every) o.push(txt(x0+i*step,y+22,lab(i,n.h),7,{anchor:"middle"}));
+  if(V) for(let i=0;i<=n.v;i+=every) o.push(txt(vx-16,y0+i*step+2.5,lab(i,n.v),7,{anchor:"end"}));
+  if(H){ o.push(txt(x0,y-16,`Scale check: the horizontal ruler should measure exactly ${L.h} ${L.word}, and the vertical ruler exactly ${L.v} ${L.word}.`,7));
     o.push(txt(x0,y-7,"If they don't, enter what you measured under Printer scale correction and print again. Cut along the card outline.",7)); }
   o.push(`</g>`);
   return o.join("");
 }
+// Printer correction from measured rulers: the nominal length in the unit the user measured in (u2), for rulers printed in u.
+const rulerNominal=(u,u2)=>{ const L=rulerLen(u), hmm=u==="mm"?L.h:L.h*25.4, vmm=u==="mm"?L.v:L.v*25.4; return u2==="mm"?{h:hmm,v:vmm}:{h:hmm/25.4,v:vmm/25.4}; };
+const rulerLabel=(u,u2)=>{ const L=rulerLen(u); return {h:`Horizontal ${L.h} ${L.word} ruler measured (${u2})`,v:`Vertical ${L.v} ${L.word} ruler measured (${u2})`}; };
 
 // ---------- Printer scale correction (a printer setting, kept apart from card designs) ----------
 let P={sx:100,sy:100};

@@ -86,6 +86,7 @@
   <a href="#data">The card database</a>
   <a class="sub" href="#py-fields">Record fields</a>
   <a href="#editor">Database Editor</a>
+  <a href="#submit">Submitting cards</a>
   <b>Other pages</b>
   <a href="#print">Print List</a>
   <a href="#micro">Micrometer Card</a>
@@ -106,6 +107,7 @@
     <tr><td><a href="#cm">Card Maker</a></td><td>Find, make and edit depth &amp; space code cards; print, PDF or SVG; keep your changes (extras); add your own cards; set the printer correction.</td></tr>
     <tr><td><a href="#print">Print List</a></td><td>Print many cards - code cards and micrometer cards - two to a landscape sheet, with a preview of every sheet. Lists can be saved and opened again.</td></tr>
     <tr><td><a href="#editor">Database Editor</a></td><td>Edit every field of every card in the card database, add and retire cards, and edit their extras, with a live card preview.</td></tr>
+    <tr><td><a href="#submit">Submit a Card</a></td><td>Send in a new card or a correction as a GitHub issue; on your own copy, review submissions and hand them to the Database Editor.</td></tr>
     <tr><td><a href="#micro">Micrometer Card</a></td><td>HPC-style micrometer cards (CMMI, CMMM, CMBI, CMBM, CMRT, CMRM, CMHT, CMHM) for checking and setting up the machine.</td></tr>
     <tr><td><a href="#blank">Blank Card</a></td><td>A card with no ticks, for marking an unknown key by hand. (Not on the launcher: open <code>HPC_Blitz_Blank_Card.html</code> directly.)</td></tr>
   </table>
@@ -124,6 +126,7 @@
     <tr><td><code>HPC_Blitz_Micrometer_Card.html</code></td><td>The Micrometer Card page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Blank_Card.html</code></td><td>The Blank Card page.</td><td>No</td></tr>
     <tr><td><code>HPC_Blitz_Card_Editor.html</code></td><td>The Database Editor page.</td><td>No</td></tr>
+    <tr><td><code>HPC_Blitz_Card_Submit.html</code></td><td>Submit a card or correction (and, on your own copy, review submissions).</td><td>No</td></tr>
     <tr><td><code>HPC_Card_Render.js</code></td><td>Shared card drawing, PDF writer, card finder and card rules used by the Card Maker, the Print List and the launcher. Both pages draw identical cards because they share it.</td><td>No</td></tr>
     <tr><td><code>Blitz_Card_Database.json</code></td><td><b>The card database</b> - every card, one record per card, merged from all sources, each with its permanent <b>card #</b>. This is the master copy, kept by the <a href="#editor">Database Editor</a>. See <a href="#data">The card database</a>.</td><td>Only with the editor (or very carefully by hand)</td></tr>
     <tr><td><code>Blitz_Card_Database.js</code></td><td>The same records, in the form the pages can load. Written together with the master.</td><td>No</td></tr>
@@ -245,7 +248,7 @@
 
   <h3 id="cm-preview">Preview, messages and the tick table</h3>
   <ul>
-    <li><span class="ui">Print scale-check ruler</span> - prints the 7" and 170 mm rulers under the card and a 9" ruler down the right of the page (for checking the printer). Turn off for normal printing.</li>
+    <li><span class="ui">Print scale-check ruler</span> - prints a ruler under the card and one down the right of the page (for checking the printer), in the units you edit in: 7 in and 9 in, or 170 mm and 220 mm. Turn off for normal printing.</li>
     <li><span class="ui">Show whole page</span> - preview the full sheet instead of just the card.</li>
     <li><span class="ui">Print large title</span> - see <a href="#cm-bigtitle">Large title</a>.</li>
     <li><b>Messages:</b> blue = information (e.g. which extras were applied), orange = something to check, red = a problem (a tick off the arc, an unreadable data file). The warning about browser-kept extras has its own <span class="btn">Forget browser extras</span> button.</li>
@@ -273,8 +276,8 @@
   <p>Some printers shrink or stretch a page slightly, often by a different amount across and down. Set this once per printer:</p>
   <ol class="steps">
     <li>Turn on <span class="ui">Print scale-check ruler</span> and print a card (Actual size, no margins).</li>
-    <li>Measure the horizontal ruler (7 in, or 170 mm) and the vertical ruler (9 in) as accurately as you can.</li>
-    <li>Open <b>Printer scale correction</b>, choose the unit you measured in, enter both measurements and click <span class="btn blue">Calculate</span>.</li>
+    <li>Measure the horizontal ruler (7 in, or 170 mm when you edit in millimetres) and the vertical ruler (9 in, or 220 mm) as accurately as you can.</li>
+    <li>Open <b>Printer scale correction</b>, check the unit you measured in (it starts on the rulers' own unit), enter both measurements and click <span class="btn blue">Calculate</span>.</li>
     <li>Print again and measure to confirm. Repeat if needed - each calculation refines the last.</li>
   </ol>
   <ul>
@@ -363,8 +366,8 @@
     <tr><th>Field</th><th>Meaning</th></tr>
     <tr><td><code>id</code></td><td>The <b>card #</b>: our own permanent number. Never changed or reused (a card that's no longer wanted is marked <code>retired</code>, not deleted). Printed on every card. The file header's <code>nextId</code> is the next free number.</td></tr>
     <tr><td><code>status</code></td><td><code>imported</code> (as merged), <code>needs review</code>, <code>verified</code> (checked by you), <code>retired</code>.</td></tr>
-    <tr><td><code>flags</code></td><td>Why a card needs review: <code>jaw differs</code>, <code>cutter differs</code>, <code>depths differ</code> (between sources), <code>tip stop unknown</code>, <code>as printed - check</code> (a likely misprint kept as printed), <code>check values</code>; and <code>jaw from depth rule</code> (jaw set by the rule: any depth .140 or less = Jaw B).</td></tr>
-    <tr><td><code>source</code></td><td>Where the data came from, as one number: 1, 2 and 4 = sources A, B and C, 8 = your own card, added together (3 = A + B, 7 = all three).</td></tr>
+    <tr><td><code>flags</code></td><td>Why a card needs review: <code>jaw differs</code>, <code>cutter differs</code>, <code>depths differ</code> (between sources), <code>tip stop unknown</code>, <code>as printed - check</code> (a likely misprint kept as printed), <code>check values</code>; and <code>jaw from depth rule</code> (jaw set by the rule: any depth .140 or less = Jaw B).; <code>contributed - check</code> (a card sent in through <a href="#submit">Submit a Card</a>)</td></tr>
+    <tr><td><code>source</code></td><td>Where the data came from, as one number: 1, 2 and 4 = sources A, B and C, 8 = your own card, 16 = contributed (sent in through Submit a Card), added together (3 = A + B, 7 = all three).</td></tr>
     <tr><td><code>dsd</code>, <code>blitz</code>, <code>ilco</code></td><td>DSD #, Blitz card # and Ilco card # (several, comma separated, when merged records had different ones). Blank if none.</td></tr>
     <tr><td><code>category</code></td><td><code>lock</code>, <code>auto</code>, <code>moto</code>, <code>marine</code>, <code>truck</code> (where the card shows in the finder).</td></tr>
     <tr><td><code>maker</code>, <code>title</code>, <code>aliases</code>, <code>models</code></td><td>Manufacturer, when a source listed it separately (blank when the maker is only in the title). The card title, other names the card is known by, models. Only the title prints; the rest are searched.</td></tr>
@@ -417,6 +420,28 @@
   </ul>
 </section>
 
+<section id="submit">
+  <a class="top" href="#overview">top ↑</a>
+  <h2>Submitting cards and corrections</h2>
+  <p><code>HPC_Blitz_Card_Submit.html</code> (the launcher's <span class="btn">Submit a card or correction</span>) lets anyone send in a card that isn't in the database yet, or a correction to one that is. It saves nothing itself, so it works on the website too: the submission goes to the project on GitHub as an issue, where the maintainer checks it.</p>
+  <h3>Sending one in</h3>
+  <ol>
+    <li>Choose <span class="ui">New card</span> or <span class="ui">Correction to an existing card</span>. For a correction, find the card (same search as the other pages); its current values fill the form.</li>
+    <li>Fill in or change the card: title, numbers, category, key blanks and series, jaw, key stop, cutter, widen lines, spaces and depths (with optional alternative labels) and printed notes. Values can be typed in inches or millimetres (<span class="ui">Units</span>, top right). For a correction, the fields you change are highlighted. The preview and Checks update as you type.</li>
+    <li>Say <b>why / where the data comes from</b> (required), and optionally your name.</li>
+    <li>Click <span class="btn blue">Submit on GitHub…</span>. A new GitHub issue opens with everything filled in (a free GitHub account is needed). Check it, drag in a photo if you have one, and click <b>Submit new issue</b>. <span class="btn">Copy submission text</span> copies it instead, e.g. to email it.</li>
+  </ol>
+  <p>The issue shows the card (or, for a correction, each changed field as "was" and "suggested") in plain words, followed by an <code>hpc-card</code> block the maintainer imports - please leave that block as it is.</p>
+  <h3>Reviewing a submission (maintainer)</h3>
+  <p>On a copy of the files on your computer the page has a second tab, <span class="ui">Review a submission</span> (it isn't shown on the website).</p>
+  <ol>
+    <li>Copy the issue's text from GitHub (all of it, or just the <code>hpc-card</code> block) and paste it in. The issue # is picked up if the text includes the issue's link; otherwise type it.</li>
+    <li><b>New card:</b> check the values and preview. A warning shows if a card with the same HPC # or DSD # is already in the database (it may really be a correction). Click <span class="btn blue">Add as a new card in the Database Editor…</span>.</li>
+    <li><b>Correction:</b> a table shows each changed field, what the database has now and what is suggested; untick any you don't accept. A field you have changed since the submission was made is highlighted, with what the contributor saw. The preview shows the card with the ticked changes. Click <span class="btn blue">Apply the ticked changes in the Database Editor…</span>.</li>
+    <li>The Database Editor opens (or the open one is updated) with the change applied but <b>not saved</b>: a new card gets the next card #, status <code>needs review</code>, the review reason <code>contributed - check</code> and source <code>16</code> (Contributed); a correction keeps the card's number. Either way the card's info records the date, the issue # and the reason. Check it, then <span class="btn">Save</span>, commit and push - and close the issue on GitHub.</li>
+  </ol>
+</section>
+
 <section id="print">
   <a class="top" href="#overview">top ↑</a>
   <h2>Print List</h2>
@@ -444,7 +469,7 @@
   <h3>Preview and output</h3>
   <ul>
     <li>Every sheet is previewed ("Sheet 1 of N"). Two cards are centred as a pair; a single card is centred on its sheet.</li>
-    <li><b>Options:</b> <span class="ui">Print large title</span> (shared with the Card Maker); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice), Inches (10" across, 6" down) or Millimetres (250 mm, 150 mm).</li>
+    <li><b>Options:</b> <span class="ui">Print large title</span> (shared with the Card Maker); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice) or Print, in the units you edit in: 10 in across and 6 in down, or 250 mm and 150 mm.</li>
     <li><span class="btn blue">Print</span> prints all sheets landscape; <span class="btn">Download PDF</span> makes one PDF with every sheet; <span class="btn">Download SVG</span> saves one SVG per sheet.</li>
     <li>The Card Maker's printer correction is applied, turned for landscape. Print at Actual size, landscape, margins None.</li>
   </ul>
@@ -467,7 +492,7 @@
   </table>
   <h3>Settings</h3>
   <ul>
-    <li><b>Machine setup:</b> Vice (jaw), Key stop, Units.</li>
+    <li><b>Machine setup:</b> Vice (jaw), Key stop, Units (also the units of the scale-check rulers: an inch card prints 7 in / 9 in rulers, a metric card 170 mm / 220 mm).</li>
     <li><b>Scales:</b> value per division and how often to number, for depths and spaces; the range to print (blank = to the end of the arc); optionally draw the regular card's arc lines and end dots.</li>
     <li><b>Card text:</b> card ID and up to four title lines plus a note (blank lines fill in automatically from the setup).</li>
     <li><b>Calibration (advanced):</b> the same constants as the Card Maker - change only if you changed them there.</li>
@@ -502,7 +527,7 @@
     <li><b>Cut numbering:</b> Bow to tip (standard) or Tip to bow - sets the 1-6 numbers on the key sketch and the "CUTS READ …" caption.</li>
     <li>The card has a fill-in table (DEPTHS 0-9, SPACES 1-7, two CUTS columns 1-7 under SECTION), write-in lines for cutter, jaw, stop, keyway and key blank, a key sketch, a CARD # strip and a LOCATION box.</li>
     <li>The arcs sit exactly where the Card Maker's cards put them for Jaw A, so a hand-marked card lines up the same way.</li>
-    <li>Portrait, centred; same printer correction, ruler, Print / PDF / SVG as the other pages.</li>
+    <li>Portrait, centred; same printer correction, ruler (in the units you edit in), Print / PDF / SVG as the other pages.</li>
   </ul>
 </section>
 
@@ -529,7 +554,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.56, Database Editor 2.1, Print List 1.12, Micrometer Card 1.14 and Blank Card 1.3 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.57, Database Editor 2.2, Submit a Card 1.0, Print List 1.13, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
 </section>
 
 </main>
