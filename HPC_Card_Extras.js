@@ -1,5 +1,5 @@
 // Card extras for HPC_Blitz_Card_Maker.html - keep this file in the same folder as the page.
-// Written by HPC Database Editor v2.0 on 2026-12-15. Safe to edit by hand; the page works without it.
+// Written by HPC Database Editor v2.2 on 2026-12-17. Safe to edit by hand; the page works without it.
 // Each entry replaces the card data's own values when the card is loaded (anything left out keeps the data's value):
 //   series:      [[series, key blank], ...]   the series list (column 1, column 2); [] = no series lines
 //   title:       the card title printed in the top row
@@ -16,6 +16,5 @@ window.HPC_CARD_EXTRAS = {
   "id:42": {"series":[["AC, L, N, P","7K"],["S, T, X","1525"],["","1092B"],["","1092VA"],["","1092VR"],["","M2"]]},
   "id:44": {"series":[["Various National","D8785"],["cabinet disc lock","D8789"],["Factory codes","1069N"],["0=1 2=2 4=3 6=4","1069/E"],["","R03"],["","R01"],["C346A=31121"],["C390A=31211"],["C413A=13324"],["C415A=12343"],["C420A=13434"],["C642A=21222"]]},
   "id:60": {"series":[["MODELS 1,2,3,4,5,","M1,1092"],["6,11,33,34,35,36,","1092R,1K,2K"],["37,39,77,425,475","15K,17K"]]},
-  "id:67": {"series":[["K & N series"],["Direct digit codes"],["Read bow to tip"],["5½ = constr. MK"]]},
   "id:83": {"series":[["Direct digit codes","KW9"],["Read bow to tip","KW10"],["CW-1011 in 1st pos.","01-07743"],["CW-1014 in 2-6","01-07615"],["R = rekeying notch"],["MACS=4"]]}
 };

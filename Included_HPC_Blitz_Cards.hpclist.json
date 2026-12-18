@@ -1,0 +1,7701 @@
+{
+ "type": "hpc-print-list",
+ "name": "Common_Blitz_Cards",
+ "savedWith": "HPC Card Print List v1.13 (cards v1.57)",
+ "saved": "2026-12-17",
+ "cards": [
+  {
+   "key": "id:2",
+   "copies": 1,
+   "title": "HPC #: C2 · ARROW NEW LARGE PIN",
+   "state": {
+    "idText": "ARROW NEW LARGE PIN",
+    "cardNo": "HPC #: C2",
+    "dsd": "2",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Direct Digit Codes | AR5,AR6\nRead Tip to Bow | Sectionals: E,\n | F,G,H,J,K,L,P,\n | R",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".265",
+      "6"
+     ],
+     [
+      "2",
+      ".420",
+      "5"
+     ],
+     [
+      "3",
+      ".575",
+      "4"
+     ],
+     [
+      "4",
+      ".730",
+      "3"
+     ],
+     [
+      "5",
+      ".885",
+      "2"
+     ],
+     [
+      "6",
+      "1.040",
+      "1"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".312"
+     ],
+     [
+      "1",
+      ".298"
+     ],
+     [
+      "2",
+      ".284"
+     ],
+     [
+      "3",
+      ".270"
+     ],
+     [
+      "4",
+      ".256"
+     ],
+     [
+      "5",
+      ".242"
+     ],
+     [
+      "6",
+      ".228"
+     ],
+     [
+      "7",
+      ".214"
+     ],
+     [
+      "8",
+      ".200"
+     ],
+     [
+      "9",
+      ".186"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "CODES ON KEYS ARE READ TIP TO BOW\nMACS = 7, Progression Step = 2",
+    "cat": "lock",
+    "cardId": "2",
+    "source": {
+     "id": 2,
+     "dsd": "2",
+     "blitz": "C2",
+     "title": "ARROW NEW LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:2",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "ARROW NEW LARGE PIN",
+     "series": "Direct Digit Codes | AR5,AR6\nRead Tip to Bow | Sectionals: E,\n | F,G,H,J,K,L,P,\n | R",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "CODES ON KEYS ARE READ TIP TO BOW\nMACS = 7, Progression Step = 2",
+     "spaces": [
+      [
+       "1",
+       ".265",
+       "6"
+      ],
+      [
+       "2",
+       ".420",
+       "5"
+      ],
+      [
+       "3",
+       ".575",
+       "4"
+      ],
+      [
+       "4",
+       ".730",
+       "3"
+      ],
+      [
+       "5",
+       ".885",
+       "2"
+      ],
+      [
+       "6",
+       "1.040",
+       "1"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".312"
+      ],
+      [
+       "1",
+       ".298"
+      ],
+      [
+       "2",
+       ".284"
+      ],
+      [
+       "3",
+       ".270"
+      ],
+      [
+       "4",
+       ".256"
+      ],
+      [
+       "5",
+       ".242"
+      ],
+      [
+       "6",
+       ".228"
+      ],
+      [
+       "7",
+       ".214"
+      ],
+      [
+       "8",
+       ".200"
+      ],
+      [
+       "9",
+       ".186"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:3",
+   "copies": 1,
+   "title": "HPC #: C3 · BEST/ARROW/FALCON A2 IC",
+   "state": {
+    "idText": "BEST/ARROW/FALCON A2 IC",
+    "cardNo": "HPC #: C3",
+    "dsd": "3, 1200, 1207",
+    "cutter": "CW-90MC",
+    "vice": "A",
+    "stop": "tip",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Black tip stop",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "All codes | A, B, C\nDirect digit codes | D, DD, E\nRead tip to bow | F, G, H\nHorseshoe stop, | J, K, L\nfirst detent | M, N, Q\n | R, TB",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".988",
+      "7"
+     ],
+     [
+      "2",
+      ".838",
+      "6"
+     ],
+     [
+      "3",
+      ".688",
+      "5"
+     ],
+     [
+      "4",
+      ".538",
+      "4"
+     ],
+     [
+      "5",
+      ".388",
+      "3"
+     ],
+     [
+      "6",
+      ".238",
+      "2"
+     ],
+     [
+      "7",
+      ".088",
+      "1"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".318"
+     ],
+     [
+      "1",
+      ".305"
+     ],
+     [
+      "2",
+      ".293"
+     ],
+     [
+      "3",
+      ".280"
+     ],
+     [
+      "4",
+      ".268"
+     ],
+     [
+      "5",
+      ".255"
+     ],
+     [
+      "6",
+      ".243"
+     ],
+     [
+      "7",
+      ".230"
+     ],
+     [
+      "8",
+      ".218"
+     ],
+     [
+      "9",
+      ".205"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "CUTS ARE READ TIP TO BOW - USE HORSHOE TIP STOP IN 1ST DETENT POSITION\nYou may use Jaw B for better clamping, but seat the blank the same as Jaw A for proper depth",
+    "cat": "lock",
+    "cardId": "3",
+    "source": {
+     "id": 3,
+     "dsd": "3, 1200, 1207",
+     "blitz": "C3",
+     "title": "BEST/ARROW/FALCON A2 IC",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "tip"
+    },
+    "extrasKey": "id:3",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "BEST/ARROW/FALCON A2 IC",
+     "series": "All codes | A, B, C\nDirect digit codes | D, DD, E\nRead tip to bow | F, G, H\nHorseshoe stop, | J, K, L\nfirst detent | M, N, Q\n | R, TB",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "CUTS ARE READ TIP TO BOW - USE HORSHOE TIP STOP IN 1ST DETENT POSITION\nYou may use Jaw B for better clamping, but seat the blank the same as Jaw A for proper depth",
+     "spaces": [
+      [
+       "1",
+       ".988",
+       "7"
+      ],
+      [
+       "2",
+       ".838",
+       "6"
+      ],
+      [
+       "3",
+       ".688",
+       "5"
+      ],
+      [
+       "4",
+       ".538",
+       "4"
+      ],
+      [
+       "5",
+       ".388",
+       "3"
+      ],
+      [
+       "6",
+       ".238",
+       "2"
+      ],
+      [
+       "7",
+       ".088",
+       "1"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".318"
+      ],
+      [
+       "1",
+       ".305"
+      ],
+      [
+       "2",
+       ".293"
+      ],
+      [
+       "3",
+       ".280"
+      ],
+      [
+       "4",
+       ".268"
+      ],
+      [
+       "5",
+       ".255"
+      ],
+      [
+       "6",
+       ".243"
+      ],
+      [
+       "7",
+       ".230"
+      ],
+      [
+       "8",
+       ".218"
+      ],
+      [
+       "9",
+       ".205"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:5",
+   "copies": 1,
+   "title": "HPC #: C5 · CHICAGO/FORT SINGLE-SIDED DISC",
+   "state": {
+    "idText": "CHICAGO/FORT SINGLE-SIDED DISC",
+    "cardNo": "HPC #: C5",
+    "dsd": "6",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Various | 1096EN\nsee codes | 1041T\n | S1041T\n | 01122A\n | 1041E\n | 101AM",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".139"
+     ],
+     [
+      "2",
+      ".232"
+     ],
+     [
+      "3",
+      ".325"
+     ],
+     [
+      "4",
+      ".418"
+     ],
+     [
+      "5",
+      ".511"
+     ],
+     [
+      "6",
+      ".604"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".235"
+     ],
+     [
+      "3",
+      ".220"
+     ],
+     [
+      "4",
+      ".205"
+     ],
+     [
+      "5",
+      ".190"
+     ],
+     [
+      "6",
+      ".175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 4",
+    "cat": "lock",
+    "cardId": "5",
+    "source": {
+     "id": 5,
+     "dsd": "6",
+     "blitz": "C5",
+     "title": "CHICAGO/FORT SINGLE-SIDED DISC",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Series codes: AAB1-225 HK1-25 TN322-350 AM401-450 HMP1-300 USS1-90 AMG1-1000 JG1-200 V1250-1499 AS351-386 JK1-152 VF101-252 B250-800 K116-540 VH1-1000 BC101-300 KB501-835 W1-50 BD251-260 KJ1-152 W1190-1239 BJ1-1100 LL1-900 WE201-350 C501-1200 LLK1-50",
+      "Series codes: 1001-3000 CB500-749 LLM226-275 1001X-3000X CBM1-35 LL1H-LL225H 1001XA-3000XA CG1-54 LL1W-LL226W 1001XB-3000XB CHL1-25 LM501-1400 1001XC-3000XC",
+      "Series codes: 1-50 LW1-240 1001XD-3000XD DH1-50 LX251-450 1001XS-3000XS DSF1-225 LZ1-752 5071XS-9124XS EF1-80 MF501-1000 Y101-200 EW1-50 MG201-425 YD751-1000 FG1-20 ML101-325 1-26 FLT1-48 NN1-900 101-150 FR1-800 PA11-40 1250-1600 FX1151-3000",
+      "Series codes: 1-50 3001-3050 GD1-54 RP1-25 GK1-900 RRO1-100 GL501-525 RX401-500 GR1-456",
+      "Reed: 01-03-010",
+      "Reed: 01-03-005; 10-04-175, 179",
+      "Reed: 01-03-010, 011",
+      "3 to 5 spaces",
+      "Other source values: spaces 1-.140 2-.232 3-.325 4-.417 5-.510 6-.602 | depths 1-.250 2-.235 3-.220 4-.205 5-.190 | jaw A",
+      "another source lists 5 spaces",
+      "Other source values: spaces 1-.139 2-.232 3-.325 4-.418 5-.511 | depths 1-.250 2-.235 3-.220 4-.205 5-.190 | jaw A",
+      "Other source values: spaces 1-.140 2-.232 3-.325 4-.417 5-.510 | depths 1-.250 2-.235 3-.220 4-.205 5-.190 | jaw A",
+      "another source lists 7 spaces",
+      "Other source values: spaces 1-.140 2-.232 3-.325 4-.417 5-.510 6-.602 7-.762 | depths 1-.250 2-.235 3-.220 4-.205 5-.190 6-.175 | jaw A | cutter CW-1011",
+      "Other source values: spaces 1-.139 2-.232 3-.325 4-.418 5-.511 | depths 1-.250 2-.235 3-.220 4-.205 5-.190 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:5",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "CHICAGO/FORT SINGLE-SIDED DISC",
+     "series": "Various | 1096EN\nsee codes | 1041T\n | S1041T\n | 01122A\n | 1041E\n | 101AM",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 4",
+     "spaces": [
+      [
+       "1",
+       ".139"
+      ],
+      [
+       "2",
+       ".232"
+      ],
+      [
+       "3",
+       ".325"
+      ],
+      [
+       "4",
+       ".418"
+      ],
+      [
+       "5",
+       ".511"
+      ],
+      [
+       "6",
+       ".604"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".235"
+      ],
+      [
+       "3",
+       ".220"
+      ],
+      [
+       "4",
+       ".205"
+      ],
+      [
+       "5",
+       ".190"
+      ],
+      [
+       "6",
+       ".175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:34",
+   "copies": 1,
+   "title": "HPC #: CX32 · HUDSON DISC",
+   "state": {
+    "idText": "HUDSON DISC",
+    "cardNo": "HPC #: CX32",
+    "dsd": "40",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "EL, GA, GB, GG | H01\nHC, HL, HU, LL | 01122\nMA, MB, MM, W, X | L1054B\nW = 1.5, X = 2.5 | Y11",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".125"
+     ],
+     [
+      "2",
+      ".222"
+     ],
+     [
+      "3",
+      ".319"
+     ],
+     [
+      "4",
+      ".416"
+     ],
+     [
+      "5",
+      ".513"
+     ],
+     [
+      "6",
+      ".610"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "W",
+      ".240"
+     ],
+     [
+      "2",
+      ".230"
+     ],
+     [
+      "X",
+      ".220"
+     ],
+     [
+      "3",
+      ".210"
+     ],
+     [
+      "4/8",
+      ".190"
+     ],
+     [
+      "5/9",
+      ".170"
+     ],
+     [
+      "6",
+      ".150"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Hudson also makes locks that use Briggs & Stratton, Chicago, Corbin, and other keyways with\noriginal manufacturer specifications.",
+    "cat": "lock",
+    "cardId": "34",
+    "source": {
+     "id": 34,
+     "dsd": "40",
+     "blitz": "CX32",
+     "title": "HUDSON DISC",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 07-05-004, 09-03-001, 10-03-026",
+      "Reed: 08-03-006, 008, 10-03-004, 038",
+      "Reed: 06-02-042",
+      "Reed: 6-2-42; 8-3-26; 9-4-30, 31; 10-3-26; 10-4-41",
+      "Reed: 5-03-014; 6-2-42; 11-03-022",
+      "Series codes: BT1-40 HC701-759 P670-676 CB301-426 HC800-840 PMS348-697 CH001-120 HC900-924 PT680-739 CH501-550 HH101-250 R301-330 CH501-554",
+      "Series codes: RG1001-1100 501CH-550CH HL1-100 RS101-150 CJ101-200 HL201-400",
+      "Series codes: DA1-28 HON101-150 SW138A-158A DG1-300 HU1-360 SW138B-158B DL101-200 IBM326-525 SW101X-121X DP250-284 IE750-799 SW101Z-121Z DS201-243 J200-500 T36-45 DT102-165 K1-25 7701-720 DT266-284 K1-250 1321T-1345T DT711-720 K125-173 71321-11345 DT801-820 KL1-68 TE001-200 DTD1-20 KL101-200 TEM1-50 DTP1-20 KL801-900",
+      "Series codes: DTR1-10 KV50-1700 W501-550 E200-500 L1-28 X750-999 EFH101-150 LC501-550 XHL51-100 EFH151-162 LD1-250 XK1700-1949 EFH800-850 LK301-305 YHL101-150 EFH901-925 LL1-853 Z501-540 EL101-619 LL11-50 ZHL151-200 EM201-300 LL001-266 1-50 EM501-550 LL155-179 501-520 FF740-745 LL226-425 701-710 G1301-1425 LL431-630 1001-1010 GA101-350 LL850-874 1001-1020",
+      "Reed: 10-04-182, 183, 184",
+      "Reed: 6-02-004, 10-04-45, 14-4-079",
+      "another source lists 5 spaces",
+      "another source leaves out depths W-.240",
+      "another source numbers depths differently (4=4/8, 5=5/9)",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 | depths 1-.250 2-.230 X-.220 3-.210 4-.190 5-.170 6-.150 | jaw A",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 6-.610 | depths 2-.230 X-.220 3-.210 4-.190 5-.170 | jaw A",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 | depths 1-.250 2-.230 X-.220 3-.210 4-.190 5-.170 | jaw A",
+      "Differs: another source has depths 7-.180 that this card doesn't",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 6-.610 | depths 1-.250 W-.240 2-.230 X-.220 3-.210 4-.190 7-.180 5-.170 6-.150 | jaw A",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 | depths 1-.250 W-.240 2-.230 X-.220 3-.210 4-.190 7-.180 5-.170 6-.150 | jaw A",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 | depths 1-.250 W-.240 2-.230 X-.220 3-.210 4-.190 5-.170 6-.150 | jaw A",
+      "another source leaves out depths W-.240 X-.220",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 | depths 1-.250 2-.230 3-.210 4-.190 5-.170 | jaw A",
+      "Other source values: spaces 1-.125 2-.222 3-.319 4-.416 5-.513 6-.610 | depths 1-.250 W-.240 2-.230 X-.220 3-.210 4-.190 7-.180 5-.170 6-.150 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:34",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "HUDSON DISC",
+     "series": "EL, GA, GB, GG | H01\nHC, HL, HU, LL | 01122\nMA, MB, MM, W, X | L1054B\nW = 1.5, X = 2.5 | Y11",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Hudson also makes locks that use Briggs & Stratton, Chicago, Corbin, and other keyways with\noriginal manufacturer specifications.",
+     "spaces": [
+      [
+       "1",
+       ".125"
+      ],
+      [
+       "2",
+       ".222"
+      ],
+      [
+       "3",
+       ".319"
+      ],
+      [
+       "4",
+       ".416"
+      ],
+      [
+       "5",
+       ".513"
+      ],
+      [
+       "6",
+       ".610"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "W",
+       ".240"
+      ],
+      [
+       "2",
+       ".230"
+      ],
+      [
+       "X",
+       ".220"
+      ],
+      [
+       "3",
+       ".210"
+      ],
+      [
+       "4/8",
+       ".190"
+      ],
+      [
+       "5/9",
+       ".170"
+      ],
+      [
+       "6",
+       ".150"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:6",
+   "copies": 1,
+   "title": "HPC #: C6 · CHICAGO PIN",
+   "state": {
+    "idText": "CHICAGO PIN",
+    "cardNo": "HPC #: C6",
+    "dsd": "7",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Various | 1041Y\nsee codes | SC1041R\n | KP1-KP18\n | except KP9",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".156"
+     ],
+     [
+      "2",
+      ".296"
+     ],
+     [
+      "3",
+      ".436"
+     ],
+     [
+      "4",
+      ".576"
+     ],
+     [
+      "5",
+      ".716"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".266"
+     ],
+     [
+      "2",
+      ".250"
+     ],
+     [
+      "3",
+      ".234"
+     ],
+     [
+      "4",
+      ".218"
+     ],
+     [
+      "5",
+      ".202"
+     ],
+     [
+      "6",
+      ".186"
+     ],
+     [
+      "7",
+      ".170"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "For both 4 and 5 pin locks.  For small pin KP9 Steelcase see card CX14.",
+    "cat": "lock",
+    "cardId": "6",
+    "source": {
+     "id": 6,
+     "dsd": "7",
+     "blitz": "C6",
+     "title": "CHICAGO PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "Reed: 01-03-023",
+      "another source lists 4 spaces",
+      "Other source values: spaces 1-.156 2-.296 3-.436 4-.576 | depths 1-.266 2-.250 3-.234 4-.218 5-.202 6-.186 7-.170 | jaw A",
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.156 2-.296 3-.436 4-.576 5-.716 6-.856 | depths 1-.266 2-.250 3-.234 4-.218 5-.202 6-.186 7-.170 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:6",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "CHICAGO PIN",
+     "series": "Various | 1041Y\nsee codes | SC1041R\n | KP1-KP18\n | except KP9",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "For both 4 and 5 pin locks.  For small pin KP9 Steelcase see card CX14.",
+     "spaces": [
+      [
+       "1",
+       ".156"
+      ],
+      [
+       "2",
+       ".296"
+      ],
+      [
+       "3",
+       ".436"
+      ],
+      [
+       "4",
+       ".576"
+      ],
+      [
+       "5",
+       ".716"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".266"
+      ],
+      [
+       "2",
+       ".250"
+      ],
+      [
+       "3",
+       ".234"
+      ],
+      [
+       "4",
+       ".218"
+      ],
+      [
+       "5",
+       ".202"
+      ],
+      [
+       "6",
+       ".186"
+      ],
+      [
+       "7",
+       ".170"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:11",
+   "copies": 1,
+   "title": "HPC #: C11 · CORBIN DISC",
+   "state": {
+    "idText": "CORBIN DISC",
+    "cardNo": "HPC #: C11",
+    "dsd": "12",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AUE, AUG, BGM | CO68\nBTA,C,CAT,FAB, | \nGEK,HB,K,L,PD, | \nSSE,W | ",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".156"
+     ],
+     [
+      "2",
+      ".249"
+     ],
+     [
+      "3",
+      ".342"
+     ],
+     [
+      "4",
+      ".435"
+     ],
+     [
+      "5",
+      ".528"
+     ],
+     [
+      "6",
+      ".621"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".235"
+     ],
+     [
+      "3",
+      ".220"
+     ],
+     [
+      "4",
+      ".205"
+     ],
+     [
+      "5",
+      ".190"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "11",
+    "source": {
+     "id": 11,
+     "dsd": "12",
+     "blitz": "C11",
+     "title": "CORBIN DISC",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:11",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "CORBIN DISC",
+     "series": "AUE, AUG, BGM | CO68\nBTA,C,CAT,FAB, | \nGEK,HB,K,L,PD, | \nSSE,W | ",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".156"
+      ],
+      [
+       "2",
+       ".249"
+      ],
+      [
+       "3",
+       ".342"
+      ],
+      [
+       "4",
+       ".435"
+      ],
+      [
+       "5",
+       ".528"
+      ],
+      [
+       "6",
+       ".621"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".235"
+      ],
+      [
+       "3",
+       ".220"
+      ],
+      [
+       "4",
+       ".205"
+      ],
+      [
+       "5",
+       ".190"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:12",
+   "copies": 1,
+   "title": "HPC #: C12 · CORBIN SMALL PIN",
+   "state": {
+    "idText": "CORBIN SMALL PIN",
+    "cardNo": "HPC #: C12",
+    "dsd": "14",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | Misc.\n | see codes.\n | 1000G+\n | 1003A-M",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".172"
+     ],
+     [
+      "2",
+      ".297"
+     ],
+     [
+      "3",
+      ".422"
+     ],
+     [
+      "4",
+      ".547"
+     ],
+     [
+      "5",
+      ".672"
+     ],
+     [
+      "6",
+      ".797"
+     ],
+     [
+      "7",
+      ".922"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".281"
+     ],
+     [
+      "1",
+      ".269"
+     ],
+     [
+      "2",
+      ".256"
+     ],
+     [
+      "3",
+      ".244"
+     ],
+     [
+      "4",
+      ".231"
+     ],
+     [
+      "5",
+      ".219"
+     ],
+     [
+      "6",
+      ".206"
+     ],
+     [
+      "7",
+      ".194"
+     ],
+     [
+      "8",
+      ".182"
+     ],
+     [
+      "9",
+      ".169"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Codes read tip to bow.  Do not use this card for Corbin 4R or 9R keys, as the depths differ.\nSee Card #13 (DSD #15) for Corbin 4R and 9R cuts.",
+    "cat": "lock",
+    "cardId": "12",
+    "source": {
+     "id": 12,
+     "dsd": "14",
+     "blitz": "C12",
+     "title": "CORBIN SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Cuts are read and written tip to bow.",
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.172 2-.297 3-.422 4-.547 5-.672 6-.797 | depths 0-.281 1-.269 2-.256 3-.244 4-.231 5-.219 6-.206 7-.194 8-.181 9-.169 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:12",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "CORBIN SMALL PIN",
+     "series": " | Misc.\n | see codes.\n | 1000G+\n | 1003A-M",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Codes read tip to bow.  Do not use this card for Corbin 4R or 9R keys, as the depths differ.\nSee Card #13 (DSD #15) for Corbin 4R and 9R cuts.",
+     "spaces": [
+      [
+       "1",
+       ".172"
+      ],
+      [
+       "2",
+       ".297"
+      ],
+      [
+       "3",
+       ".422"
+      ],
+      [
+       "4",
+       ".547"
+      ],
+      [
+       "5",
+       ".672"
+      ],
+      [
+       "6",
+       ".797"
+      ],
+      [
+       "7",
+       ".922"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".281"
+      ],
+      [
+       "1",
+       ".269"
+      ],
+      [
+       "2",
+       ".256"
+      ],
+      [
+       "3",
+       ".244"
+      ],
+      [
+       "4",
+       ".231"
+      ],
+      [
+       "5",
+       ".219"
+      ],
+      [
+       "6",
+       ".206"
+      ],
+      [
+       "7",
+       ".194"
+      ],
+      [
+       "8",
+       ".182"
+      ],
+      [
+       "9",
+       ".169"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:16",
+   "copies": 1,
+   "title": "HPC #: C14, CX6A · CORBIN Z CLASS PRE-SYSTEM 70 IC",
+   "state": {
+    "idText": "CORBIN Z CLASS PRE-SYSTEM 70 IC",
+    "cardNo": "HPC #: C14, CX6A",
+    "dsd": "18, 3018",
+    "cutter": "CW-90MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "59 Series | D1 - D4\n60 Series | H1 - H8\n70 Series | L1 - L4\nL Series | 59A1 - 59D2\n | 60 & 70\n | 59A1 - 59D2\n | 60\n | 70\n | L1-L4\n | 1001EH+\n | 1011D1+\n | -",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".406"
+     ],
+     [
+      "3",
+      ".562"
+     ],
+     [
+      "4",
+      ".718"
+     ],
+     [
+      "5",
+      ".874"
+     ],
+     [
+      "6",
+      "1.030"
+     ],
+     [
+      "7",
+      "1.186"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".339"
+     ],
+     [
+      "2",
+      ".325"
+     ],
+     [
+      "3",
+      ".311"
+     ],
+     [
+      "4",
+      ".297"
+     ],
+     [
+      "5",
+      ".283"
+     ],
+     [
+      "6",
+      ".269"
+     ],
+     [
+      "7",
+      ".255"
+     ],
+     [
+      "8",
+      ".241"
+     ],
+     [
+      "9",
+      ".227"
+     ],
+     [
+      "10",
+      ".213"
+     ],
+     [
+      "11",
+      ".199"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 8, Progression Step = 2\nCodes on keys should be read tip to bow.  Depth 11 is used for construction master keying.\nSome Canadian locks need cuts .005\" deeper.  See DSD #619.",
+    "cat": "lock",
+    "cardId": "16",
+    "source": {
+     "id": 16,
+     "dsd": "18, 3018",
+     "blitz": "C14, CX6A",
+     "title": "CORBIN Z CLASS PRE-SYSTEM 70 IC",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "Cuts are read and written tip to bow.",
+      "another source leaves out depths 2-.325 4-.297 6-.269 8-.241 0-.213",
+      "another source has extra depths 6-.199",
+      "another source numbers depths differently (2=3, 3=5, 4=7, 5=9)",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 1-.339 2-.311 3-.283 4-.255 5-.227 6-.199 | jaw A",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 1-.339 2-.311 3-.283 4-.255 5-.227 6-.199 | jaw A | cutter CW-90MC",
+      "another source leaves out depths 2-.325 4-.297 6-.269 8-.241",
+      "another source numbers depths differently (2=3, 3=5, 4=7, 5=9, 5S=0)",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 1-.339 2-.311 3-.283 4-.255 5-.227 5S-.213 6-.199 | jaw A | cutter CW-90MC",
+      "another source has extra depths A-.202",
+      "another source numbers depths differently (0=1, 1=2, 2=3, 3=4, 4=5, 5=6, 6=7, 7=8, 8=9, 9=0)",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 0-.340 1-.326 2-.312 3-.298 4-.284 5-.270 6-.256 7-.242 8-.228 9-.214 A-.202 | jaw A | cutter CW-90MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:16",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "CORBIN Z CLASS PRE-SYSTEM 70 IC",
+     "series": "59 Series | D1 - D4\n60 Series | H1 - H8\n70 Series | L1 - L4\nL Series | 59A1 - 59D2\n | 60 & 70\n | 59A1 - 59D2\n | 60\n | 70\n | L1-L4\n | 1001EH+\n | 1011D1+\n | -",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 8, Progression Step = 2\nCodes on keys should be read tip to bow.  Depth 11 is used for construction master keying.\nSome Canadian locks need cuts .005\" deeper.  See DSD #619.",
+     "spaces": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".406"
+      ],
+      [
+       "3",
+       ".562"
+      ],
+      [
+       "4",
+       ".718"
+      ],
+      [
+       "5",
+       ".874"
+      ],
+      [
+       "6",
+       "1.030"
+      ],
+      [
+       "7",
+       "1.186"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".339"
+      ],
+      [
+       "2",
+       ".325"
+      ],
+      [
+       "3",
+       ".311"
+      ],
+      [
+       "4",
+       ".297"
+      ],
+      [
+       "5",
+       ".283"
+      ],
+      [
+       "6",
+       ".269"
+      ],
+      [
+       "7",
+       ".255"
+      ],
+      [
+       "8",
+       ".241"
+      ],
+      [
+       "9",
+       ".227"
+      ],
+      [
+       "10",
+       ".213"
+      ],
+      [
+       "11",
+       ".199"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:20",
+   "copies": 1,
+   "title": "HPC #: C16 · DEXTER LARGE PIN",
+   "state": {
+    "idText": "DEXTER LARGE PIN",
+    "cardNo": "HPC #: C16",
+    "dsd": "25",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | DE6\n | D1054K\n | A1054KD\n | MD1054K\n | 1170B+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".216"
+     ],
+     [
+      "2",
+      ".371"
+     ],
+     [
+      "3",
+      ".526"
+     ],
+     [
+      "4",
+      ".681"
+     ],
+     [
+      "5",
+      ".836"
+     ],
+     [
+      "6",
+      ".991"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".320"
+     ],
+     [
+      "1",
+      ".305"
+     ],
+     [
+      "2",
+      ".290"
+     ],
+     [
+      "3",
+      ".275"
+     ],
+     [
+      "4",
+      ".260"
+     ],
+     [
+      "5",
+      ".245"
+     ],
+     [
+      "6",
+      ".230"
+     ],
+     [
+      "7",
+      ".215"
+     ],
+     [
+      "8",
+      ".200"
+     ],
+     [
+      "9",
+      ".185"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 6, Progression Step = 2",
+    "cat": "lock",
+    "cardId": "20",
+    "source": {
+     "id": 20,
+     "dsd": "25",
+     "blitz": "C16",
+     "title": "DEXTER LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source leaves out depths 5-.245",
+      "Other source values: spaces 1-.216 2-.371 3-.526 4-.681 5-.836 6-.991 | depths 0-.320 1-.305 2-.290 3-.275 4-.260 6-.230 7-.215 8-.200 9-.185 | jaw A",
+      "another source lists 5 spaces",
+      "Other source values: spaces 1-.216 2-.371 3-.526 4-.681 5-.836 | depths 0-.320 1-.305 2-.290 3-.275 4-.260 5-.245 6-.230 7-.215 8-.200 9-.185 | jaw A",
+      "Other source values: spaces 1-.213 2-.369 3-.525 4-.681 5-.837 6-.993 | depths 0-.320 1-.305 2-.290 3-.275 4-.260 5-.245 6-.230 7-.215 8-.200 | jaw A | cutter CW-14MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:20",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "DEXTER LARGE PIN",
+     "series": " | DE6\n | D1054K\n | A1054KD\n | MD1054K\n | 1170B+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 6, Progression Step = 2",
+     "spaces": [
+      [
+       "1",
+       ".216"
+      ],
+      [
+       "2",
+       ".371"
+      ],
+      [
+       "3",
+       ".526"
+      ],
+      [
+       "4",
+       ".681"
+      ],
+      [
+       "5",
+       ".836"
+      ],
+      [
+       "6",
+       ".991"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".320"
+      ],
+      [
+       "1",
+       ".305"
+      ],
+      [
+       "2",
+       ".290"
+      ],
+      [
+       "3",
+       ".275"
+      ],
+      [
+       "4",
+       ".260"
+      ],
+      [
+       "5",
+       ".245"
+      ],
+      [
+       "6",
+       ".230"
+      ],
+      [
+       "7",
+       ".215"
+      ],
+      [
+       "8",
+       ".200"
+      ],
+      [
+       "9",
+       ".185"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:32",
+   "copies": 1,
+   "title": "HPC #: C26 · HUDSON SMALL PIN",
+   "state": {
+    "idText": "HUDSON SMALL PIN",
+    "cardNo": "HPC #: C26",
+    "dsd": "38",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AD, BH, D, DA, F | 22B\nFC, FH, H, HL, HU | R22B\nJB, L, MH, P, PC | R1003M\nPM, XA | 1003M\n | C0106",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".191"
+     ],
+     [
+      "2",
+      ".316"
+     ],
+     [
+      "3",
+      ".441"
+     ],
+     [
+      "4",
+      ".566"
+     ],
+     [
+      "5",
+      ".691"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".290"
+     ],
+     [
+      "1",
+      ".272"
+     ],
+     [
+      "2",
+      ".254"
+     ],
+     [
+      "3",
+      ".236"
+     ],
+     [
+      "4",
+      ".218"
+     ],
+     [
+      "5",
+      ".200"
+     ],
+     [
+      "6",
+      ".182"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "32",
+    "source": {
+     "id": 32,
+     "dsd": "38",
+     "blitz": "C26",
+     "title": "HUDSON SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 02-04-011, 069; 05-03-024, 027; 08-03-001",
+      "Reed: 09-04-025; 10-04-042",
+      "Reed: 06-02-042, 08-03-014",
+      "Series codes: F301-350 L001-010 VBH250-1249 2500 FC1-350 L700-799 UH1-62 AE001-500 FH751-1000 MH500-750 1-10 AH700-949 G401-500 P201-300 14-3000 BB401-450 H001-1000 P401-650 011-020 BH101-300 H0001-4350 PC001-500 301-450",
+      "Series codes: HG001-150 PMI100-149 700-799 5075 HL001-250 S1-50 701-760 D301-350",
+      "Series codes: 8001-9000 301E-450E HU001-100 T1-51 F1-25 JB001-300 7401-412 FO1-161"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:32",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "HUDSON SMALL PIN",
+     "series": " | 1003M\n | R1003M\n | 1503\n | 1503\n | 1003M\n | 1003M\n | R1003M\n | 1003M+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".191"
+      ],
+      [
+       "2",
+       ".316"
+      ],
+      [
+       "3",
+       ".441"
+      ],
+      [
+       "4",
+       ".566"
+      ],
+      [
+       "5",
+       ".691"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".290"
+      ],
+      [
+       "1",
+       ".272"
+      ],
+      [
+       "2",
+       ".254"
+      ],
+      [
+       "3",
+       ".236"
+      ],
+      [
+       "4",
+       ".218"
+      ],
+      [
+       "5",
+       ".200"
+      ],
+      [
+       "6",
+       ".182"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:35",
+   "copies": 1,
+   "title": "HPC #: C27 · ILCO SMALL PIN",
+   "state": {
+    "idText": "ILCO SMALL PIN",
+    "cardNo": "HPC #: C27",
+    "dsd": "41",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AH1-50 | X1054A\nC26-50 | X1054JK\nC8000-9599 | X1054JA\nS12-23 | ",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".162"
+     ],
+     [
+      "2",
+      ".287"
+     ],
+     [
+      "3",
+      ".412"
+     ],
+     [
+      "4",
+      ".537"
+     ],
+     [
+      "5",
+      ".662"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".270"
+     ],
+     [
+      "2",
+      ".252"
+     ],
+     [
+      "3",
+      ".234"
+     ],
+     [
+      "4",
+      ".216"
+     ],
+     [
+      "5",
+      ".198"
+     ],
+     [
+      "6",
+      ".180"
+     ],
+     [
+      "7",
+      ".162"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "35",
+    "source": {
+     "id": 35,
+     "dsd": "41",
+     "blitz": "C27",
+     "title": "ILCO SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 02-03-001, 023"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:35",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "ILCO SMALL PIN",
+     "series": "AH1-50 | X1054A\nC26-50 | X1054JK\nC8000-9599 | X1054JA\nS12-23 | ",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".162"
+      ],
+      [
+       "2",
+       ".287"
+      ],
+      [
+       "3",
+       ".412"
+      ],
+      [
+       "4",
+       ".537"
+      ],
+      [
+       "5",
+       ".662"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".270"
+      ],
+      [
+       "2",
+       ".252"
+      ],
+      [
+       "3",
+       ".234"
+      ],
+      [
+       "4",
+       ".216"
+      ],
+      [
+       "5",
+       ".198"
+      ],
+      [
+       "6",
+       ".180"
+      ],
+      [
+       "7",
+       ".162"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:37",
+   "copies": 1,
+   "title": "HPC #: C29 · ILLINOIS/TIMBERLINE SINGLE SIDED DISC",
+   "state": {
+    "idText": "ILLINOIS/TIMBERLINE SINGLE SIDED DISC",
+    "cardNo": "HPC #: C29",
+    "dsd": "44",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "A3000-A3799 | 1043B,C,D,E\nB600-B799 | 1043ED,G\nP100-P758 | 1043J\n1-26T | \n100T-687T | \n100TA-999TA | ",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".137"
+     ],
+     [
+      "2",
+      ".230"
+     ],
+     [
+      "3",
+      ".323"
+     ],
+     [
+      "4",
+      ".416"
+     ],
+     [
+      "5",
+      ".509"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".248",
+      "4"
+     ],
+     [
+      "2",
+      ".228",
+      "3"
+     ],
+     [
+      "3",
+      ".208",
+      "2"
+     ],
+     [
+      "4",
+      ".188",
+      "1"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Timberline cut depths read from 4 to 1 as shown below (See DSD #373)",
+    "cat": "lock",
+    "cardId": "37",
+    "source": {
+     "id": 37,
+     "dsd": "44",
+     "blitz": "C29",
+     "title": "ILLINOIS/TIMBERLINE SINGLE SIDED DISC",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "Reed: 09-04-090",
+      "another source numbers depths differently (4=1, 3=2, 2=3, 1=4)",
+      "Other source values: spaces 1-.137 2-.230 3-.323 4-.416 5-.509 | depths 4-.248 3-.228 2-.208 1-.188 | jaw A",
+      "Other source values: spaces 1-.137 2-.230 3-.323 4-.416 5-.509 | depths 4-.248 3-.228 2-.208 1-.188 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:37",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "ILLINOIS/TIMBERLINE SINGLE SIDED DISC",
+     "series": "A3000-A3799 | 1043B,C,D,E\nB600-B799 | 1043ED,G\nP100-P758 | 1043J\n1-26T | \n100T-687T | \n100TA-999TA | ",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Timberline cut depths read from 4 to 1 as shown below (See DSD #373)",
+     "spaces": [
+      [
+       "1",
+       ".137"
+      ],
+      [
+       "2",
+       ".230"
+      ],
+      [
+       "3",
+       ".323"
+      ],
+      [
+       "4",
+       ".416"
+      ],
+      [
+       "5",
+       ".509"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".248",
+       "4"
+      ],
+      [
+       "2",
+       ".228",
+       "3"
+      ],
+      [
+       "3",
+       ".208",
+       "2"
+      ],
+      [
+       "4",
+       ".188",
+       "1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:38",
+   "copies": 1,
+   "title": "HPC #: C30 · AMERICAN LOCK SMALL PIN",
+   "state": {
+    "idText": "AMERICAN LOCK SMALL PIN",
+    "cardNo": "HPC #: C30",
+    "dsd": "45",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Junkunc/American | PTKB-1\n4 digit: restricted | PTKB-2\n5 & 6 digit: direct | PT747-1\n | 1045\n | A1045\n | A1041U",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".156"
+     ],
+     [
+      "2",
+      ".281"
+     ],
+     [
+      "3",
+      ".406"
+     ],
+     [
+      "4",
+      ".531"
+     ],
+     [
+      "5",
+      ".656"
+     ],
+     [
+      "6",
+      ".781"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".284"
+     ],
+     [
+      "2",
+      ".268"
+     ],
+     [
+      "3",
+      ".253"
+     ],
+     [
+      "4",
+      ".237"
+     ],
+     [
+      "5",
+      ".221"
+     ],
+     [
+      "6",
+      ".206"
+     ],
+     [
+      "7",
+      ".190"
+     ],
+     [
+      "8",
+      ".175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 4, PROGRESSION STEP = 2\nDeep cuts next to shallow cuts may leave a hook, remove jagged points for smooth operation.",
+    "cat": "lock",
+    "cardId": "38",
+    "source": {
+     "id": 38,
+     "dsd": "45",
+     "blitz": "C30",
+     "title": "AMERICAN LOCK SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Depth 0-.296 is used for masterkeying.",
+      "another source numbers depths differently (0=1, 1=2, 2=3, 3=4, 4=5, 5=6, 6=7, 7=8)",
+      "Other source values: spaces 1-.159 2-.284 3-.409 4-.534 5-.659 6-.784 | depths 0-.284 1-.268 2-.253 3-.237 4-.222 5-.206 6-.190 7-.175 | jaw A",
+      "Other source values: spaces 1-.159 2-.284 3-.409 4-.534 5-.659 6-.784 | depths 0-.284 1-.268 2-.253 3-.237 4-.222 5-.206 6-.190 7-.175 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:38",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "AMERICAN LOCK SMALL PIN",
+     "series": " | 1045\n | A1045\n | 1046\n | 1046A\n | 1046A\n | 600K\n | 700K (Orig)\n | 1046+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 4, PROGRESSION STEP = 2\nDeep cuts next to shallow cuts may leave a hook, remove jagged points for smooth operation.",
+     "spaces": [
+      [
+       "1",
+       ".156"
+      ],
+      [
+       "2",
+       ".281"
+      ],
+      [
+       "3",
+       ".406"
+      ],
+      [
+       "4",
+       ".531"
+      ],
+      [
+       "5",
+       ".656"
+      ],
+      [
+       "6",
+       ".781"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".284"
+      ],
+      [
+       "2",
+       ".268"
+      ],
+      [
+       "3",
+       ".253"
+      ],
+      [
+       "4",
+       ".237"
+      ],
+      [
+       "5",
+       ".221"
+      ],
+      [
+       "6",
+       ".206"
+      ],
+      [
+       "7",
+       ".190"
+      ],
+      [
+       "8",
+       ".175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:39",
+   "copies": 1,
+   "title": "HPC #: C31 · KWIKSET LARGE PIN",
+   "state": {
+    "idText": "KWIKSET LARGE PIN",
+    "cardNo": "HPC #: C31",
+    "dsd": "46",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "5-6 PIN KWIKSET | KW1,KW1K\n | \nNOTE: DO NOT | \nUSE WITH | \nKWIKSET TITAN. | \nSEE CARD #83 | \nHPC C31X | ",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".247"
+     ],
+     [
+      "2",
+      ".397"
+     ],
+     [
+      "3",
+      ".547"
+     ],
+     [
+      "4",
+      ".697"
+     ],
+     [
+      "5",
+      ".847"
+     ],
+     [
+      "6",
+      ".997"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".329"
+     ],
+     [
+      "2",
+      ".306"
+     ],
+     [
+      "3",
+      ".283"
+     ],
+     [
+      "4",
+      ".260"
+     ],
+     [
+      "5",
+      ".237"
+     ],
+     [
+      "6",
+      ".214"
+     ],
+     [
+      "7",
+      ".191"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": true,
+    "wideOff": "0.085",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 4, Progression Step = 1.\nWiden cuts as shown when using original Kwikset pins and CW-14MC cutter.\nNo widening needed if using CW-1014 cutter.",
+    "cat": "lock",
+    "cardId": "39",
+    "source": {
+     "id": 39,
+     "dsd": "46",
+     "blitz": "C31",
+     "title": "KWIKSET LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 5 spaces",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 7-.191 | jaw A",
+      "Differs: cutter CW-1014 in another source",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 7-.191 | jaw A | cutter CW-1014",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 7-.191 | jaw A | cutter CW-14MC",
+      "Differs: another source has depths 5-.252 that this card doesn't",
+      "another source leaves out depths 6-.214",
+      "another source numbers depths differently (6=5)",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 6-.997 | depths 1-.328 2-.305 3-.282 4-.259 5-.252 6-.236 7-.190 | jaw A | cutter CW-14MC",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 | jaw A | cutter CW-1014",
+      "Differs: cutter CW-90MC in another source",
+      "Other source values: spaces 1-.247 2-.397 3-.547 4-.697 5-.847 | depths 1-.328 2-.305 3-.282 4-.259 5-.236 6-.213 7-.190 | jaw A | cutter CW-90MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:39",
+    "base": {
+     "wideLines": true,
+     "wideOff": "0.085",
+     "cat": "lock",
+     "idText": "KWIKSET LARGE PIN",
+     "series": "5-6 PIN KWIKSET | KW1,KW1K\n | \nNOTE: DO NOT | \nUSE WITH | \nKWIKSET TITAN. | \nSEE CARD #83 | \nHPC C31X | ",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 4, Progression Step = 1.\nWiden cuts as shown when using original Kwikset pins and CW-14MC cutter.\nNo widening needed if using CW-1014 cutter.",
+     "spaces": [
+      [
+       "1",
+       ".247"
+      ],
+      [
+       "2",
+       ".397"
+      ],
+      [
+       "3",
+       ".547"
+      ],
+      [
+       "4",
+       ".697"
+      ],
+      [
+       "5",
+       ".847"
+      ],
+      [
+       "6",
+       ".997"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".329"
+      ],
+      [
+       "2",
+       ".306"
+      ],
+      [
+       "3",
+       ".283"
+      ],
+      [
+       "4",
+       ".260"
+      ],
+      [
+       "5",
+       ".237"
+      ],
+      [
+       "6",
+       ".214"
+      ],
+      [
+       "7",
+       ".191"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:83",
+   "copies": 1,
+   "title": "HPC #: C31X · KWIKSET TITAN",
+   "state": {
+    "idText": "KWIKSET TITAN",
+    "cardNo": "HPC #: C31X",
+    "dsd": "94, 3094, 4094",
+    "cutter": "CW-1014",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Direct digit codes | KW9\nRead bow to tip | KW10\nCW-1011 in 1st pos. | 01-07743\nCW-1014 in 2-6 | 01-07615\nR = rekeying notch\nMACS=4",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".097"
+     ],
+     [
+      "2",
+      ".247"
+     ],
+     [
+      "3",
+      ".397"
+     ],
+     [
+      "4",
+      ".547"
+     ],
+     [
+      "5",
+      ".697"
+     ],
+     [
+      "6",
+      ".847"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".329"
+     ],
+     [
+      "2",
+      ".306"
+     ],
+     [
+      "3",
+      ".283"
+     ],
+     [
+      "4",
+      ".260"
+     ],
+     [
+      "R",
+      ".249"
+     ],
+     [
+      "5",
+      ".237"
+     ],
+     [
+      "6",
+      ".214"
+     ],
+     [
+      "7",
+      ".191"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": true,
+    "wideOff": "0.085",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Cuts must be widened as shown if using a CW-1011 cutter and original Kwikset pins.\nFirst cut is close to shoulder and should be made with CW-1011 cutter.  Do not cut into shoulder!\nRekeying notch (R) is cut on bottom of key blade between spaces 2 & 3.",
+    "cat": "lock",
+    "cardId": "83",
+    "source": {
+     "id": 83,
+     "dsd": "94, 3094, 4094",
+     "blitz": "C31X",
+     "title": "KWIKSET TITAN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Differs: cutter CW-14MC in another source",
+      "Other source values: spaces 1-.097 2-.247 3-.397 4-.547 5-.697 6-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 7-.191 | jaw A | cutter CW-14MC",
+      "Differs: another source has depths 5-.252 that this card doesn't",
+      "another source leaves out depths 6-.214",
+      "another source numbers depths differently (6=5)",
+      "Other source values: spaces 1-.097 2-.247 3-.397 4-.546 5-.697 6-.847 | depths 1-.328 2-.305 3-.282 4-.259 5-.252 6-.236 7-.190 | jaw A | cutter CW-14MC",
+      "Differs: cutter CW-1014 in another source",
+      "Other source values: spaces 1-.097 2-.247 3-.397 4-.547 5-.697 6-.847 | depths 1-.329 2-.306 3-.283 4-.260 5-.237 6-.214 7-.191 | jaw A | cutter CW-1014"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:83",
+    "base": {
+     "wideLines": true,
+     "wideOff": "0.085",
+     "cat": "lock",
+     "idText": "KWIKSET TITAN",
+     "series": " | A1176ST\n | -",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Cuts must be widened as shown if using a CW-1011 cutter and original Kwikset pins.\nFirst cut is close to shoulder and should be made with CW-1011 cutter.  Do not cut into shoulder!\nRekeying notch (R) is cut on bottom of key blade between spaces 2 & 3.",
+     "spaces": [
+      [
+       "1",
+       ".097"
+      ],
+      [
+       "2",
+       ".247"
+      ],
+      [
+       "3",
+       ".397"
+      ],
+      [
+       "4",
+       ".547"
+      ],
+      [
+       "5",
+       ".697"
+      ],
+      [
+       "6",
+       ".847"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".329"
+      ],
+      [
+       "2",
+       ".306"
+      ],
+      [
+       "3",
+       ".283"
+      ],
+      [
+       "4",
+       ".260"
+      ],
+      [
+       "R",
+       ".249"
+      ],
+      [
+       "5",
+       ".237"
+      ],
+      [
+       "6",
+       ".214"
+      ],
+      [
+       "7",
+       ".191"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:42",
+   "copies": 1,
+   "title": "HPC #: C34 · MASTER SMALL PIN (7K/M2)",
+   "state": {
+    "idText": "MASTER SMALL PIN (7K/M2)",
+    "cardNo": "HPC #: C34",
+    "dsd": "49",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "AC, L, N, P | 7K\nS, T, X | 1525\n | 1092B\n | 1092VA\n | 1092VR\n | M2",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".135"
+     ],
+     [
+      "2",
+      ".260"
+     ],
+     [
+      "3",
+      ".385"
+     ],
+     [
+      "4",
+      ".510"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".210"
+     ],
+     [
+      "1",
+      ".195"
+     ],
+     [
+      "2",
+      ".180"
+     ],
+     [
+      "3",
+      ".165"
+     ],
+     [
+      "4",
+      ".150"
+     ],
+     [
+      "5",
+      ".135"
+     ],
+     [
+      "6",
+      ".120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Gauge key blank in front of Jaw B stub, not on vice base as you would with Jaw A.\nDo not use this card for the more common M1 / 1092 key blank;  use card #43 / HPC C35.",
+    "cat": "lock",
+    "cardId": "42",
+    "source": {
+     "id": 42,
+     "dsd": "49",
+     "blitz": "C34",
+     "title": "MASTER SMALL PIN (7K/M2)",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 01-M39, M75, M83, M89, M137; 04-M08, etc.",
+      "Use narrow side of vise.",
+      "Series codes: AC1-4500 N200-1000 T1-4000 AQ1-4500 P1-1000 X1-1650 L101-500 S1-1000 X01-999",
+      "another source leaves out depths 0-.210",
+      "another source has extra depths 0-.212",
+      "Other source values: spaces 1-.132 2-.257 3-.382 4-.507 | depths 0-.212 1-.196 2-.181 3-.165 4-.150 5-.134 6-.119 | jaw B"
+     ],
+     "jaw": "B",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:42",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER SMALL PIN (7K/M2)",
+     "series": " | 1092B",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Gauge key blank in front of Jaw B stub, not on vice base as you would with Jaw A.\nDo not use this card for the more common M1 / 1092 key blank;  use card #43 / HPC C35.",
+     "spaces": [
+      [
+       "1",
+       ".135"
+      ],
+      [
+       "2",
+       ".260"
+      ],
+      [
+       "3",
+       ".385"
+      ],
+      [
+       "4",
+       ".510"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".210"
+      ],
+      [
+       "1",
+       ".195"
+      ],
+      [
+       "2",
+       ".180"
+      ],
+      [
+       "3",
+       ".165"
+      ],
+      [
+       "4",
+       ".150"
+      ],
+      [
+       "5",
+       ".135"
+      ],
+      [
+       "6",
+       ".120"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:43",
+   "copies": 1,
+   "title": "HPC #: C35 · MASTER STANDARD (M1 / 1092)",
+   "state": {
+    "idText": "MASTER STANDARD (M1 / 1092)",
+    "cardNo": "HPC #: C35",
+    "dsd": "50",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "1-10000 | 1K\n10/11/13/20/23 | 15K\n26/34/35H | 17K\n10L/N/R/T | 1092\n19N, 21T | 1092N\nA, E, J, J3U, O | 1092H\nU, USN, W, X | M1\n | M10\n | M11",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".185"
+     ],
+     [
+      "2",
+      ".310"
+     ],
+     [
+      "3",
+      ".435"
+     ],
+     [
+      "4",
+      ".560"
+     ],
+     [
+      "5",
+      ".685"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".275"
+     ],
+     [
+      "1",
+      ".260"
+     ],
+     [
+      "2",
+      ".245"
+     ],
+     [
+      "3",
+      ".230"
+     ],
+     [
+      "4",
+      ".215"
+     ],
+     [
+      "5",
+      ".200"
+     ],
+     [
+      "6",
+      ".185"
+     ],
+     [
+      "7",
+      ".170"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 4, Progression Step = 1\nThis card is for most common Master padlocks.\nSee card #42 (HPC C34) for small pin, and card #86 (HPC C103A) for Master Pro Series.",
+    "cat": "lock",
+    "cardId": "43",
+    "source": {
+     "id": 43,
+     "dsd": "50",
+     "blitz": "C35",
+     "title": "MASTER STANDARD (M1 / 1092)",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "another source leaves out depths 0-.275 7-.170",
+      "another source has extra depths 0-.277 7-.168",
+      "Other source values: spaces 1-.187 2-.312 3-.437 4-.562 5-.687 6-.812 | depths 0-.277 1-.261 2-.246 3-.230 4-.215 5-.199 6-.184 7-.168 | jaw A"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:43",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER STANDARD (M1 / 1092)",
+     "series": "1-10000 | 1K\n10/11/13/20/23 | 15K\n26/34/35H | 17K\n10L/N/R/T | 1092\n19N, 21T | 1092N\nA, E, J, J3U, O | 1092H\nU, USN, W, X | M1\n | M10\n | M11",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 4, Progression Step = 1\nThis card is for most common Master padlocks.\nSee card #42 (HPC C34) for small pin, and card #86 (HPC C103A) for Master Pro Series.",
+     "spaces": [
+      [
+       "1",
+       ".185"
+      ],
+      [
+       "2",
+       ".310"
+      ],
+      [
+       "3",
+       ".435"
+      ],
+      [
+       "4",
+       ".560"
+      ],
+      [
+       "5",
+       ".685"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".275"
+      ],
+      [
+       "1",
+       ".260"
+      ],
+      [
+       "2",
+       ".245"
+      ],
+      [
+       "3",
+       ".230"
+      ],
+      [
+       "4",
+       ".215"
+      ],
+      [
+       "5",
+       ".200"
+      ],
+      [
+       "6",
+       ".185"
+      ],
+      [
+       "7",
+       ".170"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:44",
+   "copies": 1,
+   "title": "HPC #: C37 · NATIONAL CABINET SINGLE-SIDED DISC",
+   "state": {
+    "idText": "NATIONAL CABINET SINGLE-SIDED DISC",
+    "cardNo": "HPC #: C37",
+    "dsd": "52",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Various National | D8785\ncabinet disc lock | D8789\nFactory codes | 1069N\n0=1 2=2 4=3 6=4 | 1069/E\n | R03\n | R01\nC346A=31121\nC390A=31211\nC413A=13324\nC415A=12343\nC420A=13434\nC642A=21222",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".156"
+     ],
+     [
+      "2",
+      ".249"
+     ],
+     [
+      "3",
+      ".342"
+     ],
+     [
+      "4",
+      ".435"
+     ],
+     [
+      "5",
+      ".528"
+     ],
+     [
+      "6",
+      ".621"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250",
+      "0"
+     ],
+     [
+      "2",
+      ".225",
+      "2"
+     ],
+     [
+      "3",
+      ".200",
+      "4"
+     ],
+     [
+      "4",
+      ".175",
+      "6"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Factory codes are listed bow to tip using depths 0,2,4,6 instead of 1,2,3,4.",
+    "cat": "lock",
+    "cardId": "44",
+    "source": {
+     "id": 44,
+     "dsd": "52",
+     "blitz": "C37",
+     "title": "NATIONAL CABINET SINGLE-SIDED DISC",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 02-05-029, 065, 08-05-015, etc.",
+      "Series codes: AM3001-3200 GF201-400 U1A-U783A AM3401-3600 K1A-K41A VA1-15 AMC3001-3200 K1C-K1000C WB1-634 AMD3401-3600 K1001C-K1200C X1A-X783A B1-175 K1E-K625E XB1-15 B1A-B783A KM1A-KM783A XC1-15 C1-642 L1A-L783A XD1-15 C1-1000 M1A-M783A XE1-15 1C-1000C M1C-M1000C XK1-15 CA1-633 M1001C-M1200C XM1-15 C1A-C783A M1E-M625E XP1-15 C401A-C410A N1C-N1000C Y1A-Y783A C1B-C175B N1001C-N1200C YF1-15 C1C-C1000C N1E-N625E YG1-15",
+      "Series codes: PA1-634 YH1-15 D1-550 PB1-634 YJ1-15 D1A-D783A PG1-575 YL1-35 D1AR-D783AR PK1-650 YM1-15 D1B-D175B PM1-634 YN1-15 D1C-D1000C PS1-150 YR1-49 D1001C-D1200C PU1-575 YT1-49 D1E-625E PW1-172 YU1-49 001E-625E RA1-633 YV1-40 E1A-E41A RD1-615 YW1-40 F1A-F783A RD1M-RD41M YX1-49 FF1-574 RJ1-15 YY1-15 G1A-G41A SW1-633 YZ1-15 G1A-G783A TFC1-633 Z1A-Z41A",
+      "another source leaves out depths 3-.200",
+      "another source numbers depths differently (0-1=1, 2-2=2, 6-4=4)",
+      "Other source values: spaces 1-.156 2-.249 3-.342 4-.435 5-.528 6-.621 | depths 0-1-.250 2-2-.225 6-4-.175 | jaw A"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:44",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "NATIONAL CABINET SINGLE-SIDED DISC",
+     "series": " | 1069E\n | 1069FL\n | 1069G\n | 1069H\n | 1069+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Factory codes are listed bow to tip using depths 0,2,4,6 instead of 1,2,3,4.",
+     "spaces": [
+      [
+       "1",
+       ".156"
+      ],
+      [
+       "2",
+       ".249"
+      ],
+      [
+       "3",
+       ".342"
+      ],
+      [
+       "4",
+       ".435"
+      ],
+      [
+       "5",
+       ".528"
+      ],
+      [
+       "6",
+       ".621"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250",
+       "0"
+      ],
+      [
+       "2",
+       ".225",
+       "2"
+      ],
+      [
+       "3",
+       ".200",
+       "4"
+      ],
+      [
+       "4",
+       ".175",
+       "6"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:46",
+   "copies": 1,
+   "title": "HPC #: C39 · NATIONAL SMALL PIN",
+   "state": {
+    "idText": "NATIONAL SMALL PIN",
+    "cardNo": "HPC #: C39",
+    "dsd": "54",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "VARIOUS | NA12\n | NA14",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".150"
+     ],
+     [
+      "2",
+      ".290"
+     ],
+     [
+      "3",
+      ".430"
+     ],
+     [
+      "4",
+      ".570"
+     ],
+     [
+      "5",
+      ".710"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".270"
+     ],
+     [
+      "1",
+      ".257"
+     ],
+     [
+      "2",
+      ".245"
+     ],
+     [
+      "3",
+      ".232"
+     ],
+     [
+      "4",
+      ".220"
+     ],
+     [
+      "5",
+      ".207"
+     ],
+     [
+      "6",
+      ".195"
+     ],
+     [
+      "7",
+      ".182"
+     ],
+     [
+      "8",
+      ".170"
+     ],
+     [
+      "9",
+      ".157"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "46",
+    "source": {
+     "id": 46,
+     "dsd": "54",
+     "blitz": "C39",
+     "title": "NATIONAL SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 02-05-086, 03-06-031, 05-03-027",
+      "Reed: 02-05-086, 05-03-038, 10-05-047, etc.",
+      "Series codes: 71-240 BN1250-3199 1M-400M U1-240 101BT-600BT MC1-250 V1-240 CM1-250 N301-550 VE101-7003 CWPT1021-4520 1N-400N W1-240 F1-750 1PD-500PD X1-240 F201-250 R1-75 Y1-240 FO1-1002 R1-240 Z1-240",
+      "another source leaves out depths 3-.232 5-.207 7-.182 9-.157",
+      "another source has extra depths 4-.146",
+      "another source numbers depths differently (0=2, 1=4, 2=6, 3=8)",
+      "Other source values: spaces 1-.150 2-.290 3-.430 4-.570 5-.710 | depths 0-.246 1-.221 2-.196 3-.171 4-.146 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:46",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "NATIONAL SMALL PIN",
+     "series": "VARIOUS | NA12\n | NA14",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".150"
+      ],
+      [
+       "2",
+       ".290"
+      ],
+      [
+       "3",
+       ".430"
+      ],
+      [
+       "4",
+       ".570"
+      ],
+      [
+       "5",
+       ".710"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".270"
+      ],
+      [
+       "1",
+       ".257"
+      ],
+      [
+       "2",
+       ".245"
+      ],
+      [
+       "3",
+       ".232"
+      ],
+      [
+       "4",
+       ".220"
+      ],
+      [
+       "5",
+       ".207"
+      ],
+      [
+       "6",
+       ".195"
+      ],
+      [
+       "7",
+       ".182"
+      ],
+      [
+       "8",
+       ".170"
+      ],
+      [
+       "9",
+       ".157"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:47",
+   "copies": 1,
+   "title": "HPC #: C40 · NATIONAL LARGE PIN",
+   "state": {
+    "idText": "NATIONAL LARGE PIN",
+    "cardNo": "HPC #: C40",
+    "dsd": "55",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | R1064D\n | R1046E\n | D4295",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".406"
+     ],
+     [
+      "3",
+      ".562"
+     ],
+     [
+      "4",
+      ".718"
+     ],
+     [
+      "5",
+      ".874"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".304"
+     ],
+     [
+      "1",
+      ".291"
+     ],
+     [
+      "2",
+      ".279"
+     ],
+     [
+      "3",
+      ".266"
+     ],
+     [
+      "4",
+      ".254"
+     ],
+     [
+      "5",
+      ".241"
+     ],
+     [
+      "6",
+      ".229"
+     ],
+     [
+      "7",
+      ".216"
+     ],
+     [
+      "8",
+      ".204"
+     ],
+     [
+      "9",
+      ".191"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Codes are read tip to bow",
+    "cat": "lock",
+    "cardId": "47",
+    "source": {
+     "id": 47,
+     "dsd": "55",
+     "blitz": "C40",
+     "title": "NATIONAL LARGE PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.875 | depths 0-.304 1-.292 2-.279 3-.267 4-.254 5-.242 6-.229 7-.217 8-.204 9-.192 | jaw A | cutter CW-14MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:47",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "NATIONAL LARGE PIN",
+     "series": " | R1064D\n | R1046E\n | D4295",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Codes are read tip to bow",
+     "spaces": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".406"
+      ],
+      [
+       "3",
+       ".562"
+      ],
+      [
+       "4",
+       ".718"
+      ],
+      [
+       "5",
+       ".874"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".304"
+      ],
+      [
+       "1",
+       ".291"
+      ],
+      [
+       "2",
+       ".279"
+      ],
+      [
+       "3",
+       ".266"
+      ],
+      [
+       "4",
+       ".254"
+      ],
+      [
+       "5",
+       ".241"
+      ],
+      [
+       "6",
+       ".229"
+      ],
+      [
+       "7",
+       ".216"
+      ],
+      [
+       "8",
+       ".204"
+      ],
+      [
+       "9",
+       ".191"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:48",
+   "copies": 1,
+   "title": "HPC #: C41 · RUSSWIN K&N PRE-SYSTEM 70 LARGE PIN",
+   "state": {
+    "idText": "RUSSWIN K&N PRE-SYSTEM 70 LARGE PIN",
+    "cardNo": "HPC #: C41",
+    "dsd": "56, 3056",
+    "cutter": "CW-90MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1K - 28K\n | 1N - 28N\n | NCLS15N+\n | -",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".406"
+     ],
+     [
+      "3",
+      ".562"
+     ],
+     [
+      "4",
+      ".718"
+     ],
+     [
+      "5",
+      ".874"
+     ],
+     [
+      "6",
+      "1.030"
+     ],
+     [
+      "7",
+      "1.186"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".328"
+     ],
+     [
+      "1",
+      ".313"
+     ],
+     [
+      "2",
+      ".298"
+     ],
+     [
+      "3",
+      ".283"
+     ],
+     [
+      "4",
+      ".268"
+     ],
+     [
+      "5",
+      ".253"
+     ],
+     [
+      "6",
+      ".238"
+     ],
+     [
+      "7",
+      ".223"
+     ],
+     [
+      "8",
+      ".208"
+     ],
+     [
+      "9",
+      ".193"
+     ],
+     [
+      "10",
+      ".178"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "48",
+    "source": {
+     "id": 48,
+     "dsd": "56, 3056",
+     "blitz": "C41",
+     "title": "RUSSWIN K&N PRE-SYSTEM 70 LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:48",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "RUSSWIN K&N PRE-SYSTEM 70 LARGE PIN",
+     "series": " | 1K - 28K\n | 1N - 28N\n | NCLS15N+\n | -",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".406"
+      ],
+      [
+       "3",
+       ".562"
+      ],
+      [
+       "4",
+       ".718"
+      ],
+      [
+       "5",
+       ".874"
+      ],
+      [
+       "6",
+       "1.030"
+      ],
+      [
+       "7",
+       "1.186"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".328"
+      ],
+      [
+       "1",
+       ".313"
+      ],
+      [
+       "2",
+       ".298"
+      ],
+      [
+       "3",
+       ".283"
+      ],
+      [
+       "4",
+       ".268"
+      ],
+      [
+       "5",
+       ".253"
+      ],
+      [
+       "6",
+       ".238"
+      ],
+      [
+       "7",
+       ".223"
+      ],
+      [
+       "8",
+       ".208"
+      ],
+      [
+       "9",
+       ".193"
+      ],
+      [
+       "10",
+       ".178"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:49",
+   "copies": 1,
+   "title": "HPC #: C42 · RUSSWIN D&H PRE-SYSTEM 70 IC",
+   "state": {
+    "idText": "RUSSWIN D&H PRE-SYSTEM 70 IC",
+    "cardNo": "HPC #: C42",
+    "dsd": "57, 3057",
+    "cutter": "CW-90MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | D1 - D4\n | H1 - H8\n | 1011D1+\n | EH+\n | D\\H\n | N",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".250"
+     ],
+     [
+      "2",
+      ".406"
+     ],
+     [
+      "3",
+      ".562"
+     ],
+     [
+      "4",
+      ".718"
+     ],
+     [
+      "5",
+      ".874"
+     ],
+     [
+      "6",
+      "1.030"
+     ],
+     [
+      "7",
+      "1.186"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".341"
+     ],
+     [
+      "1",
+      ".326"
+     ],
+     [
+      "2",
+      ".311"
+     ],
+     [
+      "3",
+      ".296"
+     ],
+     [
+      "4",
+      ".281"
+     ],
+     [
+      "5",
+      ".266"
+     ],
+     [
+      "6",
+      ".251"
+     ],
+     [
+      "7",
+      ".236"
+     ],
+     [
+      "8",
+      ".221"
+     ],
+     [
+      "9",
+      ".206"
+     ],
+     [
+      "10",
+      ".191"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 7, Progression Step = 2\nDepth 10 is used for construction master keying.",
+    "cat": "lock",
+    "cardId": "49",
+    "source": {
+     "id": 49,
+     "dsd": "57, 3057",
+     "blitz": "C42",
+     "title": "RUSSWIN D&H PRE-SYSTEM 70 IC",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "another source has extra depths 10-.191",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 0-.341 1-.326 2-.311 3-.296 4-.281 5-.266 6-.251 7-.236 8-.221 9-.206 10-.191 | jaw A",
+      "another source has extra depths A-.191",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 0-.341 1-.326 2-.311 3-.296 4-.281 5-.266 6-.251 7-.236 8-.221 9-.206 A-.191 | jaw A | cutter CW-90MC",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.185 | depths 0-.341 1-.326 2-.311 3-.296 4-.281 5-.266 6-.251 7-.236 8-.221 9-.206 | jaw A | cutter CW-90MC",
+      "another source leaves out depths 1-.326 3-.296 5-.266 7-.236 9-.206",
+      "another source has extra depths 6-.191",
+      "another source numbers depths differently (1=0, 3=4, 4=6, 5=8)",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 1-.341 2-.311 3-.281 4-.251 5-.221 6-.191 | jaw A | cutter CW-90MC",
+      "another source leaves out depths 2-.311 4-.281 6-.251 8-.221",
+      "another source has extra depths 6-.175",
+      "another source numbers depths differently (2=3, 3=5, 4=7, 5=9)",
+      "Other source values: spaces 1-.250 2-.406 3-.562 4-.718 5-.874 6-1.030 7-1.186 | depths 1-.325 2-.295 3-.265 4-.235 5-.205 6-.175 | jaw A | cutter CW-90MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:49",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "RUSSWIN D&H PRE-SYSTEM 70 IC",
+     "series": " | D1 - D4\n | H1 - H8\n | 1011D1+\n | EH+\n | D\\H\n | N",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 7, Progression Step = 2\nDepth 10 is used for construction master keying.",
+     "spaces": [
+      [
+       "1",
+       ".250"
+      ],
+      [
+       "2",
+       ".406"
+      ],
+      [
+       "3",
+       ".562"
+      ],
+      [
+       "4",
+       ".718"
+      ],
+      [
+       "5",
+       ".874"
+      ],
+      [
+       "6",
+       "1.030"
+      ],
+      [
+       "7",
+       "1.186"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".341"
+      ],
+      [
+       "1",
+       ".326"
+      ],
+      [
+       "2",
+       ".311"
+      ],
+      [
+       "3",
+       ".296"
+      ],
+      [
+       "4",
+       ".281"
+      ],
+      [
+       "5",
+       ".266"
+      ],
+      [
+       "6",
+       ".251"
+      ],
+      [
+       "7",
+       ".236"
+      ],
+      [
+       "8",
+       ".221"
+      ],
+      [
+       "9",
+       ".206"
+      ],
+      [
+       "10",
+       ".191"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:51",
+   "copies": 1,
+   "title": "HPC #: C44 · SARGENT LARGE PIN",
+   "state": {
+    "idText": "SARGENT LARGE PIN",
+    "cardNo": "HPC #: C44",
+    "dsd": "59, 3059",
+    "cutter": "CW-20FM",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1007\n | CA+\n | LA+\n | RA+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".216"
+     ],
+     [
+      "2",
+      ".372"
+     ],
+     [
+      "3",
+      ".528"
+     ],
+     [
+      "4",
+      ".684"
+     ],
+     [
+      "5",
+      ".840"
+     ],
+     [
+      "6",
+      ".996"
+     ],
+     [
+      "7",
+      "1.152"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".330"
+     ],
+     [
+      "2",
+      ".310"
+     ],
+     [
+      "3",
+      ".290"
+     ],
+     [
+      "4",
+      ".270"
+     ],
+     [
+      "5",
+      ".250"
+     ],
+     [
+      "6",
+      ".230"
+     ],
+     [
+      "7",
+      ".210"
+     ],
+     [
+      "8",
+      ".190"
+     ],
+     [
+      "9",
+      ".170"
+     ],
+     [
+      "10",
+      ".150"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Cut 10 is referred to as cut 0 in some sources.\nNote the cutter is CW-20FM, specially made for Sargent and Welsh keys.\nRead codes bow to tip numbers only, letters denote key blank",
+    "cat": "lock",
+    "cardId": "51",
+    "source": {
+     "id": 51,
+     "dsd": "59, 3059",
+     "blitz": "C44",
+     "title": "SARGENT LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 6 spaces",
+      "another source has extra depths X-.148",
+      "Other source values: spaces 1-.215 2-.371 3-.527 4-.683 5-.839 6-.995 | depths 1-.330 2-.310 3-.290 4-.270 5-.250 6-.230 7-.210 8-.190 9-.170 0-.150 X-.148 | jaw A",
+      "Other source values: spaces 1-.215 2-.371 3-.527 4-.683 5-.839 6-.995 7-1.151 | depths 1-.330 2-.310 3-.290 4-.270 5-.250 6-.230 7-.210 8-.190 9-.170 0-.150 | jaw A | cutter CW-20FM"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:51",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "SARGENT LARGE PIN",
+     "series": " | 1007\n | CA+\n | LA+\n | RA+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Cut 10 is referred to as cut 0 in some sources.\nNote the cutter is CW-20FM, specially made for Sargent and Welsh keys.\nRead codes bow to tip numbers only, letters denote key blank",
+     "spaces": [
+      [
+       "1",
+       ".216"
+      ],
+      [
+       "2",
+       ".372"
+      ],
+      [
+       "3",
+       ".528"
+      ],
+      [
+       "4",
+       ".684"
+      ],
+      [
+       "5",
+       ".840"
+      ],
+      [
+       "6",
+       ".996"
+      ],
+      [
+       "7",
+       "1.152"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".330"
+      ],
+      [
+       "2",
+       ".310"
+      ],
+      [
+       "3",
+       ".290"
+      ],
+      [
+       "4",
+       ".270"
+      ],
+      [
+       "5",
+       ".250"
+      ],
+      [
+       "6",
+       ".230"
+      ],
+      [
+       "7",
+       ".210"
+      ],
+      [
+       "8",
+       ".190"
+      ],
+      [
+       "9",
+       ".170"
+      ],
+      [
+       "10",
+       ".150"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:52",
+   "copies": 1,
+   "title": "HPC #: C45 · SCHLAGE STANDARD",
+   "state": {
+    "idText": "SCHLAGE STANDARD",
+    "cardNo": "HPC #: C45",
+    "dsd": "60, 1060",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "All codes | C, CE, E\nDirect digit codes | EF, F, FG\n | G, H, J\n | K, L\n | SC1\n | SC4",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".231"
+     ],
+     [
+      "2",
+      ".387"
+     ],
+     [
+      "3",
+      ".543"
+     ],
+     [
+      "4",
+      ".699"
+     ],
+     [
+      "5",
+      ".855"
+     ],
+     [
+      "6",
+      "1.011"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".335"
+     ],
+     [
+      "1",
+      ".320"
+     ],
+     [
+      "2",
+      ".305"
+     ],
+     [
+      "3",
+      ".290"
+     ],
+     [
+      "4",
+      ".275"
+     ],
+     [
+      "5",
+      ".260"
+     ],
+     [
+      "6",
+      ".245"
+     ],
+     [
+      "7",
+      ".230"
+     ],
+     [
+      "8",
+      ".215"
+     ],
+     [
+      "9",
+      ".200"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS=7",
+    "cat": "lock",
+    "cardId": "52",
+    "source": {
+     "id": 52,
+     "dsd": "60, 1060",
+     "blitz": "C45",
+     "title": "SCHLAGE STANDARD",
+     "status": "verified",
+     "flags": [
+      "cutter differs"
+     ],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:52",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "SCHLAGE STANDARD",
+     "series": "All codes | C, CE, E\nDirect digit codes | EF, F, FG\n | G, H, J\n | K, L\n | SC1\n | SC4",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS=7",
+     "spaces": [
+      [
+       "1",
+       ".231"
+      ],
+      [
+       "2",
+       ".387"
+      ],
+      [
+       "3",
+       ".543"
+      ],
+      [
+       "4",
+       ".699"
+      ],
+      [
+       "5",
+       ".855"
+      ],
+      [
+       "6",
+       "1.011"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".335"
+      ],
+      [
+       "1",
+       ".320"
+      ],
+      [
+       "2",
+       ".305"
+      ],
+      [
+       "3",
+       ".290"
+      ],
+      [
+       "4",
+       ".275"
+      ],
+      [
+       "5",
+       ".260"
+      ],
+      [
+       "6",
+       ".245"
+      ],
+      [
+       "7",
+       ".230"
+      ],
+      [
+       "8",
+       ".215"
+      ],
+      [
+       "9",
+       ".200"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:53",
+   "copies": 1,
+   "title": "HPC #: C46 · SEGAL LARGE PIN",
+   "state": {
+    "idText": "SEGAL LARGE PIN",
+    "cardNo": "HPC #: C46",
+    "dsd": "61",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1179\n | 1179A\n | 1022+\n | 1179",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".262"
+     ],
+     [
+      "2",
+      ".418"
+     ],
+     [
+      "3",
+      ".574"
+     ],
+     [
+      "4",
+      ".730"
+     ],
+     [
+      "5",
+      ".886"
+     ],
+     [
+      "6",
+      "1.042"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".315"
+     ],
+     [
+      "1",
+      ".295"
+     ],
+     [
+      "2",
+      ".275"
+     ],
+     [
+      "3",
+      ".255"
+     ],
+     [
+      "4",
+      ".235"
+     ],
+     [
+      "5",
+      ".215"
+     ],
+     [
+      "6",
+      ".195"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "53",
+    "source": {
+     "id": 53,
+     "dsd": "61",
+     "blitz": "C46",
+     "title": "SEGAL LARGE PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "another source has extra depths 0-.335",
+      "another source numbers depths differently (1=0, 2=1, 3=2, 4=3, 5=4, 6=5)",
+      "Other source values: spaces 1-.265 2-.420 3-.575 4-.730 5-.885 6-1.040 | depths 0-.335 1-.315 2-.295 3-.275 4-.255 5-.235 6-.215 | jaw A",
+      "Other source values: spaces 1-.265 2-.420 3-.575 4-.730 5-.885 6-1.040 | depths 0-.335 1-.315 2-.295 3-.275 4-.255 5-.235 6-.215 | jaw A | cutter CW-14MC"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:53",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "SEGAL LARGE PIN",
+     "series": " | 1179\n | 1179A\n | 1022+\n | 1179",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".262"
+      ],
+      [
+       "2",
+       ".418"
+      ],
+      [
+       "3",
+       ".574"
+      ],
+      [
+       "4",
+       ".730"
+      ],
+      [
+       "5",
+       ".886"
+      ],
+      [
+       "6",
+       "1.042"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".315"
+      ],
+      [
+       "1",
+       ".295"
+      ],
+      [
+       "2",
+       ".275"
+      ],
+      [
+       "3",
+       ".255"
+      ],
+      [
+       "4",
+       ".235"
+      ],
+      [
+       "5",
+       ".215"
+      ],
+      [
+       "6",
+       ".195"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:54",
+   "copies": 1,
+   "title": "HPC #: C48 · TAYLOR SMALL PIN",
+   "state": {
+    "idText": "TAYLOR SMALL PIN",
+    "cardNo": "HPC #: C48",
+    "dsd": "62",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1141F",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".142"
+     ],
+     [
+      "2",
+      ".282"
+     ],
+     [
+      "3",
+      ".422"
+     ],
+     [
+      "4",
+      ".562"
+     ],
+     [
+      "5",
+      ".702"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".255"
+     ],
+     [
+      "2",
+      ".235"
+     ],
+     [
+      "3",
+      ".215"
+     ],
+     [
+      "4",
+      ".195"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "54",
+    "source": {
+     "id": 54,
+     "dsd": "62",
+     "blitz": "C48",
+     "title": "TAYLOR SMALL PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:54",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "TAYLOR SMALL PIN",
+     "series": " | 1141F",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".142"
+      ],
+      [
+       "2",
+       ".282"
+      ],
+      [
+       "3",
+       ".422"
+      ],
+      [
+       "4",
+       ".562"
+      ],
+      [
+       "5",
+       ".702"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".255"
+      ],
+      [
+       "2",
+       ".235"
+      ],
+      [
+       "3",
+       ".215"
+      ],
+      [
+       "4",
+       ".195"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:56",
+   "copies": 1,
+   "title": "HPC #: C49 · TAYLOR LARGE PIN",
+   "state": {
+    "idText": "TAYLOR LARGE PIN",
+    "cardNo": "HPC #: C49",
+    "dsd": "64",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1141GE",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".235"
+     ],
+     [
+      "2",
+      ".390"
+     ],
+     [
+      "3",
+      ".545"
+     ],
+     [
+      "4",
+      ".700"
+     ],
+     [
+      "5",
+      ".855"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".322"
+     ],
+     [
+      "2",
+      ".302"
+     ],
+     [
+      "3",
+      ".282"
+     ],
+     [
+      "4",
+      ".262"
+     ],
+     [
+      "5",
+      ".242"
+     ],
+     [
+      "6",
+      ".222"
+     ],
+     [
+      "7",
+      ".202"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "56",
+    "source": {
+     "id": 56,
+     "dsd": "64",
+     "blitz": "C49",
+     "title": "TAYLOR LARGE PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:56",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "TAYLOR LARGE PIN",
+     "series": " | 1141GE",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".235"
+      ],
+      [
+       "2",
+       ".390"
+      ],
+      [
+       "3",
+       ".545"
+      ],
+      [
+       "4",
+       ".700"
+      ],
+      [
+       "5",
+       ".855"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".322"
+      ],
+      [
+       "2",
+       ".302"
+      ],
+      [
+       "3",
+       ".282"
+      ],
+      [
+       "4",
+       ".262"
+      ],
+      [
+       "5",
+       ".242"
+      ],
+      [
+       "6",
+       ".222"
+      ],
+      [
+       "7",
+       ".202"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:57",
+   "copies": 1,
+   "title": "HPC #: C50 · WEISER FALCON LARGE PIN",
+   "state": {
+    "idText": "WEISER FALCON LARGE PIN",
+    "cardNo": "HPC #: C50",
+    "dsd": "65",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1054WB\n | A1054WB\n | WR3\n | WR4",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".237"
+     ],
+     [
+      "2",
+      ".393"
+     ],
+     [
+      "3",
+      ".549"
+     ],
+     [
+      "4",
+      ".705"
+     ],
+     [
+      "5",
+      ".861"
+     ],
+     [
+      "6",
+      "1.017"
+     ],
+     [
+      "7",
+      "1.173"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".315"
+     ],
+     [
+      "1",
+      ".297"
+     ],
+     [
+      "2",
+      ".279"
+     ],
+     [
+      "3",
+      ".261"
+     ],
+     [
+      "4",
+      ".243"
+     ],
+     [
+      "5",
+      ".225"
+     ],
+     [
+      "6",
+      ".207"
+     ],
+     [
+      "7",
+      ".189"
+     ],
+     [
+      "8",
+      ".171"
+     ],
+     [
+      "9",
+      ".153"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": true,
+    "wideOff": "0.090",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 5\nWiden cuts to .090\" as shown if using CW-14MC cutter and original pins.\nCut on center mark only if using CW-1014 cutter.",
+    "cat": "lock",
+    "cardId": "57",
+    "source": {
+     "id": 57,
+     "dsd": "65",
+     "blitz": "C50",
+     "title": "WEISER FALCON LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.237 2-.393 3-.549 4-.705 5-.861 6-1.017 | depths 0-.315 1-.297 2-.279 3-.261 4-.243 5-.225 6-.207 7-.189 8-.171 9-.153 | jaw A",
+      "Differs: cutter CW-1014 in another source",
+      "Other source values: spaces 1-.237 2-.393 3-.549 4-.705 5-.861 6-1.017 7-1.173 | depths 0-.315 1-.297 2-.279 3-.261 4-.243 5-.225 6-.207 7-.189 8-.171 9-.153 | jaw A | cutter CW-1014"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:57",
+    "base": {
+     "wideLines": true,
+     "wideOff": "0.090",
+     "cat": "lock",
+     "idText": "WEISER FALCON LARGE PIN",
+     "series": " | 1054WB\n | A1054WB\n | WR3\n | WR4",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 5\nWiden cuts to .090\" as shown if using CW-14MC cutter and original pins.\nCut on center mark only if using CW-1014 cutter.",
+     "spaces": [
+      [
+       "1",
+       ".237"
+      ],
+      [
+       "2",
+       ".393"
+      ],
+      [
+       "3",
+       ".549"
+      ],
+      [
+       "4",
+       ".705"
+      ],
+      [
+       "5",
+       ".861"
+      ],
+      [
+       "6",
+       "1.017"
+      ],
+      [
+       "7",
+       "1.173"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".315"
+      ],
+      [
+       "1",
+       ".297"
+      ],
+      [
+       "2",
+       ".279"
+      ],
+      [
+       "3",
+       ".261"
+      ],
+      [
+       "4",
+       ".243"
+      ],
+      [
+       "5",
+       ".225"
+      ],
+      [
+       "6",
+       ".207"
+      ],
+      [
+       "7",
+       ".189"
+      ],
+      [
+       "8",
+       ".171"
+      ],
+      [
+       "9",
+       ".153"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:58",
+   "copies": 1,
+   "title": "HPC #: C51 · WELCH LARGE PIN",
+   "state": {
+    "idText": "WELCH LARGE PIN",
+    "cardNo": "HPC #: C51",
+    "dsd": "66",
+    "cutter": "CW-20FM",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1123+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".164"
+     ],
+     [
+      "2",
+      ".339"
+     ],
+     [
+      "3",
+      ".514"
+     ],
+     [
+      "4",
+      ".689"
+     ],
+     [
+      "5",
+      ".864"
+     ],
+     [
+      "6",
+      "1.039"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".330"
+     ],
+     [
+      "1",
+      ".315"
+     ],
+     [
+      "2",
+      ".300"
+     ],
+     [
+      "3",
+      ".285"
+     ],
+     [
+      "4",
+      ".270"
+     ],
+     [
+      "5",
+      ".255"
+     ],
+     [
+      "6",
+      ".240"
+     ],
+     [
+      "7",
+      ".225"
+     ],
+     [
+      "8",
+      ".210"
+     ],
+     [
+      "9",
+      ".195"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "",
+    "cat": "lock",
+    "cardId": "58",
+    "source": {
+     "id": 58,
+     "dsd": "66",
+     "blitz": "C51",
+     "title": "WELCH LARGE PIN",
+     "status": "imported",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:58",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "WELCH LARGE PIN",
+     "series": " | 1123+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "",
+     "spaces": [
+      [
+       "1",
+       ".164"
+      ],
+      [
+       "2",
+       ".339"
+      ],
+      [
+       "3",
+       ".514"
+      ],
+      [
+       "4",
+       ".689"
+      ],
+      [
+       "5",
+       ".864"
+      ],
+      [
+       "6",
+       "1.039"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".330"
+      ],
+      [
+       "1",
+       ".315"
+      ],
+      [
+       "2",
+       ".300"
+      ],
+      [
+       "3",
+       ".285"
+      ],
+      [
+       "4",
+       ".270"
+      ],
+      [
+       "5",
+       ".255"
+      ],
+      [
+       "6",
+       ".240"
+      ],
+      [
+       "7",
+       ".225"
+      ],
+      [
+       "8",
+       ".210"
+      ],
+      [
+       "9",
+       ".195"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:59",
+   "copies": 1,
+   "title": "HPC #: C52 · WESLOCK LARGE PIN",
+   "state": {
+    "idText": "WESLOCK LARGE PIN",
+    "cardNo": "HPC #: C52",
+    "dsd": "67",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1175\n | 1175N\n | WK1\n | WK2\n | 4425\n | 12344",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".220"
+     ],
+     [
+      "2",
+      ".376"
+     ],
+     [
+      "3",
+      ".532"
+     ],
+     [
+      "4",
+      ".688"
+     ],
+     [
+      "5",
+      ".844"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".330"
+     ],
+     [
+      "1",
+      ".314"
+     ],
+     [
+      "2",
+      ".299"
+     ],
+     [
+      "3",
+      ".283"
+     ],
+     [
+      "4",
+      ".268"
+     ],
+     [
+      "5",
+      ".252"
+     ],
+     [
+      "6",
+      ".236"
+     ],
+     [
+      "7",
+      ".221"
+     ],
+     [
+      "8",
+      ".205"
+     ],
+     [
+      "9",
+      ".190"
+     ],
+     [
+      "10",
+      ".174"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": true,
+    "wideOff": ".080",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 6, Progression Step = 2\nCuts are .080 wide, widen as shown unless using CW-1014 cutter.\nSome sources list only depths 0-7, others include 8-10.",
+    "cat": "lock",
+    "cardId": "59",
+    "source": {
+     "id": 59,
+     "dsd": "67",
+     "blitz": "C52",
+     "title": "WESLOCK LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:59",
+    "base": {
+     "wideLines": true,
+     "wideOff": ".080",
+     "cat": "lock",
+     "idText": "WESLOCK LARGE PIN",
+     "series": " | 1175\n | 1175N\n | WK1\n | WK2\n | 4425\n | 12344",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 6, Progression Step = 2\nCuts are .080 wide, widen as shown unless using CW-1014 cutter.\nSome sources list only depths 0-7, others include 8-10.",
+     "spaces": [
+      [
+       "1",
+       ".220"
+      ],
+      [
+       "2",
+       ".376"
+      ],
+      [
+       "3",
+       ".532"
+      ],
+      [
+       "4",
+       ".688"
+      ],
+      [
+       "5",
+       ".844"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".330"
+      ],
+      [
+       "1",
+       ".314"
+      ],
+      [
+       "2",
+       ".299"
+      ],
+      [
+       "3",
+       ".283"
+      ],
+      [
+       "4",
+       ".268"
+      ],
+      [
+       "5",
+       ".252"
+      ],
+      [
+       "6",
+       ".236"
+      ],
+      [
+       "7",
+       ".221"
+      ],
+      [
+       "8",
+       ".205"
+      ],
+      [
+       "9",
+       ".190"
+      ],
+      [
+       "10",
+       ".174"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:62",
+   "copies": 1,
+   "title": "HPC #: C55 · YALE DISC",
+   "state": {
+    "idText": "YALE DISC",
+    "cardNo": "HPC #: C55",
+    "dsd": "70",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Many series | 01122\nuse this card. | 01122A\n | 01122AR\n | Y11\n | Y12\n | Y14",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".125"
+     ],
+     [
+      "2",
+      ".220"
+     ],
+     [
+      "3",
+      ".315"
+     ],
+     [
+      "4",
+      ".410"
+     ],
+     [
+      "5",
+      ".505"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250",
+      "0"
+     ],
+     [
+      "2",
+      ".230",
+      "1"
+     ],
+     [
+      "3",
+      ".210",
+      "2"
+     ],
+     [
+      "4",
+      ".190",
+      "3"
+     ],
+     [
+      "5",
+      ".170",
+      "4"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Original Yale depths use 0-4 in place of 1-5 as shown.",
+    "cat": "lock",
+    "cardId": "62",
+    "source": {
+     "id": 62,
+     "dsd": "70",
+     "blitz": "C55",
+     "title": "YALE DISC",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "Reed: 02-07-045, 02-07-003, 10-03-017",
+      "Reed: 09-04-031",
+      "Reed: 02-03-022; 02-07-017, 034, 045, 051, 052; 03-05-003",
+      "Reed: 02-07-053",
+      "Reed: 03-05-003",
+      "Reed: 06-04-027",
+      "Reed: 02-07-003",
+      "Reed: 02-07-003 & 095",
+      "Series codes: U250-499 CL1-50 H1-250 MS252-476 UC101-115 CR1-500 HC201-450 MS501-750 UC201-570 CR501-750 HD501-750 MW251-500 VB501-750 CS201-300 HF751-950 N251-1151 W1251-1500 CS501-525 HJ1-200 NE1-250 WI251-500 DC751-1000 HM1-250 NF1-250 WL1-100 DD1-250 HN751-850 NR501-750 WL301-750 DM1-24 HP1001-1250 NT1-250 WN251-750 DM251-500 HU1-250 ODJ500-999 WP501-550 DR1-250 HVM1-36 OF501-750 WR251-500 DR10X-DR13X HX1-450 OK501-750 WT251-500 DS1-250",
+      "Series codes: OT301-320 501XT-750XT DS501-510 JD500-JD749 P751-1000 Y1-17 DW101-550",
+      "Series codes: 1-250 P1251-1500 YBM751-1000 DWA101-550 JJ501-750 PE1-250 100-350 EG1-250 JL750-1000 PG1-250 600-849 EL1-750 JM501-750 PG501-750 1001-2500 EM501-750 JP1-250 PH1-250 F201-250 JS251-750 PH551-800 F501-750 JT1-250 PMS501-750",
+      "3 to 5 spaces",
+      "another source leaves out depths 7-.220",
+      "Other source values: spaces 1-.125 2-.220 3-.315 4-.410 5-.505 | depths 1-.250 2-.230 3-.210 4-.190 5-.170 | jaw A",
+      "Other source values: spaces 1-.125 2-.220 3-.315 4-.410 5-.505 | depths 1-.250 2-.230 3-.210 4-.190 | jaw A",
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.125 2-.220 3-.315 4-.410 5-.505 6-.600 | depths 1-.250 2-.230 3-.210 4-.190 5-.170 | jaw A | cutter CW-1011",
+      "Other source values: spaces 1-.126 2-.220 3-.315 4-.409 5-.504 | depths 1-.250 2-.230 3-.211 4-.191 5-.171 | jaw A | cutter CW-1011",
+      "another source leaves out depths 2-.230 3-.210",
+      "another source numbers depths differently (3=7, 5=4)",
+      "Other source values: spaces 1-.126 2-.220 3-.315 4-.409 5-.504 | depths 1-.250 3-.220 5-.191 | jaw A | cutter CW-1011",
+      "another source leaves out depths 2-.230 7-.220 4-.190",
+      "Other source values: spaces 1-.125 2-.220 3-.315 4-.410 5-.505 | depths 1-.250 3-.210 5-.170 | jaw A | cutter CW-1011",
+      "Other source values: spaces 1-.125 2-.220 3-.315 4-.410 5-.505 | depths 1-.250 2-.230 3-.210 4-.190 5-.170 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:62",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "YALE DISC",
+     "series": "Many series | 01122\nuse this card. | 01122A\n | 01122AR\n | Y11\n | Y12\n | Y14",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Original Yale depths use 0-4 in place of 1-5 as shown.",
+     "spaces": [
+      [
+       "1",
+       ".125"
+      ],
+      [
+       "2",
+       ".220"
+      ],
+      [
+       "3",
+       ".315"
+      ],
+      [
+       "4",
+       ".410"
+      ],
+      [
+       "5",
+       ".505"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250",
+       "0"
+      ],
+      [
+       "2",
+       ".230",
+       "1"
+      ],
+      [
+       "3",
+       ".210",
+       "2"
+      ],
+      [
+       "4",
+       ".190",
+       "3"
+      ],
+      [
+       "5",
+       ".170",
+       "4"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:63",
+   "copies": 1,
+   "title": "HPC #: C56 · YALE SMALL PIN",
+   "state": {
+    "idText": "YALE SMALL PIN",
+    "cardNo": "HPC #: C56",
+    "dsd": "71",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Too many to list | 997X,DA,GX\n | 997JA,JB,JE\n | 997E,LC,MX\n | 997WE\n | S1041JA\n | 01122A\n | and more",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".150"
+     ],
+     [
+      "2",
+      ".290"
+     ],
+     [
+      "3",
+      ".430"
+     ],
+     [
+      "4",
+      ".570"
+     ],
+     [
+      "5",
+      ".710"
+     ],
+     [
+      "6",
+      ".850"
+     ],
+     [
+      "7",
+      ".990"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".250",
+      "0"
+     ],
+     [
+      "2",
+      ".232",
+      "1"
+     ],
+     [
+      "3",
+      ".214",
+      "2"
+     ],
+     [
+      "4",
+      ".196",
+      "3"
+     ],
+     [
+      "5",
+      ".178",
+      "4"
+     ],
+     [
+      "6",
+      ".160",
+      "5"
+     ],
+     [
+      "7",
+      ".142",
+      "6"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 5\nYale originally used depths 0-6 instead of 1-7 as shown.",
+    "cat": "lock",
+    "cardId": "63",
+    "source": {
+     "id": 63,
+     "dsd": "71",
+     "blitz": "C56",
+     "title": "YALE SMALL PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.150 2-.290 3-.430 4-.570 5-.710 6-.850 | depths 0-.268 1-.250 2-.232 3-.214 4-.196 5-.178 6-.160 7-.142 | jaw A"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:63",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "YALE SMALL PIN",
+     "series": "Too many to list | 997X,DA,GX\n | 997JA,JB,JE\n | 997E,LC,MX\n | 997WE\n | S1041JA\n | 01122A\n | and more",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 5\nYale originally used depths 0-6 instead of 1-7 as shown.",
+     "spaces": [
+      [
+       "1",
+       ".150"
+      ],
+      [
+       "2",
+       ".290"
+      ],
+      [
+       "3",
+       ".430"
+      ],
+      [
+       "4",
+       ".570"
+      ],
+      [
+       "5",
+       ".710"
+      ],
+      [
+       "6",
+       ".850"
+      ],
+      [
+       "7",
+       ".990"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".250",
+       "0"
+      ],
+      [
+       "2",
+       ".232",
+       "1"
+      ],
+      [
+       "3",
+       ".214",
+       "2"
+      ],
+      [
+       "4",
+       ".196",
+       "3"
+      ],
+      [
+       "5",
+       ".178",
+       "4"
+      ],
+      [
+       "6",
+       ".160",
+       "5"
+      ],
+      [
+       "7",
+       ".142",
+       "6"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:64",
+   "copies": 1,
+   "title": "HPC #: C57 · YALE LARGE PIN",
+   "state": {
+    "idText": "YALE LARGE PIN",
+    "cardNo": "HPC #: C57",
+    "dsd": "72",
+    "cutter": "CW-14MC",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | SX9B\n | 998S\n | 998SB\n | 998SD 998SG\n | 999A\n | 999B\n | 999+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".200"
+     ],
+     [
+      "2",
+      ".365"
+     ],
+     [
+      "3",
+      ".530"
+     ],
+     [
+      "4",
+      ".695"
+     ],
+     [
+      "5",
+      ".860"
+     ],
+     [
+      "6",
+      "1.025"
+     ],
+     [
+      "7",
+      "1.190"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".320"
+     ],
+     [
+      "1",
+      ".301"
+     ],
+     [
+      "2",
+      ".282"
+     ],
+     [
+      "3",
+      ".263"
+     ],
+     [
+      "4",
+      ".244"
+     ],
+     [
+      "5",
+      ".225"
+     ],
+     [
+      "6",
+      ".206"
+     ],
+     [
+      "7",
+      ".187"
+     ],
+     [
+      "8",
+      ".168"
+     ],
+     [
+      "9",
+      ".149"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "MACS = 5, Progression Step = 2\nSome Blitz machines may not be able to reach space #7",
+    "cat": "lock",
+    "cardId": "64",
+    "source": {
+     "id": 64,
+     "dsd": "72",
+     "blitz": "C57",
+     "title": "YALE LARGE PIN",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "3 - 7 spaces"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:64",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "YALE LARGE PIN",
+     "series": " | SX9B\n | 998S\n | 998SB\n | 998SD 998SG\n | 999A\n | 999B\n | 999+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "MACS = 5, Progression Step = 2\nSome Blitz machines may not be able to reach space #7",
+     "spaces": [
+      [
+       "1",
+       ".200"
+      ],
+      [
+       "2",
+       ".365"
+      ],
+      [
+       "3",
+       ".530"
+      ],
+      [
+       "4",
+       ".695"
+      ],
+      [
+       "5",
+       ".860"
+      ],
+      [
+       "6",
+       "1.025"
+      ],
+      [
+       "7",
+       "1.190"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".320"
+      ],
+      [
+       "1",
+       ".301"
+      ],
+      [
+       "2",
+       ".282"
+      ],
+      [
+       "3",
+       ".263"
+      ],
+      [
+       "4",
+       ".244"
+      ],
+      [
+       "5",
+       ".225"
+      ],
+      [
+       "6",
+       ".206"
+      ],
+      [
+       "7",
+       ".187"
+      ],
+      [
+       "8",
+       ".168"
+      ],
+      [
+       "9",
+       ".149"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:254",
+   "copies": 1,
+   "title": "HPC #: C103 · MASTER PRO SERIES PRE-2001",
+   "state": {
+    "idText": "MASTER PRO SERIES PRE-2001",
+    "cardNo": "HPC #: C103",
+    "dsd": "344",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Master Pro Series | 6000K\n | 7000K",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".185"
+     ],
+     [
+      "2",
+      ".310"
+     ],
+     [
+      "3",
+      ".435"
+     ],
+     [
+      "4",
+      ".560"
+     ],
+     [
+      "5",
+      ".685"
+     ],
+     [
+      "6",
+      ".810"
+     ],
+     [
+      "7",
+      ".935"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".271"
+     ],
+     [
+      "1",
+      ".256"
+     ],
+     [
+      "2",
+      ".240"
+     ],
+     [
+      "3",
+      ".224"
+     ],
+     [
+      "4",
+      ".209"
+     ],
+     [
+      "5",
+      ".194"
+     ],
+     [
+      "6",
+      ".178"
+     ],
+     [
+      "7",
+      ".162"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Depth dimensions listed are for older blanks with flat blade backs stamped 6000K and 7000K\nFor newer 6000B and 7000B blanks, use card #86 \"Master Pro Series 2001+\"",
+    "cat": "lock",
+    "cardId": "254",
+    "source": {
+     "id": 254,
+     "dsd": "344",
+     "blitz": "C103",
+     "title": "MASTER PRO SERIES PRE-2001",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.187 2-.312 3-.437 4-.562 5-.687 6-.812 | depths 0-.271 1-.255 2-.240 3-.224 4-.209 5-.193 6-.178 7-.162 | jaw A"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:254",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER PRO SERIES PRE-2001",
+     "series": "Master Pro Series | 6000K\n | 7000K",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Depth dimensions listed are for older blanks with flat blade backs stamped 6000K and 7000K\nFor newer 6000B and 7000B blanks, use card #86 \"Master Pro Series 2001+\"",
+     "spaces": [
+      [
+       "1",
+       ".185"
+      ],
+      [
+       "2",
+       ".310"
+      ],
+      [
+       "3",
+       ".435"
+      ],
+      [
+       "4",
+       ".560"
+      ],
+      [
+       "5",
+       ".685"
+      ],
+      [
+       "6",
+       ".810"
+      ],
+      [
+       "7",
+       ".935"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".271"
+      ],
+      [
+       "1",
+       ".256"
+      ],
+      [
+       "2",
+       ".240"
+      ],
+      [
+       "3",
+       ".224"
+      ],
+      [
+       "4",
+       ".209"
+      ],
+      [
+       "5",
+       ".194"
+      ],
+      [
+       "6",
+       ".178"
+      ],
+      [
+       "7",
+       ".162"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:86",
+   "copies": 1,
+   "title": "HPC #: C103A · MASTER PRO SERIES 2001+",
+   "state": {
+    "idText": "MASTER PRO SERIES 2001+",
+    "cardNo": "HPC #: C103A",
+    "dsd": "97",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "Post 2001 | 6000B\nPro Series | 7000B",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".185"
+     ],
+     [
+      "2",
+      ".310"
+     ],
+     [
+      "3",
+      ".435"
+     ],
+     [
+      "4",
+      ".560"
+     ],
+     [
+      "5",
+      ".685"
+     ],
+     [
+      "6",
+      ".810"
+     ],
+     [
+      "7",
+      ".935"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".284"
+     ],
+     [
+      "1",
+      ".269"
+     ],
+     [
+      "2",
+      ".253"
+     ],
+     [
+      "3",
+      ".238"
+     ],
+     [
+      "4",
+      ".222"
+     ],
+     [
+      "5",
+      ".207"
+     ],
+     [
+      "6",
+      ".191"
+     ],
+     [
+      "7",
+      ".176"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Depth dimensions listed are for newer blanks with rounded blade backs stamped 6000B and 7000B\nFor older 6000K and 7000K blanks, use card #254 \"Master Pro Series Pre-2001\"",
+    "cat": "lock",
+    "cardId": "86",
+    "source": {
+     "id": 86,
+     "dsd": "97",
+     "blitz": "C103A",
+     "title": "MASTER PRO SERIES 2001+",
+     "status": "verified",
+     "flags": [],
+     "info": [
+      "another source lists 6 spaces",
+      "Other source values: spaces 1-.187 2-.312 3-.437 4-.562 5-.687 6-.812 | depths 0-.285 1-.269 2-.254 3-.238 4-.223 5-.207 6-.192 7-.176 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:86",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER PRO SERIES 2001+",
+     "series": "Post 2001 | 6000B\nPro Series | 7000B",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Depth dimensions listed are for newer blanks with rounded blade backs stamped 6000B and 7000B\nFor older 6000K and 7000K blanks, use card #254 \"Master Pro Series Pre-2001\"",
+     "spaces": [
+      [
+       "1",
+       ".185"
+      ],
+      [
+       "2",
+       ".310"
+      ],
+      [
+       "3",
+       ".435"
+      ],
+      [
+       "4",
+       ".560"
+      ],
+      [
+       "5",
+       ".685"
+      ],
+      [
+       "6",
+       ".810"
+      ],
+      [
+       "7",
+       ".935"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".284"
+      ],
+      [
+       "1",
+       ".269"
+      ],
+      [
+       "2",
+       ".253"
+      ],
+      [
+       "3",
+       ".238"
+      ],
+      [
+       "4",
+       ".222"
+      ],
+      [
+       "5",
+       ".207"
+      ],
+      [
+       "6",
+       ".191"
+      ],
+      [
+       "7",
+       ".176"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:274",
+   "copies": 1,
+   "title": "HPC #: C107 · NATIONAL LETTER BOX",
+   "state": {
+    "idText": "NATIONAL LETTER BOX",
+    "cardNo": "HPC #: C107",
+    "dsd": "375",
+    "cutter": "CW-1011",
+    "vice": "A",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": "VARIOUS | NA12\n | D4292\n | 1069LB",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".150"
+     ],
+     [
+      "2",
+      ".255"
+     ],
+     [
+      "3",
+      ".360"
+     ],
+     [
+      "4",
+      ".465"
+     ],
+     [
+      "5",
+      ".570"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".247"
+     ],
+     [
+      "1",
+      ".229"
+     ],
+     [
+      "2",
+      ".211"
+     ],
+     [
+      "3",
+      ".193"
+     ],
+     [
+      "4",
+      ".175"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Used for mailbox locks with .072\" diameter pins",
+    "cat": "lock",
+    "cardId": "274",
+    "source": {
+     "id": 274,
+     "dsd": "375",
+     "blitz": "C107",
+     "title": "NATIONAL LETTER BOX",
+     "status": "verified",
+     "flags": [],
+     "info": [],
+     "jaw": "A",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:274",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "NATIONAL LETTER BOX",
+     "series": "VARIOUS | NA12\n | D4292\n | 1069LB",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Used for mailbox locks with .072\" diameter pins",
+     "spaces": [
+      [
+       "1",
+       ".150"
+      ],
+      [
+       "2",
+       ".255"
+      ],
+      [
+       "3",
+       ".360"
+      ],
+      [
+       "4",
+       ".465"
+      ],
+      [
+       "5",
+       ".570"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".247"
+      ],
+      [
+       "1",
+       ".229"
+      ],
+      [
+       "2",
+       ".211"
+      ],
+      [
+       "3",
+       ".193"
+      ],
+      [
+       "4",
+       ".175"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:1003",
+   "copies": 1,
+   "title": "MASTER PADLOCK MODEL 120",
+   "state": {
+    "idText": "MASTER PADLOCK MODEL 120",
+    "cardNo": "",
+    "dsd": "",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1092VB",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".132"
+     ],
+     [
+      "2",
+      ".252"
+     ],
+     [
+      "3",
+      ".372"
+     ]
+    ],
+    "depths": [
+     [
+      "1",
+      ".195"
+     ],
+     [
+      "2",
+      ".175"
+     ],
+     [
+      "3",
+      ".155"
+     ],
+     [
+      "4",
+      ".135"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+    "cat": "lock",
+    "cardId": "1003",
+    "source": {
+     "id": 1003,
+     "dsd": "",
+     "blitz": "",
+     "title": "MASTER PADLOCK MODEL 120",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "another source lists 4 spaces",
+      "Other source values: spaces 1-.132 2-.252 3-.372 4-.492 | depths 1-.195 2-.175 3-.155 4-.135 | jaw A | cutter CW-1011"
+     ],
+     "jaw": "B",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:1003",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER PADLOCK MODEL 120",
+     "series": " | 1092VB",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+     "spaces": [
+      [
+       "1",
+       ".132"
+      ],
+      [
+       "2",
+       ".252"
+      ],
+      [
+       "3",
+       ".372"
+      ]
+     ],
+     "depths": [
+      [
+       "1",
+       ".195"
+      ],
+      [
+       "2",
+       ".175"
+      ],
+      [
+       "3",
+       ".155"
+      ],
+      [
+       "4",
+       ".135"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:1004",
+   "copies": 1,
+   "title": "MASTER PADLOCK MODELS 130, 140",
+   "state": {
+    "idText": "MASTER PADLOCK MODELS 130, 140",
+    "cardNo": "",
+    "dsd": "",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 130K\n | 1092DS\n | 1092DS+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".132"
+     ],
+     [
+      "2",
+      ".252"
+     ],
+     [
+      "3",
+      ".372"
+     ],
+     [
+      "4",
+      ".492"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".270"
+     ],
+     [
+      "1",
+      ".240"
+     ],
+     [
+      "2",
+      ".210"
+     ],
+     [
+      "3",
+      ".180"
+     ],
+     [
+      "4",
+      ".150"
+     ],
+     [
+      "5",
+      ".120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+    "cat": "lock",
+    "cardId": "1004",
+    "source": {
+     "id": 1004,
+     "dsd": "",
+     "blitz": "",
+     "title": "MASTER PADLOCK MODELS 130, 140",
+     "status": "imported",
+     "flags": [],
+     "info": [
+      "another source lists 5 spaces",
+      "Other source values: spaces 1-.132 2-.252 3-.372 4-.492 5-.612 | depths 0-.270 1-.240 2-.210 3-.180 4-.150 5-.120 | jaw B | cutter CW-1011"
+     ],
+     "jaw": "B",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:1004",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER PADLOCK MODELS 130, 140",
+     "series": " | 130K\n | 1092DS\n | 1092DS+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+     "spaces": [
+      [
+       "1",
+       ".132"
+      ],
+      [
+       "2",
+       ".252"
+      ],
+      [
+       "3",
+       ".372"
+      ],
+      [
+       "4",
+       ".492"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".270"
+      ],
+      [
+       "1",
+       ".240"
+      ],
+      [
+       "2",
+       ".210"
+      ],
+      [
+       "3",
+       ".180"
+      ],
+      [
+       "4",
+       ".150"
+      ],
+      [
+       "5",
+       ".120"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "id:999",
+   "copies": 1,
+   "title": "MASTER PADLOCK MODELS 150, 160",
+   "state": {
+    "idText": "MASTER PADLOCK MODELS 150, 160",
+    "cardNo": "",
+    "dsd": "",
+    "cutter": "CW-1011",
+    "vice": "B",
+    "stop": "shoulder",
+    "imgMode": "auto",
+    "customImg": null,
+    "align": "Align Shoulder",
+    "colA": "Series",
+    "colB": "Key Blank",
+    "series": " | 1092D\n | 150K (Master)\n | 1092D+",
+    "spaceUnit": "in",
+    "depthUnit": "in",
+    "spaces": [
+     [
+      "1",
+      ".150"
+     ],
+     [
+      "2",
+      ".279"
+     ],
+     [
+      "3",
+      ".408"
+     ],
+     [
+      "4",
+      ".537"
+     ],
+     [
+      "5",
+      ".666"
+     ]
+    ],
+    "depths": [
+     [
+      "0",
+      ".270"
+     ],
+     [
+      "1",
+      ".240"
+     ],
+     [
+      "2",
+      ".210"
+     ],
+     [
+      "3",
+      ".180"
+     ],
+     [
+      "4",
+      ".150"
+     ],
+     [
+      "5",
+      ".120"
+     ]
+    ],
+    "scale": "hpc",
+    "cals": {
+     "hpc": {
+      "Ds": 11.5516,
+      "DsB": 11.6983,
+      "DA": 68.947,
+      "DB": 58.241,
+      "Ss": 6.7723,
+      "SS": 101.939,
+      "ST": -107.19,
+      "SR": -59.88,
+      "dAx": 0.24,
+      "dAy": -0.86,
+      "dBx": -0.77,
+      "dBy": -4.32,
+      "sx": 0.15,
+      "sy": -2.69,
+      "DT": 0,
+      "ST2": 0
+     }
+    },
+    "ruler": true,
+    "wideLines": false,
+    "wideOff": "0.0105",
+    "tickVice": "",
+    "depthShift": "",
+    "spaceShift": "",
+    "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+    "cat": "lock",
+    "cardId": "999",
+    "source": {
+     "id": 999,
+     "dsd": "",
+     "blitz": "",
+     "title": "MASTER PADLOCK MODELS 150, 160",
+     "status": "imported",
+     "flags": [],
+     "info": [],
+     "jaw": "B",
+     "stop": "shoulder"
+    },
+    "extrasKey": "id:999",
+    "base": {
+     "wideLines": false,
+     "wideOff": "0.0105",
+     "cat": "lock",
+     "idText": "MASTER PADLOCK MODELS 150, 160",
+     "series": " | 1092D\n | 150K (Master)\n | 1092D+",
+     "colA": "Series",
+     "colB": "Key Blank",
+     "note": "Be sure to seat key blank in front of Jaw B stub, not on vice base.",
+     "spaces": [
+      [
+       "1",
+       ".150"
+      ],
+      [
+       "2",
+       ".279"
+      ],
+      [
+       "3",
+       ".408"
+      ],
+      [
+       "4",
+       ".537"
+      ],
+      [
+       "5",
+       ".666"
+      ]
+     ],
+     "depths": [
+      [
+       "0",
+       ".270"
+      ],
+      [
+       "1",
+       ".240"
+      ],
+      [
+       "2",
+       ".210"
+      ],
+      [
+       "3",
+       ".180"
+      ],
+      [
+       "4",
+       ".150"
+      ],
+      [
+       "5",
+       ".120"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

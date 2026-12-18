@@ -76,10 +76,12 @@
   <a class="sub" href="#cm-bigtitle">Large title</a>
   <a class="sub" href="#cm-output">Print, PDF, SVG</a>
   <a class="sub" href="#cm-printer">Printer scale correction</a>
+  <a class="sub" href="#cm-keep">Design file vs database</a>
   <a class="sub" href="#cm-designs">Saving designs</a>
+  <a class="sub" href="#cm-addtodb">Adding to the database</a>
   <a class="sub" href="#cm-extras">Extras</a>
   <a class="sub" href="#cm-category">Locks &amp; vehicles</a>
-  <a class="sub" href="#cm-custom">Adding cards</a>
+  <a class="sub" href="#cm-custom">Making a new card</a>
   <a class="sub" href="#cm-calib">Scale &amp; calibration</a>
   <a class="sub" href="#cm-howto">How-to recipes</a>
   <b>Card data</b>
@@ -132,7 +134,7 @@
     <tr><td><code>Blitz_Card_Database.js</code></td><td>The same records, in the form the pages can load. Written together with the master.</td><td>No</td></tr>
     <tr><td><code>Blitz_Card_KeyMap.js</code></td><td>Translates card keys saved before the database (old print lists, designs, extras: <code>dsd:40</code>, <code>card:C45</code>…) to card numbers.</td><td>No</td></tr>
     <tr><td><code>HPC_Card_Extras.js</code></td><td>Your changes to cards: titles, series lists, headings, notes, cut labels, finder category, widen lines. Written by <span class="ui">Save to extras</span>, or by hand.</td><td>Yes, carefully (see <a href="#cm-extras-file">format</a>)</td></tr>
-    <tr><td><code>*.hpccard.json</code>, <code>*.hpclist.json</code></td><td>Saved card designs and print lists (Card Maker: Save design; Print List: Save list).</td><td>No</td></tr>
+    <tr><td><code>*.hpccard.json</code>, <code>*.hpclist.json</code></td><td>Saved card designs and print lists (Card Maker: Save design; Print List: Save list). A design file is separate from the database - see <a href="#cm-keep">Design file vs database</a>.</td><td>No</td></tr>
     <tr><td><code>Database_backups\</code></td><td>Made by the Database Editor in your folder: a copy of the database (and extras) from before each session's first save.</td><td>Delete old copies</td></tr>
   </table>
 </section>
@@ -179,11 +181,12 @@
   <a class="top" href="#overview">top ↑</a>
   <h2>Card Maker</h2>
   <p><code>HPC_Blitz_Card_Maker.html</code> is the main tool. It makes a standard Blitz depth &amp; space card: a chart at the top (spaces and depths tables, a jaw/stop panel, the cutter, cut-to-cut and depth increment, and a series / key blank list), notes, and two arcs with a tick for every cut - depths on the outer arc, spaces on the inner arc.</p>
+  <div class="tip"><b>Making a new card?</b> See <a href="#cm-custom">Making a new card, step by step</a>. <b>Save design</b> only saves a file; <b>Add to database</b> makes it a permanent card - see <a href="#cm-keep">Design file vs database</a>.</div>
 
   <h3 id="cm-screen">The screen</h3>
   <table>
     <tr><th>Area</th><th>What's there</th></tr>
-    <tr><td>Header bar</td><td><span class="btn">⌂ Launcher</span>, the <b>finder</b> (search box) and its <b>Locks / Vehicles / All cards</b> filter, then the buttons: <span class="btn">New blank</span> <span class="btn">Save design</span> <span class="btn">Open design</span> <span class="btn">Save to extras</span> <span class="btn">Forget browser extras</span> (only when needed) <span class="btn">Copy extras line</span> <span class="btn">Download SVG</span> <span class="btn">Download PDF</span> <span class="btn blue">Print card</span></td></tr>
+    <tr><td>Header bar</td><td><span class="btn">⌂ Launcher</span>, the <b>finder</b> (search box) and its <b>Locks / Vehicles / All cards</b> filter, then the buttons: <span class="btn">New blank</span> <span class="btn">Save design</span> <span class="btn">Open design</span> <span class="btn">Add to database</span> (on your own copy) <span class="btn">Save to extras</span> <span class="btn">Forget browser extras</span> (only when needed) <span class="btn">Copy extras line</span> <span class="btn">Download SVG</span> <span class="btn">Download PDF</span> <span class="btn blue">Print card</span></td></tr>
     <tr><td>Left column</td><td><b>Card header</b> (units to edit in, title, card number, cutter, DSD #, finder category, jaw, key stop, panel, column headings, card-specific adjustments, series list, notes), <b>Spaces</b> and <b>Depths</b> tables, <b>Calibration (advanced)</b>.</td></tr>
     <tr><td>Right column</td><td>Preview options (<span class="ui">Print scale-check ruler</span>, <span class="ui">Show whole page</span>, <span class="ui">Print large title</span>), messages, the live card preview, <b>Printer scale correction</b> and the <b>Tick mark positions</b> table.</td></tr>
   </table>
@@ -287,9 +290,34 @@
     <li>A correction of more than 10% is refused - check the units and that the page was printed at 100%.</li>
   </ul>
 
-  <h3 id="cm-designs">Saving designs</h3>
+  <h3 id="cm-keep">Saving your work: design file, database or extras</h3>
+  <p>The Card Maker has three different ways to keep a card. They are <b>not</b> the same thing - in particular, <b>Save design does not put a card in the database</b>.</p>
+  <table>
+    <tr><th></th><th><span class="btn">Save design</span></th><th><span class="btn">Add to database</span></th><th><span class="btn">Save to extras</span></th></tr>
+    <tr><td><b>What it is</b></td><td>A copy of the card on screen, saved as a file of its own</td><td>A permanent card in the card database</td><td>Small changes to how an existing database card looks</td></tr>
+    <tr><td><b>Where it goes</b></td><td>A <code>.hpccard.json</code> file in your browser's downloads folder</td><td><code>Blitz_Card_Database.json</code> (and <code>.js</code>), written when you click Save in the Database Editor</td><td><code>HPC_Card_Extras.js</code></td></tr>
+    <tr><td><b>Gets a card #</b></td><td>No</td><td>Yes - the next free card #, printed bottom right</td><td>No (uses the card's own #)</td></tr>
+    <tr><td><b>Shows in the finder</b></td><td>No - reopen it with <span class="btn">Open design</span></td><td>Yes, on every page (Card Maker, Print List, Database Editor)</td><td>The card already is; the changes appear whenever it's loaded</td></tr>
+    <tr><td><b>Keeps everything</b></td><td>Yes - every field, cut and adjustment, including tick shifts, other-jaw ticks, a custom panel image and column headings</td><td>Everything except tick shifts, other-jaw ticks, a custom panel image and column headings (you're warned if the card has them)</td><td>Only title, series list, headings, notes, cut labels, finder category and widen lines</td></tr>
+    <tr><td><b>Works online</b></td><td>Yes</td><td>No - only on a copy of the files on your computer</td><td>No - only on your own copy</td></tr>
+    <tr><td><b>Shared with others</b></td><td>Only if you send them the file</td><td>When the database is published (or send it in with <a href="#submit">Submit a Card</a>)</td><td>Only in your own folder</td></tr>
+    <tr><td><b>Use it for</b></td><td>A one-off or unusual card, a backup, work in progress, a card to print from the Print List</td><td><b>Any real card you want to keep and find again</b> - a new card, or a corrected one</td><td>Personal touches to a card that's already in the database</td></tr>
+  </table>
+  <div class="tip"><b>Rule of thumb:</b> made a new card, or fixed a wrong value? <b>Add to database</b>, then Save in the Database Editor. Want a file you can reopen, send to someone or keep as a backup? <b>Save design</b>. You can do both - a design file can be added to the database later.</div>
+
+  <h3 id="cm-designs">Saving designs (a file)</h3>
   <p><span class="btn">Save design</span> downloads the whole card exactly as it is on screen - every field, cut and adjustment - as a file like <code>Card_52_C45.hpccard.json</code> into your browser's downloads folder. <span class="btn">Open design</span> loads one back. Designs can also be added to the Print List.</p>
-  <p>Use a design for a one-off card, or a card with settings that can't go in extras (tick shifts, other-jaw ticks, a custom panel image). Designs are not searchable in the finder - for that, add it as a card in the <a href="#editor">Database Editor</a>.</p>
+  <p>A design is only a file: it doesn't change the database, gets no card #, and isn't searchable in the finder. To make it a database card, open it and click <span class="btn">Add to database</span>, or use <span class="btn">Import design…</span> in the Database Editor.</p>
+
+  <h3 id="cm-addtodb">Adding a card to the database</h3>
+  <p>On a copy of the files on your computer, <span class="btn">Add to database</span> sends the card on screen to the <a href="#editor">Database Editor</a>, which opens (or the open one is updated) with the card added. <b>It is not saved yet</b> - check it there and click <span class="btn">Save</span>. Until you do, the database file hasn't changed. (See <a href="#cm-custom">Making a new card, step by step</a>.)</p>
+  <ul>
+    <li><b>A new card</b> (started with New blank, or opened from a design) becomes a new database card with the next card #, status <i>imported</i> and source 8 (your own card).</li>
+    <li><b>A card loaded from the database</b> and then changed: you're asked whether to <b>update that card</b> (OK - only the fields you changed: title, numbers, series and key blanks, jaw, stop, cutter, widen lines, spaces, depths, notes) or <b>add it as a new card</b> (Cancel). The card's info records the change and the date.</li>
+    <li>Things a database card can't hold - tick shifts, depth ticks for the other jaw, a custom panel image, column headings - stay only in a design file; you're told which before the card is sent. Save a design as well if you want to keep them.</li>
+    <li>Saved design files can be added the same way from the Database Editor: <span class="btn">Import design…</span>.</li>
+    <li>Online (the website) the button isn't shown: the website is read-only. Use <a href="#submit">Submit a Card</a> instead.</li>
+  </ul>
   <p><span class="btn">New blank</span> starts an empty card (it asks first).</p>
 
   <h3 id="cm-extras">Extras - keeping your changes to a card</h3>
@@ -330,8 +358,23 @@
   <p>The data holds both lock cards and vehicle cards (automotive, motorcycle / powersport, marine, truck / RV). The finder shows Locks by default. Vehicle cards were sorted by words in their titles (makes such as FORD, HONDA, KAWASAKI; words such as TRUCK, MARINE, TRUNK, IGNITION).</p>
   <p><b>To move a card that's in the wrong group:</b> load it (set the finder filter to the group it's in now), change <span class="ui">Finder category</span>, then <span class="btn">Save to extras</span> or <span class="btn">Copy extras line</span>. It moves at once, no rebuild needed. For a permanent fix, change the card's category in the <a href="#editor">Database Editor</a>.</p>
 
-  <h3 id="cm-custom">Adding and changing cards</h3>
-  <p>Cards now live in the card database (<code>Blitz_Card_Database.json</code>). Add cards and change their values in the <a href="#editor">Database Editor</a>. Series lists, column headings and cut-label overrides still live in <a href="#cm-extras">extras</a>.</p>
+  <h3 id="cm-custom">Making a new card, step by step</h3>
+  <p>Cards live in the card database (<code>Blitz_Card_Database.json</code>). This is the whole process for making a card and adding it, so it gets a card # and shows in the finder on every page.</p>
+  <div class="warn">Do this on a <b>copy of the files on your computer</b> (see <a href="#setup">Setting up</a>), in Chrome or Edge. The website is read-only: you can make and print a card there, but not add it to the database - send it in with <a href="#submit">Submit a Card</a> instead.</div>
+  <ol>
+    <li><b>Open the Card Maker</b> from the launcher and click <span class="btn">New blank</span>. (Or start from a similar card: find it in the finder and change it - you'll be asked later whether it's a new card.)</li>
+    <li><b>Fill in the card header:</b> card title, card number (e.g. <code>HPC #: C45</code>, blank if none), cutter, DSD #, jaw and key stop. Choose Inches or Millimetres under <span class="ui">Edit values in</span> first if you prefer mm.</li>
+    <li><b>Enter the spaces and depths</b> (one row per cut), then the series / key blank list and any notes. See <a href="#cm-cuts">Spaces &amp; depths</a> and <a href="#cm-series">Series, notes, headings</a>.</li>
+    <li><b>Check the preview and messages.</b> Fix anything red or orange. Printing a test copy and trying it in the machine is a good idea.</li>
+    <li><i>Optional:</i> <span class="btn">Save design</span> to keep a file copy as a backup (this does <b>not</b> add it to the database).</li>
+    <li><b>Click <span class="btn">Add to database</span>.</b> Answer any questions (what can't be stored; update or new card if it came from the database). The Database Editor opens showing your card as a new card # - <b>not saved yet</b>.</li>
+    <li><b>Check it in the Database Editor.</b> Fill in anything the Card Maker doesn't have - other names, Ilco #, models, maker - and look over the Checks.</li>
+    <li><b>Click <span class="btn">Save</span></b> (or Ctrl+S). The first time, the browser asks for the folder: pick <b>Card_Designer</b> and allow editing. Now the card is in the database.</li>
+    <li><b>Reload the Card Maker</b> (F5) and the new card is in the finder - search for its title or card #.</li>
+    <li><i>To share it:</i> if you look after the published copy, commit and push the two database files; anyone else can send it in with <a href="#submit">Submit a Card</a>.</li>
+  </ol>
+  <p><b>Correcting a card</b> works the same way: find it, change it, <span class="btn">Add to database</span>, choose <b>OK</b> to update that card, then Save in the Database Editor.</p>
+  <p><b>Other ways in:</b> a saved design file - <span class="btn">Import design…</span> in the Database Editor (steps 6-9 from there); or type a card straight into the Database Editor with <span class="btn">+ New card</span>. Column headings and cut-label overrides live in <a href="#cm-extras">extras</a>, not the database.</p>
 
   <h3 id="cm-calib">Scale &amp; calibration</h3>
   <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces.</p>
@@ -348,7 +391,10 @@
     <tr><td>Rename a cut number (e.g. 7 → W)</td><td>Change the Cut # in the table and save to extras (cut labels are saved when no cuts were added or removed).</td></tr>
     <tr><td>Add widen lines to a card</td><td>Set <span class="ui">Widen lines</span> in the <a href="#editor">Database Editor</a> (permanent). In the Card Maker, ticking <span class="ui">Wide-cut side lines</span> and saving to extras overrides the database for that card.</td></tr>
     <tr><td>Move a card between Locks and Vehicles</td><td>Change <span class="ui">Finder category</span>, save to extras.</td></tr>
-    <tr><td>Fix a wrong cut value, or add a card</td><td>In the <a href="#editor">Database Editor</a>.</td></tr>
+    <tr><td>Make a new card and keep it</td><td>Follow <a href="#cm-custom">Making a new card, step by step</a>: New blank → fill it in → <span class="btn">Add to database</span> → <span class="btn">Save</span> in the Database Editor.</td></tr>
+    <tr><td>Fix a wrong cut value on a card</td><td>Load it, fix it, <span class="btn">Add to database</span>, choose OK (update this card), then Save in the Database Editor.</td></tr>
+    <tr><td>Keep a copy of a card as a file</td><td><span class="btn">Save design</span> (a <code>.hpccard.json</code> file; not added to the database). Reopen it with <span class="btn">Open design</span>.</td></tr>
+    <tr><td>Put a saved design file into the database</td><td><span class="btn">Open design</span> then <span class="btn">Add to database</span> - or <span class="btn">Import design…</span> in the Database Editor. Then Save.</td></tr>
     <tr><td>Trace a printed card back</td><td>Type its card # (bottom right) in the finder, or in the Database Editor's search.</td></tr>
     <tr><td>Print a card for a machine that reads slightly off</td><td>Set a depth/space tick shift (the card will say NON-STANDARD TICK MARKS); keep it as a design.</td></tr>
     <tr><td>Print lots of cards</td><td>Use the <a href="#print">Print List</a>.</td></tr>
@@ -396,7 +442,7 @@
     <li><b>Units</b> (top bar): type and see cut values, cut to cut, depth increment and widen-line distances in Inches (the default) or Millimetres. The database always stores inches: a value typed in mm is turned into inches (to the nearest thousandth when it is one, otherwise the nearest ten-thousandth), and values you don't touch are never rewritten. The choice is remembered in this browser and shared with the Card Maker.</li>
     <li><b>Alt</b> (spaces and depths tables): an optional alternative label for that cut, number or letter, printed small at the base of the tick, just outside the arc: on the side toward the next depth for depths (as on HPC's C55 card), toward the next space for spaces. Checks warn if one runs into the next tick, a widen line, or past the end of the arc. The Card Maker keeps and prints them but edits them only here.</li>
     <li><b>Widen lines</b>: enter the side-line distance from the cut centre, in the chosen units (blank = none); the preview draws the pair of lines beside every space tick. The review reason <span class="ui">widen lines - check</span> lists the cards whose notes mention widening or cut width: set each one's distance (or leave it blank), then remove the reason or Mark verified.</li>
-    <li><span class="btn">Mark verified</span> sets the status to verified and clears the review reasons. <span class="btn">Retire</span> keeps the card with status retired (its number is never reused): it no longer shows in the Card Maker / Print List finder or the Launcher counts, but print lists and designs that already name it still draw it. The editor always lists every card. <span class="btn">Duplicate</span> and <span class="btn">+ New card</span> take the next card # from <code>nextId</code>. <span class="btn">Undo changes</span> puts the card back as last saved.</li>
+    <li><span class="btn">Mark verified</span> sets the status to verified and clears the review reasons. <span class="btn">Retire</span> keeps the card with status retired (its number is never reused): it no longer shows in the Card Maker / Print List finder or the Launcher counts, but print lists and designs that already name it still draw it. The editor always lists every card. <span class="btn">Duplicate</span> and <span class="btn">+ New card</span> take the next card # from <code>nextId</code>. <span class="btn">Import design…</span> adds a card saved from the Card Maker (<code>.hpccard.json</code>) - as a new card, or as changes to the card it came from - the same way as the Card Maker's <a href="#cm-addtodb">Add to database</a>. <span class="btn">Undo changes</span> puts the card back as last saved.</li>
   </ul>
   <h3>Saving</h3>
   <p><b>Online, the Database Editor is read-only:</b> you can browse every card and try edits in the preview, but Save is off (an orange banner says so). Saving works in a copy of the files on your computer.</p>
@@ -554,7 +600,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.57, Database Editor 2.2, Submit a Card 1.0, Print List 1.13, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.58, Database Editor 2.3, Submit a Card 1.0, Print List 1.13, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
 </section>
 
 </main>

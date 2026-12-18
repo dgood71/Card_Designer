@@ -94,6 +94,7 @@
   <button id="btnNew">New blank</button>
   <button id="btnSave">Save design</button>
   <button id="btnLoad">Open design</button>
+  <button id="btnToDb" hidden title="Add this card to the card database (or update the database card it came from): opens the Database Editor with it, ready to check and Save">Add to database</button>
   <button id="btnExtras" hidden title="Save this card's title, series list, column headings, notes and cut labels to HPC_Card_Extras.js, so they load with the card every time.">Save to extras</button>
   <button id="btnForget" hidden title="Throw away extras changes kept only in this browser, and use HPC_Card_Extras.js as it is.">Forget browser extras</button>
   <button id="btnCustom" hidden title="Replaced by the Database Editor: cards are added to Blitz_Card_Database.json there.">Copy as custom card</button>
@@ -577,6 +578,9 @@ $("btnPdf").onclick=async e=>{ const b=e.target; b.disabled=true; b.textContent=
   finally{ b.disabled=false; b.textContent="Download PDF"; } };
 $("btnSave").onclick=()=>download(fname()+".hpccard.json",JSON.stringify({...S,savedWith:PAGE_NAME+" v"+PAGE_VERSION},null,1),"application/json");
 $("btnLoad").onclick=()=>$("fileLoad").click();
+// Add to database (cards v1.58): only on a copy of the files on this computer, where the database can be saved.
+if(!ONLINE) $("btnToDb").hidden=false;
+$("btnToDb").onclick=()=>{ if(cardToDatabase(S,"the Card Maker")) window.open("HPC_Blitz_Card_Editor.html","hpcDatabaseEditor"); };
 $("fileLoad").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; fl.text().then(t=>{try{S=fixState(JSON.parse(t)); toEditUnit(); loadUI();}catch(err){alert("Could not read that file: "+err.message);}}); e.target.value="";};
 $("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };
 window.addEventListener("beforeprint",()=>{ $("printArea").innerHTML=buildSVG("print"); });

@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.57";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.58";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -314,6 +314,8 @@ const EXTRAS_EDITING=!ONLINE;
 //                    can't save. Opened from a copy of the files on your computer, everything works as before. Cards unchanged.
 //   1.57 2026-12-16  Scale-check rulers print in the units chosen for editing: one horizontal and one vertical ruler, inches
 //                    (7 in, 9 in) or millimetres (170 mm, 220 mm), instead of inch and mm horizontal rulers. Cards unchanged.
+//   1.58 2026-12-18  stateToRecord: a Card Maker card or design -> database fields (Card Maker "Add to database", Database
+//                    Editor "Import design"). Cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -745,6 +747,46 @@ function cardState(r){
   return s;
 }
 const dsdState=cardState;   // older name
+// The other way round (v1.58): a card as the Card Maker holds it (a design) -> the database's fields, for "Add to database"
+// in the Card Maker and "Import design" in the Database Editor. Returns {rec, lost}: lost names what a database card can't
+// hold (tick shifts, other-jaw ticks, a custom panel, column headings), which stays only in the design.
+function stateToRecord(s){
+  const inch=(v,unit)=>{ const mm=parseVal(v,unit); if(mm===null||isNaN(mm)) return String(v??"").trim();
+    const x=mm/25.4, r3=Math.round(x*1000)/1000, use=Math.abs(x-r3)<0.00005?r3:Math.round(x*10000)/10000;
+    return (use<0?"-":"")+Math.abs(use).toFixed(Math.abs(use-r3)<1e-9?3:4).replace(/^0\./,"."); };
+  const rows=(L,unit)=>(L||[]).filter(r=>String(r[0]??"").trim()||String(r[1]??"").trim()).map(([l,v,alt])=>{ const o=[String(l??"").trim(),inch(v,unit)]; if(String(alt??"").trim()) o.push(String(alt).trim()); return o; });
+  const sr=seriesRows(s.series||""), col=i=>{ const a=sr.map(r=>String(r[i]??"").trim()); while(a.length&&!a[a.length-1]) a.pop(); return a.join("; "); };
+  const notes=noteLines(s.note);
+  const rec={title:String(s.idText||"").trim(), dsd:String(s.dsd||"").trim(), blitz:((String(s.cardNo||"").match(/HPC #:\s*(\S+)/)||[])[1]||""),
+    category:CAT_NAMES[s.cat]?s.cat:"lock", series:col(0), blanks:col(1), jaw:s.vice==="B"?"B":"A",
+    stop:{shoulder:"shoulder",tip:"tip",red:"red",tipq:"tip?"}[s.stop]||"shoulder", cutter:String(s.cutter||"").trim(),
+    wide:s.wideLines&&parseFloat(s.wideOff)>0?String(s.wideOff).trim():"", spaces:rows(s.spaces,s.spaceUnit), depths:rows(s.depths,s.depthUnit),
+    notes, readTipToBow:notes.some(n=>/\btip to bow\b/i.test(n))};
+  const lost=[s.tickVice&&s.tickVice!==s.vice?"depth ticks placed for the other jaw":"", parseFloat(s.depthShift)?"depth tick shift":"", parseFloat(s.spaceShift)?"space tick shift":"",
+    s.imgMode&&s.imgMode!=="auto"?"jaw/stop panel setting":"", (s.colA&&s.colA!=="Series")||(s.colB&&s.colB!=="Key Blank")?"column headings":""].filter(Boolean);
+  return {rec,lost}; }
+// For a card that came from the database (its card #): the database fields the card now differs in, compared with how
+// that card is drawn from the database (extras included), so only real edits count. {rec, lost, dbRec, changes}.
+function designForDatabase(s){
+  const {rec,lost}=stateToRecord(s), dbRec=s.cardId?DSD.find(r=>String(r.id)===String(s.cardId).trim()):null, changes={};
+  if(dbRec){ const was=stateToRecord(withExtras(cardState(dbRec),"id:"+dbRec.id)).rec;
+    Object.keys(rec).forEach(k=>{ if(k!=="readTipToBow"&&JSON.stringify(rec[k])!==JSON.stringify(was[k])) changes[k]=rec[k]; }); }
+  return {rec,lost,dbRec,changes}; }
+// Hand a card to the Database Editor (it applies it as an unsaved change; see the editor's applyImport). Asks whether to
+// update the card it came from or add it as a new card. Returns false if cancelled.
+function cardToDatabase(s,where){
+  const {rec,lost,dbRec,changes}=designForDatabase(s);
+  if(!rec.title) return alert("Give the card a title first."), false;
+  if(!rec.spaces.length||!rec.depths.length) return alert("The card needs at least one space and one depth."), false;
+  if(lost.length&&!confirm(`A database card can't hold: ${lost.join(", ")}. Those stay only in the design (keep it with Save design).\n\nContinue?`)) return false;
+  const date=new Date().toLocaleDateString("en-CA"); let msg=null;
+  if(dbRec){ const n=Object.keys(changes);
+    if(n.length&&confirm(`This card is card #${dbRec.id} (${dbRec.title}).\n\nOK = update card #${dbRec.id} with your changes (${n.join(", ")})\nCancel = add it as a new card instead`))
+      msg={kind:"correction",id:dbRec.id,changes,note:`Updated ${date} from ${where} (${n.join(", ")})`};
+    else if(!n.length&&!confirm(`This is card #${dbRec.id} and nothing has been changed from the database.\n\nOK = add a copy as a new card\nCancel = do nothing`)) return false; }
+  if(!msg) msg={kind:"new",card:rec,source:8,status:"imported",flags:[],note:`Made ${date} in ${where}`+(dbRec?` (copied from card #${dbRec.id})`:"")};
+  try{ localStorage.setItem("hpcEditorImport",JSON.stringify({...msg,at:Date.now()})); }catch(e){ alert("This browser isn't keeping page data, so the card can't be handed to the Database Editor."); return false; }
+  return true; }
 // The chart's Series / Key Blank rows from a record (v1.51): "series" and "blanks" are each split at semicolons and paired
 // row by row; an empty entry keeps its row (so the two columns can be lined up), trailing empty rows are dropped, and
 // key blanks that just say "etc" are left out.
