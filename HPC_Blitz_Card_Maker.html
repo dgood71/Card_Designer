@@ -205,7 +205,7 @@
     <div class="tools">
       <label><input type="checkbox" id="optRuler" checked> Print scale-check ruler</label>
       <label><input type="checkbox" id="optFull"> Show whole page</label>
-      <label title="Makes the card 3/8 inch taller at the top, with a taller title row and a larger title printed at the top of that row. Stays on until you turn it off."><input type="checkbox" id="optBigTitle"> Print large title</label>
+      <label title="How every card is printed: chosen here or on the Print List, remembered in this browser.">Card layout <select id="optLayout"></select></label>
     </div>
     <div id="xLineBox" class="panel" hidden style="margin:0 0 10px;background:#f7f9fc">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="xLineTitle" style="font-size:13px"></b><button id="xLineClose" title="Close">✕</button></div>
@@ -268,7 +268,7 @@ function loadUI(){
   FIELDS.forEach(k=>$(k).value=S[k]);
   $("calSource").textContent=CAL_SOURCE;
   Object.entries(CALF).forEach(([id,k])=>$(id).value=cal()[k]);
-  $("optRuler").checked=S.ruler!==false; $("optBigTitle").checked=bigTitle;
+  $("optRuler").checked=S.ruler!==false; $("optLayout").value=cardLayout;
   $("editUnit").value=editUnit; $("wideLab").textContent=`Side line distance from centre (${editUnit})`;
   $("wideLines").checked=!!S.wideLines; $("wideOff").value=editUnit==="mm"?unitNum(S.wideOff,"in","mm"):S.wideOff; $("wideOff").disabled=!S.wideLines;
   $("cat").disabled=!S.extrasKey; if(S.extrasKey&&!S.cat) $("cat").value="lock";
@@ -290,7 +290,8 @@ function render(){
     const cs=cuts(k), cells=$(tb).querySelectorAll("td.ang");
     cs.forEach((c,i)=>{ const cell=cells[i]; if(!cell) return;
       cell.textContent = c.ang!=null ? c.ang.toFixed(2)+"°" : ""; cell.classList.toggle("bad",c.bad==="off the arc"||c.bad==="not a number");
-      if(c.bad==="off the arc") msgs.push(["err",`${name} ${c.lab}: ${c.ang.toFixed(1)}° is off the arc (arc runs ${arc.a0}° to ${arc.a1}°).`]);
+      if(c.bad==="off the arc") msgs.push(["err",`${name} ${c.lab}: ${c.ang.toFixed(1)}° is off the arc (arc runs ${arc.a0}° to ${arc.a1}°)${c.ang>arc.a1+0.01||c.ang<arc.a0-0.01?" - and too far to lengthen the arc without it leaving the card":""}.`]);
+      else if(c.ext) msgs.push(["info",`${name} ${c.lab}: ${c.ang.toFixed(1)}° is past the standard end of the arc (${arc.a0}° to ${arc.a1}°); the arc is drawn longer to reach it.`]);
       else if(c.bad==="near arc end") msgs.push(["warn",`${name} ${c.lab}: tick ${c.gap<0?"runs into":"almost touches"} the dot at the end of the arc, so it may be hard to read. Check the value.`]);
       else if(c.bad==="not a number") msgs.push(["err",`${name} ${c.lab}: value is not a number.`]);
       if(c.ang!=null){const p=polar(arc,arc.r,c.ang); rowsHtml.push(`<tr><td>${name} ${esc(c.lab)}</td><td>${c.inch.toFixed(4)}</td><td>${c.mm.toFixed(3)}</td><td>${c.ang.toFixed(3)}</td><td>${((p[0]-G.card.x0)/72).toFixed(4)}</td><td>${((p[1]-G.card.y0)/72).toFixed(4)}</td></tr>`);}
@@ -337,7 +338,7 @@ document.addEventListener("input",e=>{
   else if(t.id==="optRuler") S.ruler=t.checked;
   else if(t.id==="wideLines"){S.wideLines=t.checked; $("wideOff").disabled=!t.checked;}
   else if(t.id==="wideOff") S.wideOff=editUnit==="mm"?unitNum(t.value,"mm","in"):t.value;   // stored in inches
-  else if(t.id==="optBigTitle"){ bigTitle=t.checked; try{localStorage.setItem("hpcBigTitle",bigTitle?"1":"0");}catch(_){} }
+  else if(t.id==="optLayout") {}   // handled by layoutSelect
   else if(t.id!=="optFull") return;
   render();
 });
@@ -580,6 +581,8 @@ $("btnSave").onclick=()=>download(fname()+".hpccard.json",JSON.stringify({...S,s
 $("btnLoad").onclick=()=>$("fileLoad").click();
 // Add to database (cards v1.58): only on a copy of the files on this computer, where the database can be saved.
 if(!ONLINE) $("btnToDb").hidden=false;
+layoutSelect($("optLayout"),()=>render());
+window.addEventListener("storage",e=>{ if(e.key==="hpcCardLayout"){ setCardLayout(e.newValue,false); $("optLayout").value=cardLayout; render(); } });
 $("btnToDb").onclick=()=>{ if(cardToDatabase(S,"the Card Maker")) window.open("HPC_Blitz_Card_Editor.html","hpcDatabaseEditor"); };
 $("fileLoad").onchange=e=>{const fl=e.target.files[0]; if(!fl) return; fl.text().then(t=>{try{S=fixState(JSON.parse(t)); toEditUnit(); loadUI();}catch(err){alert("Could not read that file: "+err.message);}}); e.target.value="";};
 $("btnPrint").onclick=()=>{ $("printArea").innerHTML=buildSVG("print"); window.print(); };

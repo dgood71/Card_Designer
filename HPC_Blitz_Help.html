@@ -73,7 +73,7 @@
   <a class="sub" href="#cm-series">Series, notes, headings</a>
   <a class="sub" href="#cm-adjust">Card-specific adjustments</a>
   <a class="sub" href="#cm-preview">Preview, messages, tick table</a>
-  <a class="sub" href="#cm-bigtitle">Large title</a>
+  <a class="sub" href="#cm-layout">Card layouts</a>
   <a class="sub" href="#cm-output">Print, PDF, SVG</a>
   <a class="sub" href="#cm-printer">Printer scale correction</a>
   <a class="sub" href="#cm-keep">Design file vs database</a>
@@ -145,7 +145,7 @@
     <li><b>Open a page</b> by double-clicking it in File Explorer, or open the launcher and use its buttons. Bookmark the launcher.</li>
     <li><b>Recommended browsers:</b> Microsoft Edge or Google Chrome. Everything works in them, including <span class="ui">Save to extras</span> writing <code>HPC_Card_Extras.js</code> directly.</li>
     <li><b>Firefox and Safari</b> work for finding, editing, previewing and printing, but can't write files: <span class="ui">Save to extras</span> downloads a new extras file instead (you then replace the one in the folder), or use <span class="ui">Copy extras line</span> and paste it in by hand. See <a href="#cm-extras">Extras</a>.</li>
-    <li><b>Settings are remembered per browser:</b> the last card, the printer correction, the large-title option, the units you edit in (inches or mm), the finder filter, the print list and any extras changes not yet written to the file. They are kept by the browser (not in the folder), so a different browser or computer starts fresh. Your files in the folder are always the lasting record.</li>
+    <li><b>Settings are remembered per browser:</b> the last card, the printer correction, the card layout, the units you edit in (inches or mm), the finder filter, the print list and any extras changes not yet written to the file. They are kept by the browser (not in the folder), so a different browser or computer starts fresh. Your files in the folder are always the lasting record.</li>
     <li>The pages work without an internet connection.</li>
     <li>Every page except the launcher has a <span class="btn">⌂ Launcher</span> button at the top left that goes back to the launcher in the same window.</li>
   </ul>
@@ -188,7 +188,7 @@
     <tr><th>Area</th><th>What's there</th></tr>
     <tr><td>Header bar</td><td><span class="btn">⌂ Launcher</span>, the <b>finder</b> (search box) and its <b>Locks / Vehicles / All cards</b> filter, then the buttons: <span class="btn">New blank</span> <span class="btn">Save design</span> <span class="btn">Open design</span> <span class="btn">Add to database</span> (on your own copy) <span class="btn">Save to extras</span> <span class="btn">Forget browser extras</span> (only when needed) <span class="btn">Copy extras line</span> <span class="btn">Download SVG</span> <span class="btn">Download PDF</span> <span class="btn blue">Print card</span></td></tr>
     <tr><td>Left column</td><td><b>Card header</b> (units to edit in, title, card number, cutter, DSD #, finder category, jaw, key stop, panel, column headings, card-specific adjustments, series list, notes), <b>Spaces</b> and <b>Depths</b> tables, <b>Calibration (advanced)</b>.</td></tr>
-    <tr><td>Right column</td><td>Preview options (<span class="ui">Print scale-check ruler</span>, <span class="ui">Show whole page</span>, <span class="ui">Print large title</span>), messages, the live card preview, <b>Printer scale correction</b> and the <b>Tick mark positions</b> table.</td></tr>
+    <tr><td>Right column</td><td>Preview options (<span class="ui">Print scale-check ruler</span>, <span class="ui">Show whole page</span>, <span class="ui">Card layout</span>), messages, the live card preview, <b>Printer scale correction</b> and the <b>Tick mark positions</b> table.</td></tr>
   </table>
   <p>Everything updates the preview as you type. The page remembers the card you were working on and reopens it next time (the first time, it opens on Schlage C45, DSD #60).</p>
 
@@ -232,10 +232,11 @@
     <li>Up to 12 rows print in the chart; the card's cut-to-cut and depth increment are worked out from the values ("varies" with the range when the steps are uneven).</li>
   </ul>
   <div class="warn">A red angle means the tick falls off the end of its arc - the value is outside what the machine can show (or mistyped). An orange message about the end dot means the tick runs into (or almost touches) the dot at the end of its arc, so it may be hard to read; the card still works, but check the value. Ticks near the end that stay clear of the dot get no message.</div>
+  <p><b>Ticks just past the end of an arc:</b> if a tick falls past the standard end of its arc but is still on the card, the arc is drawn longer to just past that tick (with its end dot), so the tick prints on the arc; a blue message says so. The arc is only lengthened when a card needs it, and never off the card, into the notch, over the bottom text or into the HPC-style LOCATION box. A tick that would need the arc to go further than that stays red - its value is almost certainly wrong.</p>
 
   <h3 id="cm-series">Series list, notes and headings</h3>
   <ul>
-    <li><b>Series list:</b> one line per row of the right-hand list (up to 12). Use <code>|</code> to split a line between the two columns: <code>All codes | C, CE, E</code>. A line with no <code>|</code> fills column 1 only.</li>
+    <li><b>Series list:</b> one line per row of the right-hand list (up to 12). Use <code>|</code> to split a line between the two columns: <code>All codes | C, CE, E</code>. A line with no <code>|</code> fills column 1 only. Text too long for its cell prints a little smaller, and if it still doesn't fit it wraps onto two lines within the cell - it never runs into the next cell.</li>
     <li><b>Card notes:</b> up to 3 lines printed centred between the chart and the depths arc. Cards from the database start with the record's printed notes (setup instructions, shims, widen cuts, "Read tip to bow"); change them as you like.</li>
     <li>Title, series list, headings, notes, cut labels, finder category and widen lines can all be saved to extras so they come back every time the card is loaded.</li>
   </ul>
@@ -253,19 +254,27 @@
   <ul>
     <li><span class="ui">Print scale-check ruler</span> - prints a ruler under the card and one down the right of the page (for checking the printer), in the units you edit in: 7 in and 9 in, or 170 mm and 220 mm. Turn off for normal printing.</li>
     <li><span class="ui">Show whole page</span> - preview the full sheet instead of just the card.</li>
-    <li><span class="ui">Print large title</span> - see <a href="#cm-bigtitle">Large title</a>.</li>
+    <li><span class="ui">Card layout</span> - Regular, Large title or HPC style; see <a href="#cm-layout">Card layouts</a>.</li>
     <li><b>Messages:</b> blue = information (e.g. which extras were applied), orange = something to check, red = a problem (a tick off the arc, an unreadable data file). The warning about browser-kept extras has its own <span class="btn">Forget browser extras</span> button.</li>
     <li><b>Tick mark positions:</b> where each tick meets its arc, in inches from the card's top-left corner - handy for checking a print with calipers.</li>
   </ul>
 
-  <h3 id="cm-bigtitle">Large title</h3>
-  <p><span class="ui">Print large title</span> makes the title readable with the card in the machine. It's a page setting: off until you turn it on, then it stays on (in this browser) until you turn it off. It's shared with the Print List.</p>
-  <ul>
-    <li>The card is <b>3/8" taller</b>, all of it at the top: the top edge and the title row move up; the arcs, notch and bottom edge don't move.</li>
-    <li>The title prints in a larger font (up to 20 pt) at the <b>top</b> of the title row, so it shows above the machine's card cover.</li>
-    <li>The rest of the chart sits <b>one chart row higher</b> than on a standard card, so its bottom row shows in the machine's window.</li>
-    <li>Cards printed without the large title are not affected in any way.</li>
-  </ul>
+  <h3 id="cm-layout">Card layouts</h3>
+  <p><span class="ui">Card layout</span> chooses how every card is printed. It's a page setting, not part of a card or design: it stays as you left it (in this browser) and is shared with the Print List. The Database Editor's preview has the same list, for looking only. In every layout the arcs, ticks and numbers are in exactly the same place, so a card reads the same in the machine.</p>
+  <table>
+    <tr><th>Layout</th><th>What's different</th></tr>
+    <tr><td><b>Regular</b></td><td>The standard card.</td></tr>
+    <tr><td id="cm-bigtitle"><b>Large title</b></td><td>For reading the title with the card in the machine. The card is <b>3/8" taller</b>, all of it at the top (the arcs, notch and bottom edge don't move). The title prints larger (up to 20 pt) at the <b>top</b> of the taller title row, so it shows above the machine's card cover, and the rest of the chart sits one chart row higher so its bottom row shows in the machine's window.</td></tr>
+    <tr><td id="cm-hpcstyle"><b>HPC style</b><br>(title on the right edge)</td><td>For cards kept in a folder or file where only the right edge shows, like HPC's own cards. Same card size.
+      <ul>
+        <li><b>Down the right edge</b>, reading normally with the card turned right edge up: the title in a box (on two lines when that makes it bigger), a <b>CARD</b> box with the HPC number (the first one, if a card has several; empty if it has none), and a <b>LOCATION</b> box near the bottom to write in where the card is kept.</li>
+        <li>The chart's <b>centre box is narrower</b> to make room; the Series and Key Blank columns keep their width. The HPC number, JAW, stop tag, cutter and cut-to-cut text are sized to fit, a long stop name (e.g. HORSESHOE TIP STOP) goes on two lines, and several HPC numbers go on two lines.</li>
+        <li><b>Partial arcs:</b> each arc is drawn from a little before its first tick to a little past its last (allowing for alternative labels and widen lines), with the end dots at the ends of the drawn part. DEPTHS / SPACES move to a clear spot inside the drawn part when the arc doesn't reach its top.</li>
+        <li>Notes are centred under the chart and print slightly smaller if a line is too long for it.</li>
+        <li>The edge boxes are placed clear of every card's ticks and numbers.</li>
+      </ul></td></tr>
+  </table>
+  <p>More layouts can be added later: each one is an entry in the <code>CARD_LAYOUTS</code> list in <code>HPC_Card_Render.js</code>, and the drop-downs list them automatically.</p>
 
   <h3 id="cm-output">Print, PDF and SVG</h3>
   <ul>
@@ -462,7 +471,7 @@
     <li><span class="btn">Remove</span> drops one item from the card's extras, so the database's value is used again. <span class="btn">Remove all extras for this card</span> drops the whole entry.</li>
     <li><span class="btn">Use on card</span> (title, notes, category, widen lines) copies the extras value into the card's database field and removes it from the extras: the card prints the same, but the value now lives in the database.</li>
     <li>The preview shows the result straight away. <span class="btn">Save</span> writes <code>HPC_Card_Extras.js</code> along with the database (only the changed cards' entries change; a copy of the old file goes into <code>Database_backups\</code> first). Card Maker extras kept only in this browser for that card are written to the file as shown.</li>
-    <li><span class="ui">with extras</span> above the preview turns the extras off to see the card as the database alone draws it; <span class="ui">large title</span> previews the card with the large title (it starts as the Card Maker's setting and doesn't change it).</li>
+    <li><span class="ui">with extras</span> above the preview turns the extras off to see the card as the database alone draws it; <span class="ui">Layout</span> previews the card in another <a href="#cm-layout">card layout</a> (it starts as the Card Maker's setting and doesn't change it).</li>
   </ul>
 </section>
 
@@ -515,7 +524,7 @@
   <h3>Preview and output</h3>
   <ul>
     <li>Every sheet is previewed ("Sheet 1 of N"). Two cards are centred as a pair; a single card is centred on its sheet.</li>
-    <li><b>Options:</b> <span class="ui">Print large title</span> (shared with the Card Maker); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice) or Print, in the units you edit in: 10 in across and 6 in down, or 250 mm and 150 mm.</li>
+    <li><b>Options:</b> <span class="ui">Card layout</span> - Regular, Large title or HPC style (shared with the Card Maker; see <a href="#cm-layout">Card layouts</a>); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice) or Print, in the units you edit in: 10 in across and 6 in down, or 250 mm and 150 mm.</li>
     <li><span class="btn blue">Print</span> prints all sheets landscape; <span class="btn">Download PDF</span> makes one PDF with every sheet; <span class="btn">Download SVG</span> saves one SVG per sheet.</li>
     <li>The Card Maker's printer correction is applied, turned for landscape. Print at Actual size, landscape, margins None.</li>
   </ul>
@@ -600,7 +609,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.58, Database Editor 2.3, Submit a Card 1.0, Print List 1.13, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.60, Database Editor 2.5, Submit a Card 1.0, Print List 1.14, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
 </section>
 
 </main>

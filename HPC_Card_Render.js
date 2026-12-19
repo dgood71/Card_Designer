@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.58";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.60";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -316,6 +316,16 @@ const EXTRAS_EDITING=!ONLINE;
 //                    (7 in, 9 in) or millimetres (170 mm, 220 mm), instead of inch and mm horizontal rulers. Cards unchanged.
 //   1.58 2026-12-18  stateToRecord: a Card Maker card or design -> database fields (Card Maker "Add to database", Database
 //                    Editor "Import design"). Cards unchanged.
+//   1.59 2026-12-18  Card layouts: Regular, Large title and the new HPC style, chosen from a list (CARD_LAYOUTS - more can
+//                    be added). HPC style: title and HPC number in boxes down the card's right edge (readable with the cards
+//                    filed in a folder), a LOCATION write-in box, a narrower centre box (stop name on two lines when needed)
+//                    and partial arcs (each arc drawn from a little before its first tick to a little past its last). Ticks,
+//                    numbers and the card outline don't move. All layouts: Series / Key Blank text too long for its cell now
+//                    shrinks a little and then wraps onto two lines in the cell instead of running into the next one.
+//   1.60 2026-12-18  An arc is drawn longer than the template only when a card has a tick past its end that is still on
+//                    the card: it then runs just past that tick (end dot moved with it), never off the card, into the notch,
+//                    over the bottom text or (HPC style) into the LOCATION box. Ticks off the card are left as they were (bad data). All other
+//                    cards are unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -458,7 +468,7 @@ function endDotGap(kind,ang){
 }
 function cuts(kind){
   const unit=kind==="spaces"?S.spaceUnit:S.depthUnit, arc=kind==="spaces"?arcs().I:arcs().D;
-  return S[kind].map(([lab,val],i)=>{
+  const list=S[kind].map(([lab,val],i)=>{
     const alt=String((S[kind][i]||[])[2]??"").trim();   // alternative label (depths v1.49, spaces v1.52)
     const mm=parseVal(val,unit); if(mm===null||isNaN(mm)) return {i,lab,mm,alt,bad:mm===null?"empty":"not a number"};
     const ang=kind==="spaces"?spaceAngle(mm+shiftMM(kind)):drawnDepthAngle(depthAngle(mm+shiftMM(kind)));
@@ -469,6 +479,13 @@ function cuts(kind){
     const bad = ang<arc.a0||ang>arc.a1 ? "off the arc" : (gap<END_GAP_MIN ? "near arc end" : "");
     return {i,lab,mm,inch:mm/25.4,ang,bad,gap,alt};
   });
+  // v1.60: a tick past the template's arc end that the lengthened arc reaches is fine (ext: true); and ticks near an end
+  // that was lengthened no longer sit by its dot.
+  const full=kind==="spaces"?G.spaceArc:G.depthArc, [e0,e1]=arcSpan(arc,list,full);
+  if(e0!==full.a0||e1!==full.a1) list.forEach(c=>{ if(c.ang==null) return;
+    if(c.bad==="off the arc"&&c.ang>=e0&&c.ang<=e1){ c.bad=""; c.ext=true; }
+    else if(c.bad==="near arc end"&&((e1!==full.a1&&c.ang>0)||(e0!==full.a0&&c.ang<0))) c.bad=""; });
+  return list;
 }
 
 // ---------- SVG ----------
@@ -517,34 +534,48 @@ function stepText(st,unit){
 // headings; then the 12 cut rows. Series/Key Blank headings span rows 2-3. The middle column is one cell from under the
 // title to the bottom: jaw/stop panel, cutter, cut-to-cut and depth increment.
 const TABLE_DROP=10.5;   // everything under the title row sits this much lower than on the HPC template (the new heading row)
+// Chart geometry for the current layout: the centre box's right edge (cR), the Series/Key Blank divider (kb), the chart's
+// right edge (XR), the centre box's width and centre, and the title's centre. HPC style takes 25 pt out of the centre box
+// for the edge band; the Series and Key Blank columns keep their widths.
+function chartGeom(){ const e=!!cardLayoutDef().edge, cR=e?214.48:239.4, XR=e?310.73:335.73;
+  return {cR, XR, kb:cR+55.1, W:cR-144.48, cx:e?(144.48+cR)/2:191.94, tx:e?(48.12+XR)/2:191.94, tw:XR-52.73}; }
+// A Series / Key Blank cell (v1.59): normal size if it fits, else shrunk down to 4.6 pt, else two lines (split at the best
+// space or comma) as large as fit, so text never runs into the next cell.
+function cellText(x,w,rowTop,t){ if(!t) return ""; w-=2.9; const s1=Math.min(5.89,w/(textW(t,1,0)||1));
+  if(s1>=4.6) return txt(x,rowTop+5.46,t,s1>=5.89?5.89:f(s1));
+  const parts=t.split(/(?<=[\s,;])/); let best=null;
+  for(let i=1;i<parts.length;i++){ const a=parts.slice(0,i).join("").trim(), b=parts.slice(i).join("").trim(), m=Math.max(textW(a,1,0),textW(b,1,0)); if(a&&b&&(!best||m<best.m)) best={a,b,m}; }
+  if(!best) return txt(x,rowTop+5.46,t,f(s1));
+  const s=Math.min(4.1,w/best.m); return txt(x,rowTop+3.75,best.a,f(s))+txt(x,rowTop+7.6,best.b,f(s)); }
 function tableSVG(sp,dp){
-  const o=[], D=TABLE_DROP, R2=58.988, R3=R2+D, R4=67.5+D, BOT=166.8+D;
+  const o=[], D=TABLE_DROP, R2=58.988, R3=R2+D, R4=67.5+D, BOT=166.8+D, {cR,XR,kb,W,cx,tx,tw}=chartGeom();
   const E=titleExtra(), TT=47.64-E;   // table top: only the title row grows (upward) for a large title
   // Large title (v1.39): the rest of the chart moves up one chart row (U) inside group T; the title row is U shorter.
   const U=E?(166.8-67.5)/12:0, T=U?`<g transform="translate(0 ${f(-U)})">`:"", SG=`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`;
-  o.push(`<rect x="48.12" y="${f(TT)}" width="287.64" height="${f(11.35+E-U)}" fill="#e0e0e0"/>`); if(U) o.push(T);
+  o.push(`<rect x="48.12" y="${f(TT)}" width="${+(XR-48.09).toFixed(3)}" height="${f(11.35+E-U)}" fill="#e0e0e0"/>`); if(U) o.push(T);
   o.push(
-         `<rect x="48.12" y="${f(R2)}" width="96.36" height="${f(R4-R2)}" fill="#e0e0e0"/><rect x="239.4" y="${f(R2)}" width="96.36" height="${f(R4-R2)}" fill="#e0e0e0"/>`,
+         `<rect x="48.12" y="${f(R2)}" width="96.36" height="${f(R4-R2)}" fill="#e0e0e0"/><rect x="${cR}" y="${f(R2)}" width="${+(XR-cR+0.03).toFixed(3)}" height="${f(R4-R2)}" fill="#e0e0e0"/>`,
          `<rect x="48.12" y="${f(R4)}" width="14.16" height="${f(BOT-R4)}" fill="#e0e0e0"/><rect x="96.36" y="${f(R4)}" width="14.16" height="${f(BOT-R4)}" fill="#e0e0e0"/>`);
   const rows=[67.5,75.795,84.052,92.34,100.628,108.893,117.18,125.467,133.732,142.02,150.307,158.572,166.8].map(y=>y+D);
   o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`);
-  const frame=`<rect x="48.24" y="${f(TT)}" width="287.4" height="${f(BOT-U-TT)}"/>`;   // outer frame: its top stays put
+  const frame=`<rect x="48.24" y="${f(TT)}" width="${+(XR-48.33).toFixed(3)}" height="${f(BOT-U-TT)}"/>`;   // outer frame: its top stays put
   o.push(U?`</g></g>${SG}${frame}</g>${T}${SG}`:frame);
-  o.push(line(48.15,R2,335.73,R2),line(48.15,R3,144.48,R3),line(48.15,R4,144.48,R4),line(239.4,R4,335.73,R4));
-  [96.315,144.48,239.4,294.5].forEach(x=>o.push(line(x,R2,x,BOT)));
+  o.push(line(48.15,R2,XR,R2),line(48.15,R3,144.48,R3),line(48.15,R4,144.48,R4),line(cR,R4,XR,R4));
+  [96.315,144.48,cR,kb].forEach(x=>o.push(line(x,R2,x,BOT)));
   [62.31,79.312,110.482,127.478].forEach(x=>o.push(line(x,R3,x,BOT)));
-  rows.slice(1,-1).forEach(y=>{o.push(line(48.15,y,144.48,y),line(239.4,y,335.73,y));});
+  rows.slice(1,-1).forEach(y=>{o.push(line(48.15,y,144.48,y),line(cR,y,XR,y));});
   o.push(`</g><g ${FONT} fill="#000">`);
   const top=S.imgMode==="auto"?S.idText:[S.idText,S.cardNo].map(s=>String(s||"").trim()).filter(Boolean).join(" · ");   // number goes in the panel when it is drawn
-  if(!E) o.push(txt(191.94,56.04,top,Math.min(8.98,283/(textW(top,1,1)||1)),{bold:1,anchor:"middle"}));
-  else { const ts=Math.min(20,283/(textW(top,1,1)||1));   // large title: up to 20 pt, at the top of the taller row (v1.34)
-    o.push(`</g></g><g ${FONT} fill="#000">`+txt(191.94,TT+2.6+ts*0.716,top,f(ts),{bold:1,anchor:"middle"})+`</g>${T}<g ${FONT} fill="#000">`); }   // so it shows above the machine's card cover; shrunk only if it would overflow
+  if(!E) o.push(txt(tx,56.04,top,Math.min(8.98,tw/(textW(top,1,1)||1)),{bold:1,anchor:"middle"}));
+  else { const ts=Math.min(20,tw/(textW(top,1,1)||1));   // large title: up to 20 pt, at the top of the taller row (v1.34)
+    o.push(`</g></g><g ${FONT} fill="#000">`+txt(tx,TT+2.6+ts*0.716,top,f(ts),{bold:1,anchor:"middle"})+`</g>${T}<g ${FONT} fill="#000">`); }   // so it shows above the machine's card cover; shrunk only if it would overflow
   o.push(txt(49.56,R2+8.1,"Spaces",8.98,{bold:1}),txt(97.7,R2+8.1,"Depths",8.98,{bold:1}));
   // Inch columns first, then mm (each heading keeps the inset it had in its original column).
   const hy=64.44+D;
   o.push(txt(66.04,hy,"Inch",5.89,{bold:1}),txt(84.56,hy,"mm",5.89,{bold:1}),txt(114.16,hy,"Inch",5.89,{bold:1}),txt(132.8,hy,"mm",5.89,{bold:1}));
   const cy=(R2+R4)/2+2.4;   // Series / Key Blank headings, centred down rows 2-3
-  o.push(txt(240.86,cy,S.colA,7,{bold:1}),txt(295.92,cy,S.colB,7,{bold:1}));
+  const hs=(t,w)=>{ const v=Math.min(7,(w-3)/(textW(t,1,1)||1)); return v>=7?7:f(v); };
+  o.push(txt(cR+1.46,cy,S.colA,hs(S.colA,kb-cR),{bold:1}),txt(kb+1.42,cy,S.colB,hs(S.colB,XR-kb),{bold:1}));
   const base=i=>rows[i]+5.46;
   // Values with their decimal points: inches to 3 places without the leading zero (.335, 1.011), mm to 2 places (8.51).
   // Inch and mm cells are 17 pt wide and the numbers are right-aligned 1.4 pt in from the right grid line, so each number
@@ -561,18 +592,18 @@ function tableSVG(sp,dp){
   put(sp,[60.99,94.94,77.9]); put(dp,[109.11,143.06,126.14]);   // [label x, mm x, inch x]: inch column left of mm
   S.series.split(/\r?\n/).slice(0,12).forEach((ln,i)=>{
     const [a,b]=ln.split("|").map(s=>(s||"").trim());
-    if(a) o.push(txt(240.84,base(i),a,5.89)); if(b) o.push(txt(295.92,base(i),b,5.89));   // Key Blank column widened (divider moved from 301.73 to 294.5)
+    o.push(cellText(cR+1.44,kb-cR,rows[i],a),cellText(kb+1.42,XR-kb,rows[i],b));   // Key Blank column widened (divider moved from 301.73 to 294.5)
   });
   // Middle cell, under the jaw/stop panel: cutter, a rule, then cut-to-cut and depth increment, each a bold label
   // with its value on the line below, centred.
-  const cut="Cutter: "+S.cutter; o.push(txt(191.94,132,cut,Math.min(9.5,86/(textW(cut,1,1)||1)),{bold:1,anchor:"middle"}));
+  const cut="Cutter: "+S.cutter; o.push(txt(cx,132,cut,Math.min(9.5,(W-8.92)/(textW(cut,1,1)||1)),{bold:1,anchor:"middle"}));
   // Printed the same whatever unit the values were typed in (v1.55): mm comes first only for a clean metric step.
   const inc=[["CUT TO CUT",stepText(cutStep(sp,"in"),"in")],["DEPTH INCREMENT",stepText(cutStep(dp,"in"),"in")]];
-  const vs=Math.min(7.5,...inc.map(([,v])=>88/(textW(v,1,1)||1)));   // values bold, one size for both, as large as fits
-  inc.forEach(([l,v],i)=>{ const y=145.5+i*17; o.push(txt(191.94,y,l,5.6,{bold:1,anchor:"middle"}),txt(191.94,y+8.2,v,vs,{bold:1,anchor:"middle"})); });
-  o.push(`</g><g stroke="#000" stroke-width="${G.stroke}">`+line(144.48,137,239.4,137)+`</g>`);
+  const vs=Math.min(7.5,...inc.map(([,v])=>(W-6.92)/(textW(v,1,1)||1)));   // values bold, one size for both, as large as fits
+  inc.forEach(([l,v],i)=>{ const y=145.5+i*17; o.push(txt(cx,y,l,5.6,{bold:1,anchor:"middle"}),txt(cx,y+8.2,v,vs,{bold:1,anchor:"middle"})); });
+  o.push(`</g><g stroke="#000" stroke-width="${G.stroke}">`+line(144.48,137,cR,137)+`</g>`);
   if(S.imgMode==="auto") o.push(jawStopSVG());
-  else if(S.imgMode==="custom"&&S.customImg) o.push(`<image x="146.88" y="61" width="90.12" height="62" preserveAspectRatio="xMidYMid meet" href="${S.customImg}"/>`);
+  else if(S.imgMode==="custom"&&S.customImg) o.push(`<image x="146.88" y="61" width="${f(W-4.8)}" height="62" preserveAspectRatio="xMidYMid meet" href="${S.customImg}"/>`);
   if(U) o.push(`</g>`);
   return o.join("");
 }
@@ -587,6 +618,7 @@ const STOP_PANEL={shoulder:{t:"SHOULDER STOP",fill:"none",ink:"#000"},
                   red:{t:"RED TIP STOP",fill:"#000",ink:"#fff"},
                   tipq:{t:"TIP STOP - WHICH?",fill:"#000",ink:"#fff"}};
 function jawStopSVG(){
+  if(cardLayoutDef().edge) return jawStopNarrow();
   const cx=191.94, P=STOP_PANEL[S.stop]||STOP_PANEL.shoulder, no=String(S.cardNo||"").trim(), jaw="JAW "+S.vice;
   // card number and jaw share one size on every card: 12.5 pt, which fits the longest numbers in the data ("HPC #: CMK41");
   // only a longer hand-typed number shrinks both lines further
@@ -601,9 +633,30 @@ function jawStopSVG(){
     `</g>`;
 }
 
+// The jaw/stop panel in the narrower centre box of the HPC-style layout (v1.59): the card number and JAW are sized
+// separately (several card numbers go on two lines), and a stop name that would print under 6.5 pt on one line is put on
+// two lines in a taller tag.
+function jawStopNarrow(){
+  const {cx,W}=chartGeom(), P=STOP_PANEL[S.stop]||STOP_PANEL.shoulder, no=String(S.cardNo||"").trim(), jaw="JAW "+S.vice;
+  const js=Math.min(12.5,(W-7)/textW(jaw,1,1)), y1=no?79:92, y2=no?95:92, B={bold:1,anchor:"middle"};
+  let num=""; if(no){ let ns=Math.min(12.5,(W-7)/textW(no,1,1));
+    if(ns<9&&no.includes(",")){ const i=no.indexOf(",")+1, a=no.slice(0,i), b=no.slice(i).trim(); ns=Math.min(10,(W-7)/Math.max(textW(a,1,1),textW(b,1,1)));
+      num=txt(cx,71,a,f(ns),B)+txt(cx,71+ns*1.15,b,f(ns),B); }
+    else num=txt(cx,y1,no,f(ns),B); }
+  let L=[P.t], s=Math.min(7.5,(W-19)/textW(P.t,1,1));
+  if(s<6.5){ const w=P.t.split(" "); let best=null;
+    for(let i=1;i<w.length;i++){ const a=w.slice(0,i).join(" "), b=w.slice(i).join(" "), m=Math.max(textW(a,1,1),textW(b,1,1)); if(!best||m<best.m) best={a,b,m}; }
+    if(best){ L=[best.a,best.b]; s=Math.min(7.5,(W-17)/best.m); } }
+  const tw=Math.max(...L.map(t=>textW(t,s,1))), w=Math.min(W-8,tw+12), h=L.length*s*1.1+6, r=Math.min(h/2,7.2), y=no?(L.length>1?111:110):107, x0=cx-w/2, y0=y-h/2;
+  const tag=`M${f(x0+r)} ${f(y0)}H${f(x0+w-r)}A${f(r)} ${f(r)} 0 0 1 ${f(x0+w)} ${f(y0+r)}V${f(y0+h-r)}A${f(r)} ${f(r)} 0 0 1 ${f(x0+w-r)} ${f(y0+h)}H${f(x0+r)}A${f(r)} ${f(r)} 0 0 1 ${f(x0)} ${f(y0+h-r)}V${f(y0+r)}A${f(r)} ${f(r)} 0 0 1 ${f(x0+r)} ${f(y0)}Z`;
+  return `<g ${FONT} fill="#000">`+num+txt(cx,y2,jaw,f(js),B)+`</g><path d="${tag}" fill="${P.fill}" stroke="#000" stroke-width="0.7"/>`+
+    `<g ${FONT} fill="${P.ink}">`+L.map((t,i)=>txt(cx,y-(L.length-1)*s*0.55+i*s*1.1+s*0.36,t,f(s),B)).join("")+`</g>`;
+}
 function noteSVG(){
   const L=String(S.note||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,3); if(!L.length) return "";
-  return `<g ${FONT} fill="#000" font-size="6.2" text-anchor="middle">`+L.map((s,i)=>`<text x="191.9" y="${f(178+TABLE_DROP+i*7.2)}">${esc(s)}</text>`).join("")+`</g>`;
+  // HPC style: centred under the (narrower) chart and kept within its width
+  const e=cardLayoutDef().edge, {tx,XR}=chartGeom(), x=e?f(tx):"191.9", fs=e?f(Math.min(6.2,(XR-52)/Math.max(...L.map(t=>textW(t,1,0))))):"6.2";
+  return `<g ${FONT} fill="#000" font-size="${fs}" text-anchor="middle">`+L.map((s,i)=>`<text x="${x}" y="${f(178+TABLE_DROP+i*7.2)}">${esc(s)}</text>`).join("")+`</g>`;
 }
 // Warning printed when a depth or space tick shift is set, so whoever uses the card later knows the ticks were moved
 // off the standard scale on purpose (e.g. to suit an uncalibrated machine). Boxed, inside the spaces arc, above the notch.
@@ -620,10 +673,20 @@ function shiftSVG(){
     L.map((s,i)=>txt(cx,y0+ys[i+1],s,5.6,{anchor:"middle"})).join("")+txt(cx,y0+yf,foot,5,{anchor:"middle"})+`</g>`;
 }
 function arcsSVG(sp,dp){
-  const o=[], {D,I,dots}=arcs();
+  const o=[], {D,I}=arcs(), part=!!cardLayoutDef().partialArcs; let {dots}=arcs(), dRange=null, sRange=null;
   o.push(`<g stroke="#000" stroke-width="${G.stroke}" fill="none">`);
-  o.push(`<path d="M${D.p0[0]} ${D.p0[1]}A${D.r} ${D.r} 0 0 1 ${D.p1[0]} ${D.p1[1]}"/>`);
-  o.push(`<path d="M${I.p0[0]} ${I.p0[1]}A${I.r} ${I.r} 0 1 1 ${I.p1[0]} ${I.p1[1]}"/>`);
+  if(part){   // HPC style (v1.59): each arc only from a little before its first tick to a little past its last, dots at its ends
+    dRange=partialRange(D,dp,G.depthTick,1,G.depthArc); sRange=partialRange(I,sp,G.spaceTick,-1,G.spaceArc);
+    const seg=(A,[b0,b1])=>{ const p0=polar(A,A.r,b0), p1=polar(A,A.r,b1); return {d:`M${f(p0[0])} ${f(p0[1])}A${A.r} ${A.r} 0 ${b1-b0>180?1:0} 1 ${f(p1[0])} ${f(p1[1])}`, ends:[p0,p1]}; };
+    const a=seg(D,dRange), b=seg(I,sRange); o.push(`<path d="${a.d}"/><path d="${b.d}"/>`); dots=[...a.ends,...b.ends];
+  } else {
+    // full arcs: the template's, unless a tick on the card lies past an end (arcSpan); that end and its dot then move
+    const ds=arcSpan(D,dp,G.depthArc), ss=arcSpan(I,sp,G.spaceArc);
+    const full=(A,[b0,b1],F,big,iR,iL)=>{ if(b0===F.a0&&b1===F.a1) return `<path d="M${A.p0[0]} ${A.p0[1]}A${A.r} ${A.r} 0 ${big} 1 ${A.p1[0]} ${A.p1[1]}"/>`;
+      const p0=polar(A,A.r,b0), p1=polar(A,A.r,b1); if(b1!==F.a1) dots[iR]=p1; if(b0!==F.a0) dots[iL]=p0;
+      return `<path d="M${f(p0[0])} ${f(p0[1])}A${A.r} ${A.r} 0 ${b1-b0>180?1:0} 1 ${f(p1[0])} ${f(p1[1])}"/>`; };
+    dots=dots.slice(); o.push(full(D,ds,G.depthArc,0,0,1),full(I,ss,G.spaceArc,1,2,3));
+  }
   dp.forEach(c=>{ if(c.ang==null) return; const a=polar(D,G.depthTick.r0,c.ang),b=polar(D,G.depthTick.r1,c.ang); o.push(`<line class="dtick" data-lab="${esc(c.lab)}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`);});
   sp.forEach(c=>{ if(c.ang==null) return; const T=G.spaceTick, a=polar(I,T.r0,c.ang), b=polar(I,T.r1,c.ang);
     o.push(`<line class="stick" data-lab="${esc(c.lab)}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`);
@@ -646,12 +709,87 @@ function arcsSVG(sp,dp){
   dp.forEach(c=>{ if(c.ang==null||!c.alt) return; const p=altLabelPos(D,c,G.depthTick); o.push(txt(p.x,p.y,c.alt,G.depthAlt.size,{anchor:"middle"})); });
   sp.forEach(c=>{ if(c.ang==null||!c.alt) return; const p=altLabelPos(I,c,G.spaceTick,-1); o.push(txt(p.x,p.y,c.alt,G.depthAlt.size,{anchor:"middle"})); });
   // Arc names, centred just under the top of each arc (ticks and their numbers are all outside the arcs).
-  o.push(txt(D.cx,D.cy-D.r+G.arcName.dy,"DEPTHS",G.arcName.size,{bold:1,anchor:"middle"}),
+  if(!part) o.push(txt(D.cx,D.cy-D.r+G.arcName.dy,"DEPTHS",G.arcName.size,{bold:1,anchor:"middle"}),
          txt(I.cx,I.cy-I.r+G.arcName.dy,"SPACES",G.arcName.size,{bold:1,anchor:"middle"}));
+  else { const box=labelBoxes(D,I,sp,dp); o.push(arcNameAt(D,dRange,"DEPTHS",box,I),arcNameAt(I,sRange,"SPACES",box,null)); }
   o.push(`</g>`);
   return o.join("");
 }
 
+// Partial arcs (HPC style, v1.59). PARTIAL_EXT: how far (pt) each arc runs past its outermost tick, alternative label or
+// widen line; never past the arc's full ends.
+const PARTIAL_EXT=14;
+// Is (x,y) on the card, at least m points inside its outline (edges, rounded bottom corners, notch) and above the bottom text? With the HPC-style
+// layout the LOCATION box counts as off the card too.
+const NOTCH=[[143.062,426.6],[178.995,361.057],[191.872,355.103],[204.81,361.125],[240.81,426.6]];
+function onCard(x,y,m=0){ const C=G.card, R=G.cornerR;
+  if(x<C.x0+m||x>C.x1-m||y<C.y0-titleExtra()+m||y>C.y1-8.6-m) return false;   // (the bottom 8.6 pt hold the card's bottom text)
+  if(y>C.y1-R){ if(x<C.x0+R&&Math.hypot(x-(C.x0+R),y-(C.y1-R))>R-m) return false; if(x>C.x1-R&&Math.hypot(x-(C.x1-R),y-(C.y1-R))>R-m) return false; }
+  let ins=false; for(let i=0,j=NOTCH.length-1;i<NOTCH.length;j=i++){ const [xi,yi]=NOTCH[i],[xj,yj]=NOTCH[j]; if(((yi>y)!==(yj>y))&&x<(xj-xi)*(y-yi)/(yj-yi)+xi) ins=!ins; }
+  if(ins) return false;
+  for(let i=0;i<NOTCH.length-1;i++){ const [ax,ay]=NOTCH[i],[bx,by]=NOTCH[i+1],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))); if(Math.hypot(x-ax-t*dx,y-ay-t*dy)<m) return false; }
+  if(cardLayoutDef().edge&&x>C.x1-22-m&&y>300-m&&y<402+m) return false;   // LOCATION box
+  return true; }
+// The ends of an arc (degrees): the template's, unless a tick that is on the card lies past one; then that end goes just
+// past the tick (ARC_PAST pt), but only as far as the arc and its end dot stay on the card.
+const ARC_PAST=5;
+function arcSpan(A,list,full){
+  let e0=full.a0, e1=full.a1; const past=ARC_PAST/A.r*180/Math.PI, step=0.05, m=G.dotR+0.75;
+  const ok=a=>{ const q=polar(A,A.r,a); return onCard(q[0],q[1],m); };
+  for(const c of list){ if(c.ang==null) continue; const q=polar(A,A.r,c.ang); if(!onCard(q[0],q[1],0)) continue;
+    if(c.ang>full.a1&&c.ang+past>e1) e1=c.ang+past; if(c.ang<full.a0&&c.ang-past<e0) e0=c.ang-past; }
+  if(e1>full.a1){ let a=full.a1; while(a+step<=e1&&ok(a+step)) a+=step; e1=a; }
+  if(e0<full.a0){ let a=full.a0; while(a-step>=e0&&ok(a-step)) a-=step; e0=a; }
+  return [e0,e1]; }
+function partialRange(A,list,T,dir,full){
+  const off=Number(S.wideOff)*72, angs=[];
+  list.forEach(c=>{ if(c.ang==null) return; angs.push(c.ang);
+    if(c.alt) angs.push(altLabelPos(A,c,T,dir).reach);
+    if(T===G.spaceTick&&S.wideLines&&off>0){ const rm=(T.r0+T.side)/2, d=Math.asin(Math.min(1,off/rm))*180/Math.PI; angs.push(c.ang-d,c.ang+d); } });
+  const [s0,s1]=arcSpan(A,list,full);
+  if(!angs.length) return [s0,s1];
+  const e=PARTIAL_EXT/A.r*180/Math.PI; return [Math.max(s0,Math.min(...angs)-e), Math.min(s1,Math.max(...angs)+e)];
+}
+// Boxes round every tick and number, so an arc's name can be put where it clears them.
+function labelBoxes(D,I,sp,dp){ const B=[];
+  const add=(A,T,c)=>{ if(c.ang==null) return; const s=G.labelSize, w=textW(c.lab,s,0), ext=w*Math.abs(Math.sin(rad(c.ang)))+0.716*s*Math.abs(Math.cos(rad(c.ang)));
+    const p=polar(A,T.r1+G.labelGap+ext/2,c.ang); B.push([p[0]-w/2,p[1]-0.36*s,p[0]+w/2,p[1]+0.36*s]);
+    for(const r of [T.r0,(T.r0+T.r1)/2,T.r1]){ const q=polar(A,r,c.ang); B.push([q[0]-0.5,q[1]-0.5,q[0]+0.5,q[1]+0.5]); } };
+  dp.forEach(c=>add(D,G.depthTick,c)); sp.forEach(c=>add(I,G.spaceTick,c)); return B; }
+// An arc's name on a partial arc: at the top as usual if the drawn arc reaches it and it's clear, else the nearest clear spot
+// just inside the drawn part, working out from its middle. inner = the arc it must stay outside of (the spaces arc for DEPTHS).
+function arcNameAt(A,[b0,b1],name,boxes,inner){
+  const s=G.arcName.size, nw=textW(name,s,1), nh=5.2;
+  const free=(x,y)=>{ const b=[x-nw/2-1.5,y-nh/2-1.5,x+nw/2+1.5,y+nh/2+1.5];
+    if(inner) for(const [px,py] of [[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]]) if(Math.hypot(px-inner.cx,py-inner.cy)<inner.r+2) return false;
+    return !boxes.some(q=>q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1]); };
+  const top=[A.cx,A.cy-A.r+G.arcName.dy-2.5]; let pos=(b0<-6&&b1>6&&free(...top))?top:null;
+  const m=(b0+b1)/2;
+  for(let k=0;!pos&&k<=40;k++) for(const sg of [1,-1]){ const a=m+sg*k*(b1-b0)/80; if(a<b0||a>b1) continue;
+    for(const dr of [12,16,20]){ const p=polar(A,A.r-dr,a); if(free(p[0],p[1])){ pos=p; break; } } if(pos) break; }
+  if(!pos) pos=top;
+  return txt(pos[0],pos[1]+2.5,name,s,{bold:1,anchor:"middle"});
+}
+// The HPC-style edge band (v1.59): down the card's right edge, read with the card turned right edge up (as when filed in a
+// folder): a box with the title (two lines when that's bigger), a CARD box with the first HPC number (empty if none), and a
+// LOCATION write-in box at the bottom. Positions keep clear of every card's ticks and numbers (checked against the database).
+function edgeBandSVG(){
+  const n=((String(S.cardNo||"").match(/HPC #:\s*([^,;\s]+)/)||[])[1]||""), y0=3.2, y1=27, tx0=47.6, tx1=206, cx1=242, CAP=0.716;
+  const title=String(S.idText||"").trim(), Lw=tx1-3-51, H=y1-y0-4;
+  let t={s:Math.min(12,Lw/(textW(title,1,1)||1),H/CAP*0.92),lines:[title]};
+  const w=title.split(/\s+/); let two=null;
+  for(let i=1;i<w.length;i++){ const a=w.slice(0,i).join(" "), b=w.slice(i).join(" "), sz=Math.min(12,Lw/Math.max(textW(a,1,1),textW(b,1,1)),H/CAP*0.42); if(!two||sz>two.s) two={s:sz,lines:[a,b]}; }
+  if(two&&two.s>t.s*1.2) t=two;
+  const h=t.s*CAP, gap=t.s*0.32, mid=(y0+y1)/2, B={bold:1};
+  const tt=t.lines.length===1 ? txt(51,mid+h/2,t.lines[0],f(t.s),B)
+    : txt(51,mid-(2*h+gap)/2+h,t.lines[0],f(t.s),B)+txt(51,mid+(2*h+gap)/2,t.lines[1],f(t.s),B);
+  const o=[`<g fill="none" stroke="#000" stroke-width="0.6"><rect x="${tx0}" y="${y0}" width="${cx1-tx0}" height="${y1-y0}"/>${line(tx1,y0,tx1,y1)}`,
+    `<rect x="300" y="4" width="102" height="18.5"/></g><line x1="303" y1="19" x2="399" y2="19" stroke="#000" stroke-width="0.4"/>`,
+    `<g ${FONT} fill="#000">`,tt,txt((tx1+cx1)/2,y0+7.6,"CARD",5.6,{bold:1,anchor:"middle"}),
+    n?txt((tx1+cx1)/2,y1-4,n,f(Math.min(9,(cx1-tx1-5)/textW(n,1,1))),{bold:1,anchor:"middle"}):"",
+    txt(303,10.2,"LOCATION",5,{bold:1}),`</g>`];
+  return `<g transform="translate(${G.card.x1} 0) rotate(90)">${o.join("")}</g>`;
+}
 // Alternative depth label (v1.49), as on HPC's C55: small, upright, just above the arc on the clockwise side of the tick.
 // Returns the text's centre x and baseline y, plus its half width and the angle (deg) its far edge reaches along the arc.
 // dir 1 = clockwise side (depths, toward the next depth), -1 = counter-clockwise side (spaces, toward the next space).
@@ -694,13 +832,33 @@ try{ const p=JSON.parse(localStorage.getItem("hpcCardMakerPrinter")||"null"); if
 const clampPct=v=>Math.min(110,Math.max(90,+v||100));
 function savePrinter(){ try{localStorage.setItem("hpcCardMakerPrinter",JSON.stringify(P));}catch(e){} }
 
-// "Print large title": a page-wide preference, not part of a design. Off unless turned on; then stays on (localStorage).
+// Large title layout: a page-wide preference, not part of a design (see CARD_LAYOUTS below).
 const BIG_TITLE_EXTRA=27;   // 3/8" added to the card's top edge and to the title row (1/4" before v1.35, 1/2" in v1.35-1.39)
 // Portrait sheets: how far the card (and the horizontal rulers under it, when printed) move down the page so they are
 // centred top to bottom, whatever the title height. The card itself is not changed by this.
 const pageShift=withRuler=>(792-((withRuler?RULER_BOTTOM:G.card.y1)-cardTop()))/2-cardTop();
-let bigTitle=false; try{ bigTitle=localStorage.getItem("hpcBigTitle")==="1"; }catch(e){}
-const titleExtra=()=>bigTitle?BIG_TITLE_EXTRA:0;
+// Card layouts (v1.59), a page-wide printing preference like the large title before it, shared by the Card Maker and the
+// Print List (localStorage "hpcCardLayout"). Each page offers them in a drop-down built from this list, so a new layout
+// only needs an entry here (and its drawing). titleExtra: points added above the card's top edge; edge: the HPC-style
+// edge band and narrower centre box; partialArcs: arcs drawn only as far as they're used.
+const CARD_LAYOUTS=[
+  {id:"regular", name:"Regular", tip:"The standard card."},
+  {id:"large", name:"Large title", titleExtra:BIG_TITLE_EXTRA, tip:"The card is 3/8 inch taller at the top, with a larger title printed at the top of the taller title row (readable above the machine's card cover)."},
+  {id:"hpc", name:"HPC style (title on the right edge)", edge:true, partialArcs:true, tip:"Like HPC's own cards: the title and HPC number in boxes down the right edge, so they show when the cards are filed in a folder, a LOCATION box, and partial arcs. Same card size; the ticks don't move."}
+];
+let cardLayout="regular";
+try{ const v=localStorage.getItem("hpcCardLayout"); cardLayout=CARD_LAYOUTS.some(l=>l.id===v)?v:(localStorage.getItem("hpcBigTitle")==="1"?"large":"regular"); }catch(e){}
+function cardLayoutDef(){ return CARD_LAYOUTS.find(l=>l.id===cardLayout)||CARD_LAYOUTS[0]; }
+// save=false: preview only (the Database Editor)
+function setCardLayout(id,save=true){ if(!CARD_LAYOUTS.some(l=>l.id===id)) id="regular"; cardLayout=id;
+  if(save) try{ localStorage.setItem("hpcCardLayout",id); localStorage.removeItem("hpcBigTitle"); }catch(e){} }
+// Fill a <select> with the layouts and keep it in step: onChange(id) is called after the choice is made.
+function layoutSelect(sel,onChange,save=true){
+  sel.innerHTML=CARD_LAYOUTS.map(l=>`<option value="${l.id}" title="${esc(l.tip)}">${esc(l.name)}</option>`).join("");
+  sel.value=cardLayout; sel.title=cardLayoutDef().tip;
+  sel.addEventListener("change",()=>{ setCardLayout(sel.value,save); sel.title=cardLayoutDef().tip; onChange&&onChange(cardLayout); });
+}
+const titleExtra=()=>cardLayoutDef().titleExtra||0;
 const cardTop=()=>G.card.y0-titleExtra();
 // The outline with its top edge raised; everything from the arcs down is the template's own.
 const outlinePath=()=>G.outline.replace(/^M([\d.]+) ([\d.]+)/,(m,x,y)=>`M${x} ${f(+y-titleExtra())}`);
@@ -710,7 +868,7 @@ const outlinePath=()=>G.outline.replace(/^M([\d.]+) ([\d.]+)/,(m,x,y)=>`M${x} ${
 function cardBody(){
   const sp=cuts("spaces"), dp=cuts("depths");
   return `<path d="${outlinePath()}" fill="none" stroke="#000" stroke-width="${G.stroke}"/>`+versionSVG()+
-    tableSVG(sp,dp)+noteSVG()+arcsSVG(sp,dp)+shiftSVG();
+    tableSVG(sp,dp)+noteSVG()+arcsSVG(sp,dp)+shiftSVG()+(cardLayoutDef().edge?edgeBandSVG():"");
 }
 // Run fn with S set to another card's state (the drawing functions all read S), then put S back.
 function withCard(state,fn){ const old=S; S=state; try{ return fn(); } finally{ S=old; } }

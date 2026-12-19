@@ -132,8 +132,9 @@
   </section>
   <section class="panel">
     <h2>Options</h2>
-    <label class="chk"><input type="checkbox" id="optBigTitle"> Print large title</label>
-    <p class="hint" style="margin-top:0">Shared with the Card Maker: turning it on here turns it on there too.</p>
+    <label>Card layout</label>
+    <select id="optLayout"></select>
+    <p class="hint" style="margin-top:0">Shared with the Card Maker: changing it here changes it there too.</p>
     <label>Scale-check ruler</label>
     <select id="ruler"><option value="none">Do not print</option><option value="on" id="rulerOn">Print</option></select>
     <p class="hint" id="pStatus"></p>
@@ -159,7 +160,7 @@
 // ================= PRINT LIST PAGE =================
 // Prints any number of cards two to a landscape letter sheet (a last odd card is centred on its own sheet). The cards are
 // drawn by HPC_Card_Render.js, the same code the Card Maker uses, so they print identically. This page edits nothing.
-const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.13";
+const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.14";
 // Change log:
 //   1.0  2026-12-04  First release: print list (finder, Card Maker's current card, design files; copies; reorder),
 //                    preview of every sheet, Print / PDF / SVG, large title (shared with the Card Maker), optional inch or
@@ -187,6 +188,8 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.13";
 //   1.8  2026-12-08  The finder also searches more card data (numbered 10000+).
 //   1.7  2026-12-07  Linking compares a card with its data card as extras set it up (widen lines from extras count as the
 //                    card's own, not as an edit).
+//   1.14 2026-12-18  Card layout list (Regular / Large title / HPC style) in place of the Print large title box, shared
+//                    with the Card Maker.
 document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PRINT_PAGE_VERSION} · cards v${PAGE_VERSION}</span>`);
 const $=id=>document.getElementById(id);
 
@@ -371,18 +374,17 @@ $("findList").addEventListener("mousedown",e=>{ const fi=e.target.closest(".fi")
 document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("findList").hidden=true; });
 
 // ---------- Options ----------
-$("optBigTitle").checked=bigTitle;
-$("optBigTitle").onchange=e=>{ bigTitle=e.target.checked; try{localStorage.setItem("hpcBigTitle",bigTitle?"1":"0");}catch(_){} refresh(); };
+layoutSelect($("optLayout"),()=>refresh());
 $("ruler").value="none";   // always opens on "Do not print"
 // v1.13: the ruler is printed in the units chosen for editing (Card Maker / Database Editor), like the other pages' rulers
 $("rulerOn").textContent=rulerUnit()==="mm"?"Print - millimetres (250 mm across, 150 mm down)":"Print - inches (10 in across, 6 in down)";
 $("ruler").onchange=e=>{ ruler=e.target.value; refresh(); };
 $("pPdf").checked=pdfScaled();
 $("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};
-// Settings changed in the Card Maker while this page is open (printer correction, large title).
+// Settings changed in the Card Maker while this page is open (printer correction, card layout).
 window.addEventListener("storage",e=>{
   if(e.key==="hpcCardMakerPrinter"){ try{const p=JSON.parse(e.newValue); P={sx:+p.sx||100,sy:+p.sy||100};}catch(_){} refresh(); }
-  if(e.key==="hpcBigTitle"){ bigTitle=e.newValue==="1"; $("optBigTitle").checked=bigTitle; refresh(); } });
+  if(e.key==="hpcCardLayout"){ setCardLayout(e.newValue,false); $("optLayout").value=cardLayout; refresh(); } });
 
 // ---------- Output ----------
 function download(name,data,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
