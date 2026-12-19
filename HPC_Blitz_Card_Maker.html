@@ -106,7 +106,6 @@
 </header>
 <script>window.HPC_FILES={};</script>
 <script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
-<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
 <script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
 <script src="HPC_Card_Render.js"></script>
 <main>
@@ -613,7 +612,7 @@ function syncMeasureUnit(){ $("pUnit").value=rulerUnit(); if($("pUnit").onchange
 printerUI(); syncMeasureUnit();
 
 // First visit: open on the Schlage C45 card (DSD #60) if the card data is there, otherwise a blank card.
-const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key===cardKey("dsd:60")&&!x.bad); return it?itemState(it):blankState(); };
+const firstCard=()=>{ const it=FIND_ITEMS.find(x=>x.key==="id:52"&&!x.bad); return it?itemState(it):blankState(); };
 try{ const saved=JSON.parse(localStorage.getItem("hpcCardMaker")||"null"); S = saved ? fixState(saved) : firstCard(); }
 catch(e){ S=firstCard(); }
 S.scale="hpc";   // one scale only

@@ -22,7 +22,6 @@ Offline web pages for making, checking and printing depth & space code cards for
 * `Blitz_Card_Database.json` - the card database (the master copy): one record per card, each with a permanent card number.
 * `Blitz_Card_Database.js` - the same data in the form the pages load. The Database Editor writes both files together.
 * `HPC_Card_Extras.js` - per-card extras (series lists, notes, labels, titles) that replace the database's values.
-* `Blitz_Card_KeyMap.js` - translates card keys saved before the database existed.
 * `HPC_Card_Render.js` - the card drawing shared by all the card pages.
 
 ## Printing

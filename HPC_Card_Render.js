@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.63";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.65";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -333,6 +333,10 @@ const EXTRAS_EDITING=!ONLINE;
 //   1.63 2026-12-19  HPC style: DEPTHS / SPACES on a partial arc are kept at least 3.5 pt inside the arc line (whole name,
 //                    not just its middle; it could touch the arc on small arcs off to one side, e.g. C29, C34) and clear of
 //                    the notch. Regular and Large title cards unchanged.
+//   1.64 2026-12-19  Blitz_Card_KeyMap.js removed: every saved list and the extras file use card-number keys ("id:N"), so
+//                    keys from before the card database are no longer translated. Cards unchanged.
+//   1.65 2026-12-19  HPC style: the chart's Depths table is on the left and Spaces on the right, as on HPC's cards. Regular
+//                    and Large title cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -350,10 +354,10 @@ function versionSVG(){
 // The 12 HPC standard cards were built-in cards until v1.37. They are DSD records, so they
 // are now found and drawn from HPC_Card_Data.js like every other card; their series lists moved to HPC_Card_Extras.js.
 // Their old keys ("card:C45") still work in saved designs, print lists and extras: they are read as the DSD record's key.
-// Card keys are "id:N" (the card database's permanent card number). Keys saved before the database ("dsd:40", "dsd:10045",
-// "card:C45" ...) are translated by Blitz_Card_KeyMap.js, so old print lists, designs and extras still find their cards.
-const KEYMAP=window.BLITZ_CARD_KEYMAP||{};
-const cardKey=k=>{ k=String(k||""); return KEYMAP[k]!=null?"id:"+KEYMAP[k]:k; };
+// Card keys are "id:N" (the card database's permanent card number). Keys from before the database ("dsd:40", "card:C45")
+// were translated by Blitz_Card_KeyMap.js until v1.64; that file is gone, so such keys no longer find a card (a design
+// holding one still opens, as a fixed copy). cardKey stays as the one place keys are read.
+const cardKey=k=>String(k||"");
 
 
 // ---------- Template geometry (PDF points, 1/72 in, page origin top-left) ----------
@@ -609,7 +613,9 @@ function tableSVG(sp,dp){
   if(!E) o.push(txt(tx,56.04,top,Math.min(8.98,tw/(textW(top,1,1)||1)),{bold:1,anchor:"middle"}));
   else { const ts=Math.min(20,tw/(textW(top,1,1)||1));   // large title: up to 20 pt, at the top of the taller row (v1.34)
     o.push(`</g></g><g ${FONT} fill="#000">`+txt(tx,TT+2.6+ts*0.716,top,f(ts),{bold:1,anchor:"middle"})+`</g>${T}<g ${FONT} fill="#000">`); }   // so it shows above the machine's card cover; shrunk only if it would overflow
-  o.push(txt(49.56,R2+8.1,"Spaces",8.98,{bold:1}),txt(97.7,R2+8.1,"Depths",8.98,{bold:1}));
+  // HPC style (v1.65): Depths in the left table, Spaces in the right, as on HPC's cards (the two tables are the same shape)
+  const swap=!!cardLayoutDef().edge, XS=[60.99,94.94,77.9], XD=[109.11,143.06,126.14];
+  o.push(txt(49.56,R2+8.1,swap?"Depths":"Spaces",8.98,{bold:1}),txt(97.7,R2+8.1,swap?"Spaces":"Depths",8.98,{bold:1}));
   // Inch columns first, then mm (each heading keeps the inset it had in its original column).
   const hy=64.44+D;
   o.push(txt(66.04,hy,"Inch",5.89,{bold:1}),txt(84.56,hy,"mm",5.89,{bold:1}),txt(114.16,hy,"Inch",5.89,{bold:1}),txt(132.8,hy,"mm",5.89,{bold:1}));
@@ -629,7 +635,7 @@ function tableSVG(sp,dp){
     o.push(txt(xs[0],base(i),c.lab,5.89,{anchor:"end"}));
     if(has(c)){o.push(txt(xs[1],base(i),mmTxt(c.mm),f(ns),{anchor:"end"}),txt(xs[2],base(i),inTxt(c.inch),f(ns),{anchor:"end"}));}
   });
-  put(sp,[60.99,94.94,77.9]); put(dp,[109.11,143.06,126.14]);   // [label x, mm x, inch x]: inch column left of mm
+  put(sp,swap?XD:XS); put(dp,swap?XS:XD);   // [label x, mm x, inch x]: inch column left of mm
   S.series.split(/\r?\n/).slice(0,12).forEach((ln,i)=>{
     const [a,b]=ln.split("|").map(s=>(s||"").trim());
     o.push(cellText(cR+1.44,kb-cR,rows[i],a),cellText(kb+1.42,XR-kb,rows[i],b));   // Key Blank column widened (divider moved from 301.73 to 294.5)

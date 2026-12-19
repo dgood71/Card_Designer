@@ -164,7 +164,6 @@
         <tr><td>Database_backups\</td><td>Copies of the database kept by the Database Editor before it saves (safe to delete old ones)</td><td></td></tr>
         <tr><td>HPC_Card_Render.js</td><td>Shared card drawing used by the Card Maker and Print List</td><td id="fRender"></td></tr>
         <tr><td>Blitz_Card_Database.js</td><td>The card database: every card, one record each, with its permanent card # (a copy of Blitz_Card_Database.json, the master)</td><td id="fData"></td></tr>
-        <tr><td>Blitz_Card_KeyMap.js</td><td>Translates card keys saved before the database (old print lists, designs, extras)</td><td id="fKeys"></td></tr>
         <tr><td>HPC_Card_Extras.js</td><td>Your saved series lists, notes, titles and labels</td><td id="fExtras"></td></tr>
         <tr><td>*.hpccard.json</td><td>Saved card designs (Card Maker: Save / Open design)</td><td></td></tr>
         <tr><td>*.hpclist.json</td><td>Saved print lists (Print List: Save / Open list)</td><td></td></tr>
@@ -185,7 +184,6 @@
 
 <script>window.HPC_FILES={};</script>
 <script src="Blitz_Card_Database.js" onload="HPC_FILES.data=1"></script>
-<script src="Blitz_Card_KeyMap.js" onload="HPC_FILES.keymap=1"></script>
 <script src="HPC_Card_Extras.js" onload="HPC_FILES.extras=1"></script>
 <script src="HPC_Card_Render.js"></script>
 <script>
@@ -196,8 +194,8 @@
   const renderOK=typeof cardBody==="function"&&typeof FIND_ITEMS!=="undefined";
   // Opened from a copy on this computer (not the website): editing works, so say so instead.
   if(location.protocol==="file:") $("onlineNote").innerHTML="You're using a copy on your computer, so <b>editing is enabled</b>: the Database Editor saves the card database into this folder and the Card Maker saves extras (Chrome or Edge). The online version of these tools is read-only. Submissions people send in can be reviewed and added with <i>Submit a card or correction</i> → <i>Review a submission</i>. To update this copy with the latest files, download the zip and copy its files over these (keep your own database and extras if you've edited them).";
-  okMiss("fRender",renderOK); okMiss("fData",!!window.BLITZ_CARD_DATA); okMiss("fKeys",!!window.BLITZ_CARD_KEYMAP); okMiss("fExtras",!!window.HPC_CARD_EXTRAS);
-  [["fData",HPC_FILES.data&&!window.BLITZ_CARD_DATA],["fKeys",HPC_FILES.keymap&&!window.BLITZ_CARD_KEYMAP],["fExtras",HPC_FILES.extras&&!window.HPC_CARD_EXTRAS]].forEach(([id,bad])=>{ if(bad) $(id).innerHTML='<span class="miss" title="The file is there but has an error in it, such as a stray comma">can\'t be read</span>'; });
+  okMiss("fRender",renderOK); okMiss("fData",!!window.BLITZ_CARD_DATA); okMiss("fExtras",!!window.HPC_CARD_EXTRAS);
+  [["fData",HPC_FILES.data&&!window.BLITZ_CARD_DATA],["fExtras",HPC_FILES.extras&&!window.HPC_CARD_EXTRAS]].forEach(([id,bad])=>{ if(bad) $(id).innerHTML='<span class="miss" title="The file is there but has an error in it, such as a stray comma">can\'t be read</span>'; });
   const recs=window.BLITZ_CARD_DATA&&window.BLITZ_CARD_DATA.records.filter(r=>r.status!=="retired");   // retired cards aren't counted
   $("stCards").textContent=recs?recs.filter(r=>r.category==="lock").length.toLocaleString():"—"; $("stVeh").textContent=recs?recs.filter(r=>r.category!=="lock").length:"—";
   $("stRev").textContent=recs?recs.filter(r=>r.status==="needs review").length:"—";
@@ -205,7 +203,7 @@
   if(renderOK){
     $("stVer").textContent="v"+PAGE_VERSION;
     // Three real cards, cropped to the card outline.
-    const pick=["dsd:38","dsd:60","dsd:40"].map(k=>FIND_ITEMS.find(it=>it.key===cardKey(k)&&!it.bad)).filter(Boolean);   // C26, C45, CX32
+    const pick=["id:32","id:52","id:34"].map(k=>FIND_ITEMS.find(it=>it.key===k&&!it.bad)).filter(Boolean);   // C26, C45, CX32 (by card #)
     const vb=`${G.card.x0-2} ${G.card.y0-2} ${G.card.x1-G.card.x0+4} ${G.card.y1-G.card.y0+4}`;
     $("fan").innerHTML=pick.map(it=>{ const s=itemState(it);
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${withCard(s,cardBody)}</svg>`; }).join("");
