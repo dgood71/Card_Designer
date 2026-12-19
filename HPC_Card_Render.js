@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.62";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.63";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -330,6 +330,9 @@ const EXTRAS_EDITING=!ONLINE;
 //                    no change to printed cards.
 //   1.62 2026-12-19  Scale-check rulers: 6 in (150 mm) along the paper's short side, 9 in (225 mm) along its long side, the
 //                    same on every page and in either orientation (were 7 in / 9 in, 170 / 220 mm here). Cards unchanged.
+//   1.63 2026-12-19  HPC style: DEPTHS / SPACES on a partial arc are kept at least 3.5 pt inside the arc line (whole name,
+//                    not just its middle; it could touch the arc on small arcs off to one side, e.g. C29, C34) and clear of
+//                    the notch. Regular and Large title cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -796,14 +799,15 @@ function labelBoxes(D,I,sp,dp){ const B=[];
 // An arc's name on a partial arc: at the top as usual if the drawn arc reaches it and it's clear, else the nearest clear spot
 // just inside the drawn part, working out from its middle. inner = the arc it must stay outside of (the spaces arc for DEPTHS).
 function arcNameAt(A,[b0,b1],name,boxes,inner){
-  const s=G.arcName.size, nw=textW(name,s,1), nh=5.2;
-  const free=(x,y)=>{ const b=[x-nw/2-1.5,y-nh/2-1.5,x+nw/2+1.5,y+nh/2+1.5];
+  const s=G.arcName.size, nw=textW(name,s,1), nh=5.2, GAP=3.5;   // GAP: clear space (pt) between the name and its own arc (v1.63)
+  const free=(x,y)=>{ const b=[x-nw/2-1.5,y-nh/2-1.5,x+nw/2+1.5,y+nh/2+1.5], c=[[x-nw/2,y-nh/2],[x+nw/2,y-nh/2],[x-nw/2,y+nh/2],[x+nw/2,y+nh/2]];
+    if(c.some(([px,py])=>Math.hypot(px-A.cx,py-A.cy)>A.r-GAP||!onCard(px,py,1))) return false;   // wholly inside its arc, on the card, clear of the notch
     if(inner) for(const [px,py] of [[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]]) if(Math.hypot(px-inner.cx,py-inner.cy)<inner.r+2) return false;
     return !boxes.some(q=>q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1]); };
   const top=[A.cx,A.cy-A.r+G.arcName.dy-2.5]; let pos=(b0<-6&&b1>6&&free(...top))?top:null;
   const m=(b0+b1)/2;
   for(let k=0;!pos&&k<=40;k++) for(const sg of [1,-1]){ const a=m+sg*k*(b1-b0)/80; if(a<b0||a>b1) continue;
-    for(const dr of [12,16,20]){ const p=polar(A,A.r-dr,a); if(free(p[0],p[1])){ pos=p; break; } } if(pos) break; }
+    for(let dr=12;dr<=32;dr+=2){ const p=polar(A,A.r-dr,a); if(free(p[0],p[1])){ pos=p; break; } } if(pos) break; }
   if(!pos) pos=top;
   return txt(pos[0],pos[1]+2.5,name,s,{bold:1,anchor:"middle"});
 }
