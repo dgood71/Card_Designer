@@ -252,7 +252,7 @@
 
   <h3 id="cm-preview">Preview, messages and the tick table</h3>
   <ul>
-    <li><span class="ui">Print scale-check ruler</span> - prints a ruler under the card and one down the right of the page (for checking the printer), in the units you edit in: 7 in and 9 in, or 170 mm and 220 mm. Turn off for normal printing.</li>
+    <li><span class="ui">Print scale-check ruler</span> - prints a ruler under the card and one down the right of the page (for checking the printer), in the units you edit in: 6 in across and 9 in down, or 150 mm and 225 mm. Turn off for normal printing.</li>
     <li><span class="ui">Show whole page</span> - preview the full sheet instead of just the card.</li>
     <li><span class="ui">Card layout</span> - Regular, Large title or HPC style; see <a href="#cm-layout">Card layouts</a>.</li>
     <li><b>Messages:</b> blue = information (e.g. which extras were applied), orange = something to check, red = a problem (a tick off the arc, an unreadable data file). The warning about browser-kept extras has its own <span class="btn">Forget browser extras</span> button.</li>
@@ -288,7 +288,7 @@
   <p>Some printers shrink or stretch a page slightly, often by a different amount across and down. Set this once per printer:</p>
   <ol class="steps">
     <li>Turn on <span class="ui">Print scale-check ruler</span> and print a card (Actual size, no margins).</li>
-    <li>Measure the horizontal ruler (7 in, or 170 mm when you edit in millimetres) and the vertical ruler (9 in, or 220 mm) as accurately as you can.</li>
+    <li>Measure the horizontal ruler (6 in, or 150 mm when you edit in millimetres) and the vertical ruler (9 in, or 225 mm) as accurately as you can.</li>
     <li>Open <b>Printer scale correction</b>, check the unit you measured in (it starts on the rulers' own unit), enter both measurements and click <span class="btn blue">Calculate</span>.</li>
     <li>Print again and measure to confirm. Repeat if needed - each calculation refines the last.</li>
   </ol>
@@ -389,6 +389,7 @@
   <p>A tick's angle on its arc comes from a straight-line formula: <i>angle = zero − rate × value(mm)</i> for depths and shoulder-stop spaces, <i>zero + rate × value</i> for tip-stop spaces.</p>
   <ul>
     <li><b>Jaw B:</b> The Jaw B scale belongs on an arc that sits slightly higher on the card than Jaw A's. The Card Maker draws Jaw B cards on the Jaw A arc (which matches the machine's windows best): each Jaw B tick is moved along its own pointer line onto the A arc, so every reading is unchanged. Tick lengths match Jaw A.</li>
+    <li id="cutter-dia"><b>Cutter diameters:</b> the depth scale is built for a cutting wheel <b>60.325 mm</b> (2-3/8") across. A wheel of another size cuts deeper or shallower at the same setting by half the difference in diameter - the CW-47MC (60.83 mm) by about .010", which moves every depth tick about 0.13" along the arc - so cards for non-standard cutters are retired for now. Known diameters are kept in the <code>CUTTER_DIAMETERS</code> table in <code>HPC_Card_Render.js</code> for a future version that allows for them; nothing uses the table yet.</li>
     <li><b>Calibration (advanced)</b> shows the rates, zeros and arc-centre offsets. Leave them alone unless you are deliberately re-calibrating; <span class="btn">Reset to standard values</span> puts them back. Changes are remembered in this browser. The Micrometer Card page has its own copy of these constants.</li>
   </ul>
 
@@ -524,7 +525,7 @@
   <h3>Preview and output</h3>
   <ul>
     <li>Every sheet is previewed ("Sheet 1 of N"). Two cards are centred as a pair; a single card is centred on its sheet.</li>
-    <li><b>Options:</b> <span class="ui">Card layout</span> - Regular, Large title or HPC style (shared with the Card Maker; see <a href="#cm-layout">Card layouts</a>); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice) or Print, in the units you edit in: 10 in across and 6 in down, or 250 mm and 150 mm.</li>
+    <li><b>Options:</b> <span class="ui">Card layout</span> - Regular, Large title or HPC style (shared with the Card Maker; see <a href="#cm-layout">Card layouts</a>); <span class="ui">Scale-check ruler</span> - Do not print (always the starting choice) or Print, in the units you edit in: 9 in across and 6 in down, or 225 mm and 150 mm.</li>
     <li><span class="btn blue">Print</span> prints all sheets landscape; <span class="btn">Download PDF</span> makes one PDF with every sheet; <span class="btn">Download SVG</span> saves one SVG per sheet.</li>
     <li>The Card Maker's printer correction is applied, turned for landscape. Print at Actual size, landscape, margins None.</li>
   </ul>
@@ -547,7 +548,7 @@
   </table>
   <h3>Settings</h3>
   <ul>
-    <li><b>Machine setup:</b> Vice (jaw), Key stop, Units (also the units of the scale-check rulers: an inch card prints 7 in / 9 in rulers, a metric card 170 mm / 220 mm).</li>
+    <li><b>Machine setup:</b> Vice (jaw), Key stop, Units (also the units of the scale-check rulers: an inch card prints 6 in / 9 in rulers, a metric card 150 mm / 225 mm).</li>
     <li><b>Scales:</b> value per division and how often to number, for depths and spaces; the range to print (blank = to the end of the arc); optionally draw the regular card's arc lines and end dots.</li>
     <li><b>Card text:</b> card ID and up to four title lines plus a note (blank lines fill in automatically from the setup).</li>
     <li><b>Calibration (advanced):</b> the same constants as the Card Maker - change only if you changed them there.</li>
@@ -609,7 +610,7 @@
 <section id="versions">
   <h2>Versions</h2>
   <p>Each page shows its version beside its name. The card version (from <code>HPC_Card_Render.js</code>) is printed in the bottom-left corner of every card with the print date, so you can always tell which rules a card was made with. Each file's change log is at the top of its script.</p>
-  <p class="muted">This guide describes card version 1.60, Database Editor 2.5, Submit a Card 1.0, Print List 1.14, Micrometer Card 1.15 and Blank Card 1.4 (December 2026).</p>
+  <p class="muted">This guide describes card version 1.62, Database Editor 2.5, Submit a Card 1.0, Print List 1.15, Micrometer Card 1.16 and Blank Card 1.5 (December 2026).</p>
 </section>
 
 </main>

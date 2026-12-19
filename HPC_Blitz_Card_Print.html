@@ -160,7 +160,7 @@
 // ================= PRINT LIST PAGE =================
 // Prints any number of cards two to a landscape letter sheet (a last odd card is centred on its own sheet). The cards are
 // drawn by HPC_Card_Render.js, the same code the Card Maker uses, so they print identically. This page edits nothing.
-const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.14";
+const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.15";
 // Change log:
 //   1.0  2026-12-04  First release: print list (finder, Card Maker's current card, design files; copies; reorder),
 //                    preview of every sheet, Print / PDF / SVG, large title (shared with the Card Maker), optional inch or
@@ -190,6 +190,8 @@ const PRINT_PAGE_NAME="HPC Card Print List", PRINT_PAGE_VERSION="1.14";
 //                    card's own, not as an edit).
 //   1.14 2026-12-18  Card layout list (Regular / Large title / HPC style) in place of the Print large title box, shared
 //                    with the Card Maker.
+//   1.15 2026-12-19  Scale-check rulers 9 in (225 mm) across, 6 in (150 mm) down: the same lengths along the same sides of
+//                    the paper as the Card Maker's portrait rulers (across was 10 in / 250 mm).
 document.querySelector("header h1").insertAdjacentHTML("beforeend",` <span style="font-weight:400;opacity:.7;font-size:13px">v${PRINT_PAGE_VERSION} · cards v${PAGE_VERSION}</span>`);
 const $=id=>document.getElementById(id);
 
@@ -204,8 +206,9 @@ function slots(n){
 }
 
 // ---------- Rulers (landscape) ----------
-// Inch: 10 in across the bottom, 6 in down the left edge. Millimetre: 250 mm across, 150 mm down.
-const RULERS={in:{h:10,v:6,unit:72,minor:16,word:"in"}, mm:{h:250,v:150,unit:72/25.4,minor:1,word:"mm"}};
+// Inch: 9 in across the bottom, 6 in down the left edge. Millimetre: 225 mm across, 150 mm down - the same lengths along
+// the same sides of the paper as the portrait pages' rulers (v1.15: across was 10 in / 250 mm).
+const RULERS={in:{h:9,v:6,unit:72,minor:16,word:"in"}, mm:{h:225,v:150,unit:72/25.4,minor:1,word:"mm"}};
 function landscapeRulerSVG(kind){
   const R=RULERS[kind]; if(!R) return "";
   const o=[`<g stroke="#000" stroke-width="0.5" fill="none">`], L=R.h*R.unit, x0=(PW-L)/2, y=530, V=R.v*R.unit, vx=58, vy0=(PH-V)/2-6;
@@ -377,7 +380,7 @@ document.addEventListener("mousedown",e=>{ if(!e.target.closest(".finder")) $("f
 layoutSelect($("optLayout"),()=>refresh());
 $("ruler").value="none";   // always opens on "Do not print"
 // v1.13: the ruler is printed in the units chosen for editing (Card Maker / Database Editor), like the other pages' rulers
-$("rulerOn").textContent=rulerUnit()==="mm"?"Print - millimetres (250 mm across, 150 mm down)":"Print - inches (10 in across, 6 in down)";
+$("rulerOn").textContent=rulerUnit()==="mm"?"Print - millimetres (225 mm across, 150 mm down)":"Print - inches (9 in across, 6 in down)";
 $("ruler").onchange=e=>{ ruler=e.target.value; refresh(); };
 $("pPdf").checked=pdfScaled();
 $("pPdf").onchange=e=>{try{localStorage.setItem("hpcPdfScale",e.target.checked?"1":"0");}catch(_){}};

@@ -301,7 +301,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs.
-const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.15";
+const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.16";
 // Change log:
 //   1.0  2026-11-20  First versioned release. Same template and formulas (the original scale) as Card Maker 1.0; built-in HPC micrometer cards
 //                    CMMI, CMMM, CMBI, CMRT, CMRM, CMHT, CMHM; shoulder, black (horseshoe) and red tip stops;
@@ -337,6 +337,7 @@ const PAGE_NAME="HPC Micrometer Card", PAGE_VERSION="1.15";
 //                    longer printed (bottom-right corner, small print). Tick positions unchanged.
 //   1.14 2026-12-15  "Add to Print List": puts this card on the Print List, which prints two to a landscape sheet.
 //   1.15 2026-12-16  Scale-check rulers print in the card's units: inch (7 in, 9 in) or metric (170 mm, 220 mm).
+//   1.16 2026-12-19  Scale-check rulers 6 in (150 mm) across, 9 in (225 mm) down, matching the other pages.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 function versionSVG(){ return `<g font-size="5" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="50" y="422">${esc(versionText())}</text></g>`; }
@@ -606,8 +607,8 @@ function arcsSVG(){
 
 const rulerUnit=()=>S&&S.unit==="mm"?"mm":"in";   // the card's Units
 // Scale-check rulers (v1.15): one horizontal ruler under the card and one vertical ruler down the page, in the units chosen
-// (the card's own Units: an inch card prints inch rulers, a metric card mm rulers): inches = 7 in across and 9 in down, millimetres = 170 mm across and 220 mm down.
-const RULER={h:7, v:9, hmm:170, vmm:220, vx:570};   // inch lengths, mm lengths, vertical ruler x (pt)
+// (the card's own Units: an inch card prints inch rulers, a metric card mm rulers): inches = 6 in across and 9 in down, millimetres = 150 mm across and 225 mm down.
+const RULER={h:6, v:9, hmm:150, vmm:225, vx:570};   // inch lengths, mm lengths, vertical ruler x (pt)
 const rulerLen=u=>u==="mm"?{h:RULER.hmm,v:RULER.vmm,word:"mm",hp:RULER.hmm*72/25.4,vp:RULER.vmm*72/25.4}:{h:RULER.h,v:RULER.v,word:"in",hp:RULER.h*72,vp:RULER.v*72};
 // part "h": the horizontal ruler and caption under the card (drawn with the card, so they move with it);
 // part "v": the vertical ruler at the right, centred on the page by itself. Omitted: both.

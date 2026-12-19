@@ -171,7 +171,7 @@ async function svgToPdf(svgText, title){
 // ================= VERSION =================
 // Bump PAGE_VERSION whenever you change anything that affects a printed card, and add a line to the change log.
 // The version and the print date are printed small in the card's bottom-left corner, and stored in PDFs and saved designs.
-const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.60";
+const PAGE_NAME="HPC Card Maker", PAGE_VERSION="1.62";
 // ---- EDIT SWITCH ----
 // true:  shows the "Save to extras" button, so series lists, column headings and cut labels can be saved to HPC_Card_Extras.js.
 // false: read-only, for posting the page publicly. Extras are still applied to the cards, but nothing on the page can change them.
@@ -326,6 +326,10 @@ const EXTRAS_EDITING=!ONLINE;
 //                    the card: it then runs just past that tick (end dot moved with it), never off the card, into the notch,
 //                    over the bottom text or (HPC style) into the LOCATION box. Ticks off the card are left as they were (bad data). All other
 //                    cards are unchanged.
+//   1.61 2026-12-19  CUTTER_DIAMETERS: a table of cutting-wheel diameters, kept for future use. Nothing reads it yet, so
+//                    no change to printed cards.
+//   1.62 2026-12-19  Scale-check rulers: 6 in (150 mm) along the paper's short side, 9 in (225 mm) along its long side, the
+//                    same on every page and in either orientation (were 7 in / 9 in, 170 / 220 mm here). Cards unchanged.
 const today=()=>new Date().toLocaleDateString("en-CA");   // local date as YYYY-MM-DD
 const versionText=()=>`${PAGE_NAME} v${PAGE_VERSION} · ${today()}`;
 // Bottom-edge text, each piece centred on the flat strip between the card's side edge and the notch cutout (measured
@@ -374,6 +378,39 @@ const SCALES={
     cal:{Ds:11.5516,DsB:11.6983,DA:68.947,DB:58.241,Ss:6.7723,SS:101.939,ST:-107.19,SR:-59.88,dAx:0.24,dAy:-0.86,dBx:-0.77,dBy:-4.32,sx:0.15,sy:-2.69,DT:0,ST2:0}},
 };
 const CAL_DEFAULT=SCALES.hpc.cal;
+// ---------- Cutting-wheel diameters (v1.61, for future use: nothing reads this table yet) ----------
+// The depth scale above is built for one cutter diameter, CUTTER_REF_DIA. A wheel of another diameter cuts deeper or
+// shallower at the same setting by half the difference, so a later version may move depth ticks by
+// (diameter - CUTTER_REF_DIA) / 2 mm for such cutters (see the Help, "Cutter diameters"). Diameters in mm; null = not
+// known yet; CUTTER_REF_DIA = standard size. Add or correct entries as diameters are confirmed; keep the note saying where each figure came from.
+const CUTTER_REF_DIA=60.325;   // mm (2-3/8"): the diameter the depth scale is built for
+const CUTTER_DIAMETERS={
+  "CW-1011":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-1011CC": {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-14MC":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-14MCC":  {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-1012":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-1013":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-1014":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-20FM":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-32MC":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-90MC":   {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-105":    {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-128C":   {dia:null,            note:""},
+  "CW-45SMS":  {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-47MC":   {dia:60.83,           note:"Non-standard diameter (2026-12-19). Cards using it are retired until checked against original HPC cards."},
+  "CW-47MCC":  {dia:60.83,           note:"Carbide version of the CW-47MC, same diameter (2026-12-19). Non-standard."},
+  "CW-BC":     {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-CC":     {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-DC":     {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-EC":     {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+  "CW-FC":     {dia:CUTTER_REF_DIA,  note:"Standard size (confirmed 2026-12-19)."},
+};
+// A cutter's table entry from a card's cutter text: case and spaces ignored, extras after the model ("CW-EC+5/8") dropped.
+function cutterInfo(name){ const k=String(name||"").toUpperCase().replace(/\s+/g,"");
+  if(CUTTER_DIAMETERS[k]) return {model:k,...CUTTER_DIAMETERS[k]};
+  const m=Object.keys(CUTTER_DIAMETERS).sort((a,b)=>b.length-a.length).find(c=>k.startsWith(c));
+  return m?{model:m,...CUTTER_DIAMETERS[m]}:null; }
 function freshCals(){ const o={}; for(const k in SCALES) o[k]={...SCALES[k].cal}; return o; }
 // Earlier built-in values that have since been replaced. A remembered or saved calibration still holding one of these
 // was never edited by hand, so it is brought up to the current value; numbers changed by hand are left alone.
@@ -801,8 +838,9 @@ function altLabelPos(D,c,T=G.depthTick,dir=1){
 }
 const rulerUnit=()=>{ try{ return localStorage.getItem("hpcEditUnit")==="mm"?"mm":"in"; }catch(e){ return "in"; } };   // units chosen for editing
 // Scale-check rulers (v1.57): one horizontal ruler under the card and one vertical ruler down the page, in the units chosen
-// (the Card Maker's "Edit values in", shared with the Database Editor): inches = 7 in across and 9 in down, millimetres = 170 mm across and 220 mm down.
-const RULER={h:7, v:9, hmm:170, vmm:220, vx:570};   // inch lengths, mm lengths, vertical ruler x (pt)
+// (the Card Maker's "Edit values in", shared with the Database Editor): inches = 6 in across and 9 in down, millimetres = 150 mm across and 225 mm down -
+// the same lengths along the same sides of the paper as the Print List's landscape rulers (v1.62: was 7 in / 170 mm across, 220 mm down).
+const RULER={h:6, v:9, hmm:150, vmm:225, vx:570};   // inch lengths, mm lengths, vertical ruler x (pt)
 const rulerLen=u=>u==="mm"?{h:RULER.hmm,v:RULER.vmm,word:"mm",hp:RULER.hmm*72/25.4,vp:RULER.vmm*72/25.4}:{h:RULER.h,v:RULER.v,word:"in",hp:RULER.h*72,vp:RULER.v*72};
 // part "h": the horizontal ruler and caption under the card (drawn with the card, so they move with it);
 // part "v": the vertical ruler at the right, centred on the page by itself. Omitted: both.
